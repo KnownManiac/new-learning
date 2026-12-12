@@ -1,0 +1,218 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.533
+Welcome to the Diffusion Isles.
+
+2
+00:00:02.533 --> 00:00:07.601
+See how the islands dissolve into sparkling mist at the edges?
+
+3
+00:00:07.601 --> 00:00:12.260
+That mist is the secret behind every A I image generator.
+
+4
+00:00:12.260 --> 00:00:13.470
+Let's sail out.
+
+5
+00:00:13.466 --> 00:00:15.168
+Start with a picture.
+
+6
+00:00:15.168 --> 00:00:18.978
+A little island under the moon, made of pixels.
+
+7
+00:00:18.978 --> 00:00:21.653
+Now add a pinch of random static.
+
+8
+00:00:21.653 --> 00:00:26.855
+And a bit more, step after step, until nothing is left but noise.
+
+9
+00:00:26.855 --> 00:00:33.576
+Each step follows a simple formula: keep most of the picture, mix in a little noise.
+
+10
+00:00:33.566 --> 00:00:35.670
+Destroying a picture is easy.
+
+11
+00:00:35.670 --> 00:00:38.934
+The clever part is learning to undo one step.
+
+12
+00:00:38.934 --> 00:00:43.576
+A neural network looks at a noisy picture, plus how noisy it is.
+
+13
+00:00:43.576 --> 00:00:46.977
+Its only job is to guess which noise was added.
+
+14
+00:00:46.977 --> 00:00:52.911
+During training, we added the noise ourselves, so we always know the right answer.
+
+15
+00:00:52.911 --> 00:00:55.516
+Millions of free practice questions.
+
+16
+00:00:55.999 --> 00:00:58.327
+Pip: But why add noise just to take it away again?
+
+17
+00:00:58.327 --> 00:01:00.189
+Pip: That seems like a lot of extra work.
+
+18
+00:01:00.633 --> 00:01:06.674
+Because cleaning up a little mess is a much easier lesson than painting from nothing, Pip.
+
+19
+00:01:06.674 --> 00:01:12.447
+The noise gives the model practice at every level of mess, from a speck of static to a
+
+20
+00:01:12.447 --> 00:01:13.454
+total blizzard.
+
+21
+00:01:13.454 --> 00:01:19.411
+Once it can clean a little at a time, you can start from pure noise and clean, and clean,
+
+22
+00:01:19.411 --> 00:01:22.423
+and clean, until a brand new picture appears.
+
+23
+00:01:22.766 --> 00:01:23.277
+Watch.
+
+24
+00:01:23.277 --> 00:01:27.023
+Pure static, and fifty small clean-up steps.
+
+25
+00:01:27.023 --> 00:01:31.961
+Out comes a new island that was never in the training set.
+
+26
+00:01:31.961 --> 00:01:34.661
+The same idea works on anything.
+
+27
+00:01:34.661 --> 00:01:41.156
+These scattered points drift, step by step, into the shape the model learned.
+
+28
+00:01:41.633 --> 00:01:43.804
+Brom: Fifty steps for one picture?
+
+29
+00:01:43.804 --> 00:01:44.734
+Brom: Sounds slow.
+
+30
+00:01:44.734 --> 00:01:46.983
+Brom: How many does it really take?
+
+31
+00:01:47.433 --> 00:01:50.733
+The first versions used a thousand steps, Brom.
+
+32
+00:01:50.733 --> 00:01:54.243
+Better step schedules cut that to twenty or fifty.
+
+33
+00:01:54.243 --> 00:02:00.613
+Newer tricks distil the whole chain into a student model that needs only one to four steps.
+
+34
+00:02:00.613 --> 00:02:03.903
+That's why images now appear in about a second.
+
+35
+00:02:04.266 --> 00:02:06.839
+Finally, how do the words matter?
+
+36
+00:02:06.839 --> 00:02:13.932
+The prompt is turned into a vector, and fed to the denoiser at every step, so each clean-up
+
+37
+00:02:13.932 --> 00:02:16.504
+is nudged toward the description.
+
+38
+00:02:16.504 --> 00:02:19.856
+A guidance knob decides how hard it pushes.
+
+39
+00:02:20.333 --> 00:02:22.317
+Barnaby: So it's a collage machine!
+
+40
+00:02:22.317 --> 00:02:26.363
+Barnaby: It just cuts and pastes bits of pictures it has seen.
+
+41
+00:02:26.363 --> 00:02:27.203
+Barnaby: Easy money!
+
+42
+00:02:27.666 --> 00:02:29.215
+Mostly not, Barnaby.
+
+43
+00:02:29.215 --> 00:02:35.643
+It learns the statistics of images, so it can combine ideas in new ways rather than
+
+44
+00:02:35.643 --> 00:02:38.199
+stitching stored pieces together.
+
+45
+00:02:38.199 --> 00:02:44.751
+But researchers have shown it can sometimes reproduce training images almost exactly,
+
+46
+00:02:44.751 --> 00:02:47.912
+especially ones that appeared many times.
+
+47
+00:02:47.912 --> 00:02:53.616
+So the copyright and privacy worries are real, and worth taking seriously.
+
+48
+00:02:53.966 --> 00:02:55.011
+Pack the bag.
+
+49
+00:02:55.011 --> 00:02:57.904
+Add noise until only static is left.
+
+50
+00:02:57.904 --> 00:03:00.395
+Train a net to guess the noise.
+
+51
+00:03:00.395 --> 00:03:04.735
+Start from pure noise and remove a little, many times.
+
+52
+00:03:04.735 --> 00:03:07.386
+And the prompt steers every step.
+
+53
+00:03:07.386 --> 00:03:13.967
+Next, the Reward Wastes, where machines learn from trial, error, and the occasional
+
+54
+00:03:13.967 --> 00:03:15.156
+treasure chest.
+

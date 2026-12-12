@@ -1,0 +1,191 @@
+{
+ "id": "black-box",
+ "duration": 212.87,
+ "chapters": [
+  {
+   "t": 12.47,
+   "title": "Inside the box"
+  },
+  {
+   "t": 39.17,
+   "title": "How it got that way"
+  },
+  {
+   "t": 95.47,
+   "title": "Why it makes things up"
+  },
+  {
+   "t": 136.87,
+   "title": "Peeking inside"
+  },
+  {
+   "t": 184.9,
+   "title": "The journey"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 9.08,
+   "speaker": "quill",
+   "text": "And here we are, traveller. The Black Box. The storm that hid how the machines think. You've crossed every region to reach it.",
+   "section": ""
+  },
+  {
+   "t0": 9.08,
+   "t1": 12.47,
+   "speaker": "quill",
+   "text": "Let's open it, using everything you've learned.",
+   "section": ""
+  },
+  {
+   "t0": 12.47,
+   "t1": 27.62,
+   "speaker": "quill",
+   "text": "When you ask a chatbot a question, here's the whole trip. Your words are split into tokens. Each token becomes a vector. Dozens of attention layers mix them. Out comes the odds for every possible next word.",
+   "section": ""
+  },
+  {
+   "t0": 27.62,
+   "t1": 39.18,
+   "speaker": "quill",
+   "text": "One word is picked, added to the text, and the whole thing runs again. Every answer you've ever read from a chatbot was written this way, one word at a time.",
+   "section": "Inside the box"
+  },
+  {
+   "t0": 39.17,
+   "t1": 58.06,
+   "speaker": "quill",
+   "text": "How did it get that way? Three stages. First, pretraining: predict the next word across a vast library, using gradient descent and backprop. Then fine-tuning on good example answers. Then R L H F, where people's preferences become rewards.",
+   "section": "Inside the box"
+  },
+  {
+   "t0": 58.06,
+   "t1": 69.6,
+   "speaker": "quill",
+   "text": "Nothing in there was programmed by hand. Every behaviour was grown, by rolling downhill, billions of times. Which is exactly why it's a black box.",
+   "section": "How it got that way"
+  },
+  {
+   "t0": 70.07,
+   "t1": 73.46,
+   "speaker": "pip",
+   "text": "So... is it thinking? Like, is there someone in there?",
+   "section": "How it got that way"
+  },
+  {
+   "t0": 73.9,
+   "t1": 86.82,
+   "speaker": "quill",
+   "text": "No one's in there, Pip. It's computation, all the way down. But it's not a simple lookup table either. Inside, it builds rich representations of concepts, and combines them in useful ways.",
+   "section": "How it got that way"
+  },
+  {
+   "t0": 86.82,
+   "t1": 95.13,
+   "speaker": "quill",
+   "text": "Whether you call that thinking depends on what you mean by thinking, and that's a question for philosophers, and for you.",
+   "section": "How it got that way"
+  },
+  {
+   "t0": 95.47,
+   "t1": 111.18,
+   "speaker": "quill",
+   "text": "Here's the catch you should never forget. Ask about a paper that doesn't exist, and it keeps going anyway, because its training rewarded fluent continuations, not saying I can't know that. That's a hallucination.",
+   "section": "How it got that way"
+  },
+  {
+   "t0": 111.67,
+   "t1": 120.14,
+   "speaker": "barnaby",
+   "text": "Hmm. Confident, fluent, and wrong. That sounds rather like... me. Perhaps I should check my facts before I sell them?",
+   "section": "Why it makes things up"
+  },
+  {
+   "t0": 120.6,
+   "t1": 125.38,
+   "speaker": "quill",
+   "text": "Barnaby! Character growth! Quick, someone write this down.",
+   "section": "Why it makes things up"
+  },
+  {
+   "t0": 125.38,
+   "t1": 136.51,
+   "speaker": "quill",
+   "text": "And yes, that's the fix for machines too. Ground answers in real sources, check them, and reward honest uncertainty. Trust, but verify.",
+   "section": "Why it makes things up"
+  },
+  {
+   "t0": 136.87,
+   "t1": 149.83,
+   "speaker": "quill",
+   "text": "Can we see inside at all? Partly. Researchers have found features, directions in those huge vectors that light up for specific ideas, like bridges, deception, or bugs in code.",
+   "section": "Why it makes things up"
+  },
+  {
+   "t0": 149.83,
+   "t1": 161.38,
+   "speaker": "quill",
+   "text": "Turn one of those features up, and the model's behaviour changes, which proves the feature really matters. It's slow, careful work, but the fog is thinning.",
+   "section": "Peeking inside"
+  },
+  {
+   "t0": 161.87,
+   "t1": 166.38,
+   "speaker": "kestrel",
+   "text": "Partly. So we still can't fully explain why it says what it says?",
+   "section": "Peeking inside"
+  },
+  {
+   "t0": 166.83,
+   "t1": 180.75,
+   "speaker": "quill",
+   "text": "Not fully, Kestrel. We can explain pieces, some features and some circuits, but not the whole machine. That's why interpretability is one of the most important open problems in the field.",
+   "section": "Peeking inside"
+  },
+  {
+   "t0": 180.75,
+   "t1": 184.54,
+   "speaker": "quill",
+   "text": "Your doubt isn't cynicism. It's the right instinct.",
+   "section": "Peeking inside"
+  },
+  {
+   "t0": 184.9,
+   "t1": 205.24,
+   "speaker": "quill",
+   "text": "Look how far you've come. Everything is a list of numbers. Learning is rolling downhill. Networks bend and pass the blame. Words decide where to look. Pictures come out of noise. You get what you reward. And the black box is a giant next-word guesser that we're only beginning to understand.",
+   "section": "Peeking inside"
+  },
+  {
+   "t0": 205.24,
+   "t1": 212.09,
+   "speaker": "quill",
+   "text": "The fog never fully lifts. But now you know the shape of what's inside. Well travelled, my friend.",
+   "section": "The journey"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "pip-thinking",
+   "speaker": "pip",
+   "question": "So... is it thinking? Like, is there someone in there?",
+   "t0": 69.57,
+   "t1": 95.47
+  },
+  {
+   "id": "barnaby-growth",
+   "speaker": "barnaby",
+   "question": "Hmm. Confident, fluent, and wrong. That sounds rather like... me. Perhaps I should check my facts before I sell them?",
+   "t0": 111.17,
+   "t1": 136.87
+  },
+  {
+   "id": "kestrel-see-inside",
+   "speaker": "kestrel",
+   "question": "Partly. So we still can't fully explain why it says what it says?",
+   "t0": 161.37,
+   "t1": 184.9
+  }
+ ]
+}

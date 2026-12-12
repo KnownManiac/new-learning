@@ -1,0 +1,282 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.993
+And here we are, traveller.
+
+2
+00:00:01.993 --> 00:00:03.027
+The Black Box.
+
+3
+00:00:03.027 --> 00:00:06.128
+The storm that hid how the machines think.
+
+4
+00:00:06.128 --> 00:00:09.082
+You've crossed every region to reach it.
+
+5
+00:00:09.082 --> 00:00:12.470
+Let's open it, using everything you've learned.
+
+6
+00:00:12.466 --> 00:00:16.743
+When you ask a chatbot a question, here's the whole trip.
+
+7
+00:00:16.743 --> 00:00:19.220
+Your words are split into tokens.
+
+8
+00:00:19.220 --> 00:00:21.321
+Each token becomes a vector.
+
+9
+00:00:21.321 --> 00:00:24.022
+Dozens of attention layers mix them.
+
+10
+00:00:24.022 --> 00:00:27.624
+Out comes the odds for every possible next word.
+
+11
+00:00:27.624 --> 00:00:32.808
+One word is picked, added to the text, and the whole thing runs again.
+
+12
+00:00:32.808 --> 00:00:39.176
+Every answer you've ever read from a chatbot was written this way, one word at a time.
+
+13
+00:00:39.166 --> 00:00:41.104
+How did it get that way?
+
+14
+00:00:41.104 --> 00:00:42.153
+Three stages.
+
+15
+00:00:42.153 --> 00:00:49.499
+First, pretraining: predict the next word across a vast library, using gradient descent and
+
+16
+00:00:49.499 --> 00:00:50.226
+backprop.
+
+17
+00:00:50.226 --> 00:00:53.536
+Then fine-tuning on good example answers.
+
+18
+00:00:53.536 --> 00:00:58.056
+Then R L H F, where people's preferences become rewards.
+
+19
+00:00:58.056 --> 00:01:01.262
+Nothing in there was programmed by hand.
+
+20
+00:01:01.262 --> 00:01:06.551
+Every behaviour was grown, by rolling downhill, billions of times.
+
+21
+00:01:06.551 --> 00:01:09.596
+Which is exactly why it's a black box.
+
+22
+00:01:10.066 --> 00:01:10.392
+Pip: So...
+
+23
+00:01:10.392 --> 00:01:11.370
+Pip: is it thinking?
+
+24
+00:01:11.370 --> 00:01:13.456
+Pip: Like, is there someone in there?
+
+25
+00:01:13.899 --> 00:01:15.505
+No one's in there, Pip.
+
+26
+00:01:15.505 --> 00:01:17.949
+It's computation, all the way down.
+
+27
+00:01:17.949 --> 00:01:20.881
+But it's not a simple lookup table either.
+
+28
+00:01:20.881 --> 00:01:26.816
+Inside, it builds rich representations of concepts, and combines them in useful ways.
+
+29
+00:01:26.816 --> 00:01:33.051
+Whether you call that thinking depends on what you mean by thinking, and that's a question
+
+30
+00:01:33.051 --> 00:01:35.129
+for philosophers, and for you.
+
+31
+00:01:35.466 --> 00:01:38.548
+Here's the catch you should never forget.
+
+32
+00:01:38.548 --> 00:01:44.937
+Ask about a paper that doesn't exist, and it keeps going anyway, because its training
+
+33
+00:01:44.937 --> 00:01:49.447
+rewarded fluent continuations, not saying I can't know that.
+
+34
+00:01:49.447 --> 00:01:51.176
+That's a hallucination.
+
+35
+00:01:51.666 --> 00:01:51.966
+Barnaby: Hmm.
+
+36
+00:01:51.966 --> 00:01:54.140
+Barnaby: Confident, fluent, and wrong.
+
+37
+00:01:54.140 --> 00:01:56.089
+Barnaby: That sounds rather like...
+
+38
+00:01:56.089 --> 00:01:56.313
+Barnaby: me.
+
+39
+00:01:56.313 --> 00:02:00.136
+Barnaby: Perhaps I should check my facts before I sell them?
+
+40
+00:02:00.599 --> 00:02:01.283
+Barnaby!
+
+41
+00:02:01.283 --> 00:02:02.734
+Character growth!
+
+42
+00:02:02.734 --> 00:02:05.381
+Quick, someone write this down.
+
+43
+00:02:05.381 --> 00:02:08.811
+And yes, that's the fix for machines too.
+
+44
+00:02:08.811 --> 00:02:15.003
+Ground answers in real sources, check them, and reward honest uncertainty.
+
+45
+00:02:15.003 --> 00:02:16.509
+Trust, but verify.
+
+46
+00:02:16.866 --> 00:02:18.750
+Can we see inside at all?
+
+47
+00:02:18.750 --> 00:02:19.277
+Partly.
+
+48
+00:02:19.277 --> 00:02:25.530
+Researchers have found features, directions in those huge vectors that light up for
+
+49
+00:02:25.530 --> 00:02:29.825
+specific ideas, like bridges, deception, or bugs in code.
+
+50
+00:02:29.825 --> 00:02:36.576
+Turn one of those features up, and the model's behaviour changes, which proves the feature
+
+51
+00:02:36.576 --> 00:02:37.701
+really matters.
+
+52
+00:02:37.701 --> 00:02:41.376
+It's slow, careful work, but the fog is thinning.
+
+53
+00:02:41.866 --> 00:02:42.359
+Kestrel: Partly.
+
+54
+00:02:42.359 --> 00:02:46.376
+Kestrel: So we still can't fully explain why it says what it says?
+
+55
+00:02:46.833 --> 00:02:48.262
+Not fully, Kestrel.
+
+56
+00:02:48.262 --> 00:02:54.430
+We can explain pieces, some features and some circuits, but not the whole machine.
+
+57
+00:02:54.430 --> 00:03:00.748
+That's why interpretability is one of the most important open problems in the field.
+
+58
+00:03:00.748 --> 00:03:02.721
+Your doubt isn't cynicism.
+
+59
+00:03:02.721 --> 00:03:04.543
+It's the right instinct.
+
+60
+00:03:04.899 --> 00:03:06.690
+Look how far you've come.
+
+61
+00:03:06.690 --> 00:03:08.982
+Everything is a list of numbers.
+
+62
+00:03:08.982 --> 00:03:11.059
+Learning is rolling downhill.
+
+63
+00:03:11.059 --> 00:03:13.422
+Networks bend and pass the blame.
+
+64
+00:03:13.422 --> 00:03:15.356
+Words decide where to look.
+
+65
+00:03:15.356 --> 00:03:17.290
+Pictures come out of noise.
+
+66
+00:03:17.290 --> 00:03:19.009
+You get what you reward.
+
+67
+00:03:19.009 --> 00:03:25.240
+And the black box is a giant next-word guesser that we're only beginning to understand.
+
+68
+00:03:25.240 --> 00:03:27.095
+The fog never fully lifts.
+
+69
+00:03:27.095 --> 00:03:30.234
+But now you know the shape of what's inside.
+
+70
+00:03:30.234 --> 00:03:32.089
+Well travelled, my friend.
+

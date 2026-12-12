@@ -1,0 +1,191 @@
+{
+ "id": "diffusion-isles",
+ "duration": 195.93,
+ "chapters": [
+  {
+   "t": 13.47,
+   "title": "From picture to noise"
+  },
+  {
+   "t": 33.57,
+   "title": "Learn to undo one step"
+  },
+  {
+   "t": 82.77,
+   "title": "Pure noise to a new picture"
+  },
+  {
+   "t": 124.27,
+   "title": "Steering with words"
+  },
+  {
+   "t": 173.97,
+   "title": "Recap"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 12.26,
+   "speaker": "quill",
+   "text": "Welcome to the Diffusion Isles. See how the islands dissolve into sparkling mist at the edges? That mist is the secret behind every A I image generator.",
+   "section": ""
+  },
+  {
+   "t0": 12.26,
+   "t1": 13.47,
+   "speaker": "quill",
+   "text": "Let's sail out.",
+   "section": ""
+  },
+  {
+   "t0": 13.47,
+   "t1": 21.65,
+   "speaker": "quill",
+   "text": "Start with a picture. A little island under the moon, made of pixels. Now add a pinch of random static.",
+   "section": ""
+  },
+  {
+   "t0": 21.65,
+   "t1": 33.58,
+   "speaker": "quill",
+   "text": "And a bit more, step after step, until nothing is left but noise. Each step follows a simple formula: keep most of the picture, mix in a little noise.",
+   "section": "From picture to noise"
+  },
+  {
+   "t0": 33.57,
+   "t1": 43.58,
+   "speaker": "quill",
+   "text": "Destroying a picture is easy. The clever part is learning to undo one step. A neural network looks at a noisy picture, plus how noisy it is.",
+   "section": "From picture to noise"
+  },
+  {
+   "t0": 43.58,
+   "t1": 55.52,
+   "speaker": "quill",
+   "text": "Its only job is to guess which noise was added. During training, we added the noise ourselves, so we always know the right answer. Millions of free practice questions.",
+   "section": "Learn to undo one step"
+  },
+  {
+   "t0": 56.0,
+   "t1": 60.19,
+   "speaker": "pip",
+   "text": "But why add noise just to take it away again? That seems like a lot of extra work.",
+   "section": "Learn to undo one step"
+  },
+  {
+   "t0": 60.63,
+   "t1": 73.45,
+   "speaker": "quill",
+   "text": "Because cleaning up a little mess is a much easier lesson than painting from nothing, Pip. The noise gives the model practice at every level of mess, from a speck of static to a total blizzard.",
+   "section": "Learn to undo one step"
+  },
+  {
+   "t0": 73.45,
+   "t1": 82.42,
+   "speaker": "quill",
+   "text": "Once it can clean a little at a time, you can start from pure noise and clean, and clean, and clean, until a brand new picture appears.",
+   "section": "Learn to undo one step"
+  },
+  {
+   "t0": 82.77,
+   "t1": 91.96,
+   "speaker": "quill",
+   "text": "Watch. Pure static, and fifty small clean-up steps. Out comes a new island that was never in the training set.",
+   "section": "Learn to undo one step"
+  },
+  {
+   "t0": 91.96,
+   "t1": 101.16,
+   "speaker": "quill",
+   "text": "The same idea works on anything. These scattered points drift, step by step, into the shape the model learned.",
+   "section": "Pure noise to a new picture"
+  },
+  {
+   "t0": 101.63,
+   "t1": 106.98,
+   "speaker": "brom",
+   "text": "Fifty steps for one picture? Sounds slow. How many does it really take?",
+   "section": "Pure noise to a new picture"
+  },
+  {
+   "t0": 107.43,
+   "t1": 114.24,
+   "speaker": "quill",
+   "text": "The first versions used a thousand steps, Brom. Better step schedules cut that to twenty or fifty.",
+   "section": "Pure noise to a new picture"
+  },
+  {
+   "t0": 114.24,
+   "t1": 123.9,
+   "speaker": "quill",
+   "text": "Newer tricks distil the whole chain into a student model that needs only one to four steps. That's why images now appear in about a second.",
+   "section": "Pure noise to a new picture"
+  },
+  {
+   "t0": 124.27,
+   "t1": 139.86,
+   "speaker": "quill",
+   "text": "Finally, how do the words matter? The prompt is turned into a vector, and fed to the denoiser at every step, so each clean-up is nudged toward the description. A guidance knob decides how hard it pushes.",
+   "section": "Pure noise to a new picture"
+  },
+  {
+   "t0": 140.33,
+   "t1": 147.2,
+   "speaker": "barnaby",
+   "text": "So it's a collage machine! It just cuts and pastes bits of pictures it has seen. Easy money!",
+   "section": "Steering with words"
+  },
+  {
+   "t0": 147.67,
+   "t1": 158.2,
+   "speaker": "quill",
+   "text": "Mostly not, Barnaby. It learns the statistics of images, so it can combine ideas in new ways rather than stitching stored pieces together.",
+   "section": "Steering with words"
+  },
+  {
+   "t0": 158.2,
+   "t1": 173.62,
+   "speaker": "quill",
+   "text": "But researchers have shown it can sometimes reproduce training images almost exactly, especially ones that appeared many times. So the copyright and privacy worries are real, and worth taking seriously.",
+   "section": "Steering with words"
+  },
+  {
+   "t0": 173.97,
+   "t1": 187.39,
+   "speaker": "quill",
+   "text": "Pack the bag. Add noise until only static is left. Train a net to guess the noise. Start from pure noise and remove a little, many times. And the prompt steers every step.",
+   "section": "Steering with words"
+  },
+  {
+   "t0": 187.39,
+   "t1": 195.16,
+   "speaker": "quill",
+   "text": "Next, the Reward Wastes, where machines learn from trial, error, and the occasional treasure chest.",
+   "section": "Recap"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "pip-why-noise",
+   "speaker": "pip",
+   "question": "But why add noise just to take it away again? That seems like a lot of extra work.",
+   "t0": 55.5,
+   "t1": 82.77
+  },
+  {
+   "id": "brom-steps",
+   "speaker": "brom",
+   "question": "Fifty steps for one picture? Sounds slow. How many does it really take?",
+   "t0": 101.13,
+   "t1": 124.27
+  },
+  {
+   "id": "barnaby-collage",
+   "speaker": "barnaby",
+   "question": "So it's a collage machine! It just cuts and pastes bits of pictures it has seen. Easy money!",
+   "t0": 139.83,
+   "t1": 173.97
+  }
+ ]
+}

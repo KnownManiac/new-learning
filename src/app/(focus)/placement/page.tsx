@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppState";
 import { QuizRunner, type PubQ, type SubmitResult } from "@/components/QuizRunner";
@@ -25,7 +26,7 @@ export default function Placement() {
         <p className="hand mt-1 text-[20px] leading-snug">“Let's see what you already know. Seven questions, no penalties. Get them right and I'll let you skip ahead.”</p>
         <div className="mt-5 flex flex-col gap-2">
           <button onClick={() => { setGo(true); sfx("open"); }} className="btn-cta h-12">Test me</button>
-          <a href="/" className="btn-ghost h-12" onClick={async (e) => { e.preventDefault(); location.href = "/"; }}>Start from the beginning</a>
+          <Link href="/" className="btn-ghost h-12">Start from the beginning</Link>
         </div>
       </div>
     </main>

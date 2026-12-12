@@ -1,0 +1,219 @@
+{
+ "id": "neural-forest",
+ "duration": 197.37,
+ "chapters": [
+  {
+   "t": 10.73,
+   "title": "A neuron is a tiny vote"
+  },
+  {
+   "t": 58.87,
+   "title": "Bend, then stack"
+  },
+  {
+   "t": 83.73,
+   "title": "The forward pass"
+  },
+  {
+   "t": 125.6,
+   "title": "Backprop: passing the blame"
+  },
+  {
+   "t": 175.43,
+   "title": "Recap"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 9.73,
+   "speaker": "quill",
+   "text": "Welcome to the Neural Forest. Every tree here is a tiny calculator, and the paths of light between them are where the learning lives.",
+   "section": ""
+  },
+  {
+   "t0": 9.73,
+   "t1": 10.75,
+   "speaker": "quill",
+   "text": "Let's walk in.",
+   "section": ""
+  },
+  {
+   "t0": 10.73,
+   "t1": 14.61,
+   "speaker": "quill",
+   "text": "A neuron is a tiny vote. It takes a few numbers in.",
+   "section": ""
+  },
+  {
+   "t0": 14.61,
+   "t1": 23.58,
+   "speaker": "quill",
+   "text": "It weighs each one, adds them up, and then bends the result: anything negative becomes zero. That bend is called ReLU.",
+   "section": "A neuron is a tiny vote"
+  },
+  {
+   "t0": 23.58,
+   "t1": 34.44,
+   "speaker": "quill",
+   "text": "Change the weights, and the same inputs give a different vote. Learning is just finding good weights, using the slope trick from the mountains.",
+   "section": "A neuron is a tiny vote"
+  },
+  {
+   "t0": 34.93,
+   "t1": 38.56,
+   "speaker": "pip",
+   "text": "Sorry, what's a ReLU? It sounds like a sneeze.",
+   "section": "A neuron is a tiny vote"
+  },
+  {
+   "t0": 39.0,
+   "t1": 50.84,
+   "speaker": "quill",
+   "text": "Bless you, Pip. It stands for rectified linear unit, which is a grand name for a very small rule: if the number is negative, output zero. Otherwise, pass it through.",
+   "section": "A neuron is a tiny vote"
+  },
+  {
+   "t0": 50.84,
+   "t1": 58.51,
+   "speaker": "quill",
+   "text": "It's the bend in the line. Small, but without it the whole forest would be useless, as you're about to see.",
+   "section": "A neuron is a tiny vote"
+  },
+  {
+   "t0": 58.87,
+   "t1": 63.25,
+   "speaker": "quill",
+   "text": "Why bother bending? Here's a wiggly curve we want to copy.",
+   "section": "A neuron is a tiny vote"
+  },
+  {
+   "t0": 63.25,
+   "t1": 72.32,
+   "speaker": "quill",
+   "text": "Each bent neuron adds one kink. With a handful, it's rough. Add more, and the red line hugs the curve better and better.",
+   "section": "Bend, then stack"
+  },
+  {
+   "t0": 72.32,
+   "t1": 83.74,
+   "speaker": "quill",
+   "text": "Without the bend, stacking layers just collapses into one straight line, no matter how many you stack. With bends, a network can draw almost any shape.",
+   "section": "Bend, then stack"
+  },
+  {
+   "t0": 83.73,
+   "t1": 88.61,
+   "speaker": "quill",
+   "text": "Now the forward pass. Pixels of a photo go in on the left.",
+   "section": "Bend, then stack"
+  },
+  {
+   "t0": 88.61,
+   "t1": 96.08,
+   "speaker": "quill",
+   "text": "Layer by layer, the numbers flow forward, and out comes a guess. Cat, ninety two percent.",
+   "section": "The forward pass"
+  },
+  {
+   "t0": 96.57,
+   "t1": 101.2,
+   "speaker": "brom",
+   "text": "Fine, but how would I actually build one? Show me the code.",
+   "section": "The forward pass"
+  },
+  {
+   "t0": 101.63,
+   "t1": 111.63,
+   "speaker": "quill",
+   "text": "Here it is, Brom. Multiply by a matrix, add a bias, bend. Do it again. Compare the guess with the answer to get the loss.",
+   "section": "The forward pass"
+  },
+  {
+   "t0": 111.63,
+   "t1": 123.2,
+   "speaker": "quill",
+   "text": "Then one call works out every slope, and one line steps every weight downhill. Real libraries add speed and polish, but that's the skeleton.",
+   "section": "The forward pass"
+  },
+  {
+   "t0": 123.2,
+   "t1": 125.26,
+   "speaker": "quill",
+   "text": "Now, about that one call.",
+   "section": "The forward pass"
+  },
+  {
+   "t0": 125.6,
+   "t1": 137.17,
+   "speaker": "quill",
+   "text": "Suppose the photo was really a dog. The network was wrong. So the blame flows backward, layer by layer, and every connection learns how much it contributed to the mistake.",
+   "section": "The forward pass"
+  },
+  {
+   "t0": 137.17,
+   "t1": 147.99,
+   "speaker": "quill",
+   "text": "This is backpropagation, and it's just the chain rule from calculus. The slope for a deep weight is the product of the slopes along the path back from the loss.",
+   "section": "Backprop: passing the blame"
+  },
+  {
+   "t0": 148.47,
+   "t1": 153.66,
+   "speaker": "kestrel",
+   "text": "Everyone calls these brains. Is it really like a brain, or is that marketing?",
+   "section": "Backprop: passing the blame"
+  },
+  {
+   "t0": 154.1,
+   "t1": 167.23,
+   "speaker": "quill",
+   "text": "Mostly marketing, Kestrel. The idea was loosely inspired by neurons, decades ago. Real neurons spike, use chemistry, and nobody has found backprop inside a skull.",
+   "section": "Backprop: passing the blame"
+  },
+  {
+   "t0": 167.23,
+   "t1": 175.09,
+   "speaker": "quill",
+   "text": "Treat it as maths that learns, not a digital brain. That's both more honest, and more impressive.",
+   "section": "Backprop: passing the blame"
+  },
+  {
+   "t0": 175.43,
+   "t1": 190.73,
+   "speaker": "quill",
+   "text": "Pack the bag. A neuron is a weighted sum with a bend. Bends let layers draw any shape. The forward pass makes a guess. Backprop passes the blame back by the chain rule, and every weight steps downhill.",
+   "section": "Backprop: passing the blame"
+  },
+  {
+   "t0": 190.73,
+   "t1": 196.58,
+   "speaker": "quill",
+   "text": "Next, the Attention Citadel, where words finally learn to look at each other.",
+   "section": "Recap"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "pip-relu",
+   "speaker": "pip",
+   "question": "Sorry, what's a ReLU? It sounds like a sneeze.",
+   "t0": 34.43,
+   "t1": 58.87
+  },
+  {
+   "id": "brom-code",
+   "speaker": "brom",
+   "question": "Fine, but how would I actually build one? Show me the code.",
+   "t0": 96.07,
+   "t1": 125.6
+  },
+  {
+   "id": "kestrel-brain",
+   "speaker": "kestrel",
+   "question": "Everyone calls these brains. Is it really like a brain, or is that marketing?",
+   "t0": 147.97,
+   "t1": 175.43
+  }
+ ]
+}
