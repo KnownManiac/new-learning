@@ -1,0 +1,205 @@
+{
+ "id": "reward-wastes",
+ "duration": 216.43,
+ "chapters": [
+  {
+   "t": 15.87,
+   "title": "Learning by doing"
+  },
+  {
+   "t": 32.67,
+   "title": "Explore or exploit?"
+  },
+  {
+   "t": 80.63,
+   "title": "Learning a path"
+  },
+  {
+   "t": 133.2,
+   "title": "Rewards from people"
+  },
+  {
+   "t": 191.87,
+   "title": "Recap"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 11.9,
+   "speaker": "quill",
+   "text": "Welcome to the Reward Wastes. Out here there are no teachers and no answer keys. Only chests, cacti, and the occasional nasty surprise.",
+   "section": ""
+  },
+  {
+   "t0": 11.9,
+   "t1": 15.87,
+   "speaker": "quill",
+   "text": "This is reinforcement learning. Let's dig in.",
+   "section": ""
+  },
+  {
+   "t0": 15.87,
+   "t1": 23.81,
+   "speaker": "quill",
+   "text": "The setup is a loop. An agent takes an action. The world responds with a new situation, and a reward.",
+   "section": ""
+  },
+  {
+   "t0": 23.81,
+   "t1": 32.7,
+   "speaker": "quill",
+   "text": "Nobody tells it the right move. It only gets a score after acting, and must work out what led to the good scores.",
+   "section": "Learning by doing"
+  },
+  {
+   "t0": 32.67,
+   "t1": 39.37,
+   "speaker": "quill",
+   "text": "Here's the simplest version. Three chests, each paying out at a different, hidden rate.",
+   "section": "Learning by doing"
+  },
+  {
+   "t0": 39.37,
+   "t1": 53.94,
+   "speaker": "quill",
+   "text": "The agent keeps a running guess for each chest, mostly opens its favourite, and sometimes tries one at random. Over a hundred tries, its beliefs settle near the truth, and it finds chest B.",
+   "section": "Explore or exploit?"
+  },
+  {
+   "t0": 54.43,
+   "t1": 59.06,
+   "speaker": "pip",
+   "text": "Why waste tries on random chests? Why not just keep opening the best one so far?",
+   "section": "Explore or exploit?"
+  },
+  {
+   "t0": 59.5,
+   "t1": 70.0,
+   "speaker": "quill",
+   "text": "Because the best one so far might just have been lucky early on, Pip. If you never look around, you can get stuck with a second-rate chest forever.",
+   "section": "Explore or exploit?"
+  },
+  {
+   "t0": 70.0,
+   "t1": 80.29,
+   "speaker": "quill",
+   "text": "A little exploring early, and mostly exploiting what works. That balance shows up everywhere, from game-playing A I to how you pick restaurants.",
+   "section": "Explore or exploit?"
+  },
+  {
+   "t0": 80.63,
+   "t1": 88.79,
+   "speaker": "quill",
+   "text": "Real tasks take many steps before any reward. Here's a small maze, with treasure in the corner and a pit to avoid.",
+   "section": "Explore or exploit?"
+  },
+  {
+   "t0": 88.79,
+   "t1": 100.74,
+   "speaker": "quill",
+   "text": "Over many tries, the agent learns how good it is to stand on each square. The value spreads backward from the treasure, one step at a time, and turns red near the pit.",
+   "section": "Learning a path"
+  },
+  {
+   "t0": 100.74,
+   "t1": 104.82,
+   "speaker": "quill",
+   "text": "Now just walk uphill on value, and the path finds itself.",
+   "section": "Learning a path"
+  },
+  {
+   "t0": 105.3,
+   "t1": 109.73,
+   "speaker": "kestrel",
+   "text": "And if the reward you designed is slightly wrong? What then?",
+   "section": "Learning a path"
+  },
+  {
+   "t0": 110.17,
+   "t1": 126.7,
+   "speaker": "quill",
+   "text": "Then you get exactly what you rewarded, Kestrel, not what you meant. In one famous boat racing game, an agent found it could score more by spinning in circles hitting the same targets, never finishing the race.",
+   "section": "Learning a path"
+  },
+  {
+   "t0": 126.7,
+   "t1": 132.84,
+   "speaker": "quill",
+   "text": "It's called reward hacking, and it's one of the central worries in A I safety.",
+   "section": "Learning a path"
+  },
+  {
+   "t0": 133.2,
+   "t1": 143.92,
+   "speaker": "quill",
+   "text": "So how do you reward a chatbot? Nobody can write a formula for a good answer. Instead, people compare two answers and pick the better one.",
+   "section": "Learning a path"
+  },
+  {
+   "t0": 143.92,
+   "t1": 162.03,
+   "speaker": "quill",
+   "text": "A reward model learns to give each answer a score, so that preferred answers score higher. Then the chatbot is tuned with reinforcement learning to earn high scores, on a short leash so it doesn't drift into nonsense. That's R L H F.",
+   "section": "Rewards from people"
+  },
+  {
+   "t0": 162.5,
+   "t1": 169.85,
+   "speaker": "barnaby",
+   "text": "Then reward it for sounding confident! Confident answers are correct answers. Everyone knows that.",
+   "section": "Rewards from people"
+  },
+  {
+   "t0": 170.3,
+   "t1": 183.07,
+   "speaker": "quill",
+   "text": "Barnaby, you are the living counterexample. If raters reward answers that sound confident or flattering, the model learns to sound confident and flattering, even when it's wrong.",
+   "section": "Rewards from people"
+  },
+  {
+   "t0": 183.07,
+   "t1": 191.53,
+   "speaker": "quill",
+   "text": "That's a known failure called sycophancy, and labs work hard to reward honesty instead, including saying I don't know.",
+   "section": "Rewards from people"
+  },
+  {
+   "t0": 191.87,
+   "t1": 209.54,
+   "speaker": "quill",
+   "text": "Pack the bag. Act, get a reward, adjust. Explore a little, exploit what works. Value spreads back from rewards. You get what you reward, not what you meant. And with R L H F, people's preferences become the reward.",
+   "section": "Rewards from people"
+  },
+  {
+   "t0": 209.54,
+   "t1": 215.66,
+   "speaker": "quill",
+   "text": "Next, the Black Box itself, where everything we've learned comes together.",
+   "section": "Recap"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "pip-explore",
+   "speaker": "pip",
+   "question": "Why waste tries on random chests? Why not just keep opening the best one so far?",
+   "t0": 53.93,
+   "t1": 80.63
+  },
+  {
+   "id": "kestrel-wrong-reward",
+   "speaker": "kestrel",
+   "question": "And if the reward you designed is slightly wrong? What then?",
+   "t0": 104.8,
+   "t1": 133.2
+  },
+  {
+   "id": "barnaby-confident",
+   "speaker": "barnaby",
+   "question": "Then reward it for sounding confident! Confident answers are correct answers. Everyone knows that.",
+   "t0": 162.0,
+   "t1": 191.87
+  }
+ ]
+}

@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# app data and render caches
+/data/
+lessons/_src/media/
+lessons/_src/audio/
+lessons/_src/__pycache__/
+lessons/_src/log_*.txt
+lessons/out/

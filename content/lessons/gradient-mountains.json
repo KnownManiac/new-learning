@@ -1,0 +1,230 @@
+{
+ "id": "gradient-mountains",
+ "duration": 239.83,
+ "chapters": [
+  {
+   "t": 15.13,
+   "title": "Wrong answers have a height"
+  },
+  {
+   "t": 44.33,
+   "title": "Feel the slope"
+  },
+  {
+   "t": 95.6,
+   "title": "Take a step"
+  },
+  {
+   "t": 145.97,
+   "title": "Step size matters"
+  },
+  {
+   "t": 192.47,
+   "title": "Bumpy mountains"
+  },
+  {
+   "t": 214.57,
+   "title": "Recap"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 11.18,
+   "speaker": "quill",
+   "text": "Welcome to the Gradient Mountains. The fog up here is thick. You can't see the valley floor, but you can feel the ground under your boots.",
+   "section": ""
+  },
+  {
+   "t0": 11.18,
+   "t1": 15.15,
+   "speaker": "quill",
+   "text": "That's exactly how a machine learns. Let's climb.",
+   "section": ""
+  },
+  {
+   "t0": 15.13,
+   "t1": 21.12,
+   "speaker": "quill",
+   "text": "First, wrong answers have a height. Here's some data: house sizes and prices.",
+   "section": ""
+  },
+  {
+   "t0": 21.12,
+   "t1": 30.45,
+   "speaker": "quill",
+   "text": "A tiny model draws a line through it. One knob, the weight w, sets how steep the line is. The red gaps are its mistakes.",
+   "section": "Wrong answers have a height"
+  },
+  {
+   "t0": 30.45,
+   "t1": 44.36,
+   "speaker": "quill",
+   "text": "Square every gap and average them, and you get the loss, one number for how wrong the model is. Turn the knob, and the loss traces out a valley. Learning means finding the bottom.",
+   "section": "Wrong answers have a height"
+  },
+  {
+   "t0": 44.33,
+   "t1": 51.36,
+   "speaker": "quill",
+   "text": "But the model can't see this whole curve. It only knows where it stands. So it feels the slope.",
+   "section": "Wrong answers have a height"
+  },
+  {
+   "t0": 51.36,
+   "t1": 57.79,
+   "speaker": "quill",
+   "text": "If the ground tilts up to the right, step left. If it tilts up to the left, step right.",
+   "section": "Feel the slope"
+  },
+  {
+   "t0": 57.79,
+   "t1": 64.88,
+   "speaker": "quill",
+   "text": "That slope is the gradient. It tells you which way is uphill, and how steep. Walk the other way.",
+   "section": "Feel the slope"
+  },
+  {
+   "t0": 65.37,
+   "t1": 71.44,
+   "speaker": "kestrel",
+   "text": "Hold on. With millions of knobs, how can it know which way is down? It can't see the mountain.",
+   "section": "Feel the slope"
+  },
+  {
+   "t0": 71.9,
+   "t1": 84.81,
+   "speaker": "quill",
+   "text": "It can't, Kestrel, and it doesn't need to. Calculus gives the slope right where you stand, for every knob at once, in one backward sweep. We'll see how in the Neural Forest.",
+   "section": "Feel the slope"
+  },
+  {
+   "t0": 84.81,
+   "t1": 95.25,
+   "speaker": "quill",
+   "text": "It's like walking in fog, feeling the ground with your feet. You never see the valley. You just keep stepping downhill, and trust the slope.",
+   "section": "Feel the slope"
+  },
+  {
+   "t0": 95.6,
+   "t1": 104.83,
+   "speaker": "quill",
+   "text": "Now, the step itself. Take the current weight, and subtract the slope times a small number, eta, the learning rate.",
+   "section": "Feel the slope"
+  },
+  {
+   "t0": 104.83,
+   "t1": 115.83,
+   "speaker": "quill",
+   "text": "Repeat. Big slope, big step. As the ground flattens near the bottom, the steps shrink on their own, and the ball settles into the valley.",
+   "section": "Take a step"
+  },
+  {
+   "t0": 116.3,
+   "t1": 122.25,
+   "speaker": "lyra",
+   "text": "And with many weights? I'd like the update written properly, for all of them at once.",
+   "section": "Take a step"
+  },
+  {
+   "t0": 122.7,
+   "t1": 137.26,
+   "speaker": "quill",
+   "text": "Of course, Lyra. Stack every weight into one long vector, theta. The gradient is a vector too, one slope per weight. The rule is the same: theta, minus eta, times the gradient.",
+   "section": "Take a step"
+  },
+  {
+   "t0": 137.26,
+   "t1": 145.61,
+   "speaker": "quill",
+   "text": "A big language model does that subtraction for hundreds of billions of numbers, at every single step.",
+   "section": "Take a step"
+  },
+  {
+   "t0": 145.97,
+   "t1": 151.62,
+   "speaker": "quill",
+   "text": "The learning rate matters more than it looks. Three walkers, three step sizes.",
+   "section": "Take a step"
+  },
+  {
+   "t0": 151.62,
+   "t1": 164.32,
+   "speaker": "quill",
+   "text": "Too small, and you crawl, still far from the bottom when the day ends. About right, and you settle in. Too big, and you leap clean over the valley, bouncing higher and higher.",
+   "section": "Step size matters"
+  },
+  {
+   "t0": 164.8,
+   "t1": 171.51,
+   "speaker": "barnaby",
+   "text": "Then crank it up! Learning rate, one thousand! Bigger steps, faster learning, I guarantee it!",
+   "section": "Step size matters"
+  },
+  {
+   "t0": 171.97,
+   "t1": 185.31,
+   "speaker": "quill",
+   "text": "Barnaby, you just watched the third walker. Too big a step overshoots, and the numbers blow up until the model outputs nonsense. Engineers call it divergence. I call it a Tuesday with you.",
+   "section": "Step size matters"
+  },
+  {
+   "t0": 185.31,
+   "t1": 192.12,
+   "speaker": "quill",
+   "text": "Real training starts gently, warms up, then slowly shrinks the step size as it nears the bottom.",
+   "section": "Step size matters"
+  },
+  {
+   "t0": 192.47,
+   "t1": 200.94,
+   "speaker": "quill",
+   "text": "Real mountains are bumpy. Here's a map from above, with contour lines, and two dips: a small one, and a deeper one.",
+   "section": "Step size matters"
+  },
+  {
+   "t0": 200.94,
+   "t1": 214.58,
+   "speaker": "quill",
+   "text": "Smooth steps can get stuck in the first dip they find. Training on small random batches makes each step a little noisy, and that wobble can shake the walker loose, toward better ground.",
+   "section": "Bumpy mountains"
+  },
+  {
+   "t0": 214.57,
+   "t1": 229.31,
+   "speaker": "quill",
+   "text": "Pack the bag. Loss is a height. The gradient is the slope under your feet. Step downhill by the learning rate times the slope. Too small crawls, too big explodes. And a little noise helps.",
+   "section": "Bumpy mountains"
+  },
+  {
+   "t0": 229.31,
+   "t1": 239.04,
+   "speaker": "quill",
+   "text": "Next, the Neural Forest, where millions of these weights grow into a network, and we learn how each one finds its own slope.",
+   "section": "Recap"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "kestrel-fog",
+   "speaker": "kestrel",
+   "question": "Hold on. With millions of knobs, how can it know which way is down? It can't see the mountain.",
+   "t0": 64.87,
+   "t1": 95.6
+  },
+  {
+   "id": "lyra-vector",
+   "speaker": "lyra",
+   "question": "And with many weights? I'd like the update written properly, for all of them at once.",
+   "t0": 115.8,
+   "t1": 145.97
+  },
+  {
+   "id": "barnaby-lr",
+   "speaker": "barnaby",
+   "question": "Then crank it up! Learning rate, one thousand! Bigger steps, faster learning, I guarantee it!",
+   "t0": 164.3,
+   "t1": 192.47
+  }
+ ]
+}

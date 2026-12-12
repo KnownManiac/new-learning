@@ -1,0 +1,250 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.546
+Welcome to the Attention Citadel.
+
+2
+00:00:02.546 --> 00:00:08.875
+From that great eye at the top, every word in a sentence can see every other word.
+
+3
+00:00:08.875 --> 00:00:12.117
+This is the heart of every modern chatbot.
+
+4
+00:00:12.117 --> 00:00:13.870
+Let's climb the stairs.
+
+5
+00:00:13.866 --> 00:00:15.905
+First, words in a row.
+
+6
+00:00:15.905 --> 00:00:18.871
+A sentence is split into tokens.
+
+7
+00:00:18.871 --> 00:00:26.696
+And each token becomes a vector, a list of numbers, exactly like we saw on the plains.
+
+8
+00:00:26.666 --> 00:00:28.098
+Now the hard part.
+
+9
+00:00:28.098 --> 00:00:31.279
+In this sentence, what does it refer to?
+
+10
+00:00:31.279 --> 00:00:32.790
+You know instantly.
+
+11
+00:00:32.790 --> 00:00:33.665
+The animal.
+
+12
+00:00:33.665 --> 00:00:35.971
+A machine has to work it out.
+
+13
+00:00:35.971 --> 00:00:37.225
+Change one word.
+
+14
+00:00:37.225 --> 00:00:39.105
+The street was too wide.
+
+15
+00:00:39.105 --> 00:00:44.276
+Now it means the street, and the focus slides across the sentence.
+
+16
+00:00:44.276 --> 00:00:47.857
+Same word, different context, different focus.
+
+17
+00:00:47.857 --> 00:00:50.736
+That shifting spotlight is attention.
+
+18
+00:00:51.233 --> 00:00:54.235
+Kestrel: So does it actually understand what it means?
+
+19
+00:00:54.235 --> 00:00:56.303
+Kestrel: Or is it just pattern matching?
+
+20
+00:00:56.766 --> 00:01:03.414
+Honest answer, Kestrel: it learned patterns from billions of sentences, and those patterns
+
+21
+00:01:03.414 --> 00:01:05.630
+track meaning remarkably well.
+
+22
+00:01:05.630 --> 00:01:10.948
+Whether that counts as understanding is a real debate among researchers.
+
+23
+00:01:10.948 --> 00:01:14.945
+What's not debated: it can still be confidently wrong.
+
+24
+00:01:14.945 --> 00:01:16.796
+So keep your loupe handy.
+
+25
+00:01:17.133 --> 00:01:20.191
+How does a word choose where to look?
+
+26
+00:01:20.191 --> 00:01:22.670
+Each word makes three vectors.
+
+27
+00:01:22.670 --> 00:01:24.984
+A query, a key, and a value.
+
+28
+00:01:24.984 --> 00:01:30.322
+The query of it is compared with every key using the dot product.
+
+29
+00:01:30.322 --> 00:01:32.786
+Similar directions score high.
+
+30
+00:01:32.786 --> 00:01:39.932
+A softmax turns the scores into weights that add up to one, and the biggest score takes
+
+31
+00:01:39.932 --> 00:01:41.739
+most of the spotlight.
+
+32
+00:01:41.739 --> 00:01:46.394
+Finally, it collects a weighted mix of everyone's values.
+
+33
+00:01:46.394 --> 00:01:50.723
+Its new vector now carries a bit of animal inside it.
+
+34
+00:01:51.199 --> 00:01:57.818
+Lyra: In the paper it's softmax of Q K transpose over root d, times V.
+
+35
+00:01:57.818 --> 00:01:59.989
+Lyra: Why divide by root d?
+
+36
+00:02:00.433 --> 00:02:04.717
+Because dot products grow with the number of dimensions, Lyra.
+
+37
+00:02:04.717 --> 00:02:10.451
+With big vectors, the scores get huge, and the softmax turns into a spike that puts
+
+38
+00:02:10.451 --> 00:02:12.040
+everything on one word.
+
+39
+00:02:12.040 --> 00:02:18.162
+Dividing by the square root of the dimension keeps the scores in a sensible range, so the
+
+40
+00:02:18.162 --> 00:02:21.463
+focus stays soft and the gradients stay healthy.
+
+41
+00:02:21.799 --> 00:02:23.786
+One spotlight isn't enough.
+
+42
+00:02:23.786 --> 00:02:27.686
+A transformer runs many attention heads side by side.
+
+43
+00:02:27.686 --> 00:02:32.101
+One tracks who it is, another grammar, another nearby words.
+
+44
+00:02:32.101 --> 00:02:34.897
+Then it stacks dozens of these layers.
+
+45
+00:02:34.897 --> 00:02:41.563
+At the very top, the last vector is turned into a probability for every possible next word.
+
+46
+00:02:41.563 --> 00:02:44.859
+Pick one, add it to the sentence, and repeat.
+
+47
+00:02:44.859 --> 00:02:46.909
+That's how a chatbot writes.
+
+48
+00:02:47.399 --> 00:02:49.786
+Barnaby: So bigger always means smarter!
+
+49
+00:02:49.786 --> 00:02:52.712
+Barnaby: A trillion parameters, a trillion I Q!
+
+50
+00:02:52.712 --> 00:02:53.789
+Barnaby: Step right up!
+
+51
+00:02:54.233 --> 00:02:58.908
+Scale did help enormously, Barnaby, I'll give you that.
+
+52
+00:02:58.908 --> 00:03:01.713
+But not always, and not for free.
+
+53
+00:03:01.713 --> 00:03:09.448
+Data quality, training choices and fine-tuning matter just as much, and the gains shrink as
+
+54
+00:03:09.448 --> 00:03:10.213
+you grow.
+
+55
+00:03:10.213 --> 00:03:15.959
+Plenty of small, well-trained models beat bigger ones at real tasks.
+
+56
+00:03:15.959 --> 00:03:18.663
+Size is a tool, not a guarantee.
+
+57
+00:03:18.999 --> 00:03:20.040
+Pack the bag.
+
+58
+00:03:20.040 --> 00:03:21.882
+Every word is a vector.
+
+59
+00:03:21.882 --> 00:03:25.565
+Attention lets each word decide where to look.
+
+60
+00:03:25.565 --> 00:03:31.890
+Query dot key gives a score, softmax gives the focus, and the values get mixed.
+
+61
+00:03:31.890 --> 00:03:35.493
+Many heads, many layers, one next-word guess.
+
+62
+00:03:35.493 --> 00:03:41.069
+Next, the Diffusion Isles, where pictures are pulled out of pure noise.
+

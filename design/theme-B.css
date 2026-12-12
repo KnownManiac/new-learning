@@ -1,0 +1,35 @@
+/* B: Night Lantern */
+:root{--t:#F3EAD6;--mut:#9FB0CC;--xp:#F2B95A;--xpt:#24365C;--streak:#FF8A3D;--ring:#6FD3E8;--shard:#8FC7FF;--done:#9BD27A;--cur:#FFC766;--lock:#5B6B8C}
+body{font-family:Nunito;color:var(--t)}
+.card,.hud .me,.hud .stat,.bubble{background:rgba(15,27,51,.78);backdrop-filter:blur(14px);border:1px solid rgba(242,185,90,.28);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 32px rgba(3,8,20,.55)}
+.card{position:absolute;left:1100px;width:316px;padding:14px 16px}
+.eyebrow{font:500 11px "Space Grotesk";letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.next{top:236px;height:242px}.next h2{font:600 22px Fraunces;margin:6px 0}.next p{font:500 14px/20px Nunito;color:#D9D2C2}
+.meta{display:flex;gap:12px;margin:10px 0 12px;font:600 12px "Space Grotesk";color:var(--mut)}.meta svg{width:10px;height:10px;fill:var(--xp)}
+.cta{width:100%;height:44px;border:none;border-radius:10px;background:var(--xp);color:#1A1408;font:700 15px "Space Grotesk";box-shadow:0 0 24px #F2B95A55}
+.seal{position:absolute;right:16px;top:14px;font:600 12px "Space Grotesk";color:var(--xp)}
+.review{top:490px;height:76px}.boss{top:782px;height:94px}.partyc{top:578px;height:192px}
+.row{display:flex;align-items:center;gap:10px;margin-top:8px;font:500 14px/19px Nunito}.row svg{width:24px;height:24px;fill:none;stroke:var(--t);stroke-width:1.5;flex:none}
+.pill{margin-left:auto;font:600 12px "Space Grotesk";color:var(--xp);white-space:nowrap}
+.partyc ul{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.partyc li{display:flex;align-items:center;gap:8px}
+.partyc img{width:38px;height:38px;border-radius:10px;object-fit:cover;background:#1B2B4D;border:1px solid rgba(242,185,90,.35)}
+.partyc b{display:block;font:600 12px Nunito}.partyc span{font:500 11px Nunito;color:var(--mut)}
+.hud .me{position:absolute;left:24px;top:20px;width:336px;height:56px;display:flex;align-items:center;gap:10px;padding:0 12px 0 6px}
+.avatar img{width:44px;height:44px;border-radius:12px;object-fit:cover;background:#1B2B4D;border:1px solid var(--xp)}
+.lvl{font:500 13px Nunito}.lvl b{font:600 14px Fraunces}
+.bar.xp{height:8px;width:200px;background:var(--xpt);border-radius:4px;margin:5px 0 2px}.bar.xp i{width:64%;background:var(--xp);border-radius:4px;box-shadow:0 0 10px var(--xp)}
+.xpt{font:500 11px "Space Grotesk";color:var(--mut)}
+.hud .stat{position:absolute;top:84px;height:32px;display:flex;align-items:center;gap:6px;padding:0 10px}
+.stat svg{width:16px;height:16px;fill:none;stroke:var(--t);stroke-width:1.6}.stat b{font:600 14px "Space Grotesk"}.stat span{font:500 10px Nunito;color:var(--mut);margin-left:4px}
+.stat>div{display:flex;align-items:baseline}
+.streak{left:24px}.streak svg{stroke:var(--streak)}.regions{left:150px}.shards{left:270px}.shards svg{stroke:var(--shard)}
+.hud .mastery{left:372px;top:20px;height:56px;width:150px;padding:0 10px}
+.mring{width:40px;height:40px;transform:rotate(-90deg)}.mring .track{fill:none;stroke:#24365C;stroke-width:4}.mring .fill{fill:none;stroke:var(--ring);stroke-width:4;stroke-linecap:round}
+.mastery>div{flex-direction:column;align-items:flex-start}.mastery span{margin:0}
+.bubble{position:absolute;padding:10px 14px}.bubble b{font:600 11px "Space Grotesk";letter-spacing:.08em;text-transform:uppercase;color:var(--xp)}.bubble p{font:400 16px/21px Kalam}
+.marker .lantern{stroke:#1A1408;stroke-width:1.5}.marker.done .lantern{fill:var(--done)}.marker.current .lantern{fill:var(--cur);filter:drop-shadow(0 0 10px #FFC766)}.marker.locked .lantern{fill:var(--lock)}
+.marker .cap{fill:#2A2A30}.marker .num{font:700 12px "Space Grotesk";fill:#14203A;text-anchor:middle}.marker.locked .num{fill:#C9D3E6}
+.marker .ring{fill:#FFC766;opacity:.16}.marker .r2{opacity:.08}
+.label .plate{fill:none}.label .ltext{font:600 12px "Space Grotesk";letter-spacing:.08em;text-transform:uppercase;fill:var(--t);text-anchor:middle;paint-order:stroke;stroke:#0B1426;stroke-width:3}
+
+.partyc li div{min-width:0}.partyc b,.partyc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}

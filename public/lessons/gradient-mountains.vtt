@@ -1,0 +1,298 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.795
+Welcome to the Gradient Mountains.
+
+2
+00:00:02.795 --> 00:00:04.850
+The fog up here is thick.
+
+3
+00:00:04.850 --> 00:00:11.180
+You can't see the valley floor, but you can feel the ground under your boots.
+
+4
+00:00:11.180 --> 00:00:14.157
+That's exactly how a machine learns.
+
+5
+00:00:14.157 --> 00:00:15.150
+Let's climb.
+
+6
+00:00:15.133 --> 00:00:17.890
+First, wrong answers have a height.
+
+7
+00:00:17.890 --> 00:00:21.119
+Here's some data: house sizes and prices.
+
+8
+00:00:21.119 --> 00:00:24.044
+A tiny model draws a line through it.
+
+9
+00:00:24.044 --> 00:00:28.076
+One knob, the weight w, sets how steep the line is.
+
+10
+00:00:28.076 --> 00:00:30.447
+The red gaps are its mistakes.
+
+11
+00:00:30.447 --> 00:00:37.642
+Square every gap and average them, and you get the loss, one number for how wrong the model
+
+12
+00:00:37.642 --> 00:00:37.880
+is.
+
+13
+00:00:37.880 --> 00:00:41.675
+Turn the knob, and the loss traces out a valley.
+
+14
+00:00:41.675 --> 00:00:44.363
+Learning means finding the bottom.
+
+15
+00:00:44.333 --> 00:00:47.429
+But the model can't see this whole curve.
+
+16
+00:00:47.429 --> 00:00:49.694
+It only knows where it stands.
+
+17
+00:00:49.694 --> 00:00:51.355
+So it feels the slope.
+
+18
+00:00:51.355 --> 00:00:54.870
+If the ground tilts up to the right, step left.
+
+19
+00:00:54.870 --> 00:00:57.786
+If it tilts up to the left, step right.
+
+20
+00:00:57.786 --> 00:00:59.825
+That slope is the gradient.
+
+21
+00:00:59.825 --> 00:01:03.448
+It tells you which way is uphill, and how steep.
+
+22
+00:01:03.448 --> 00:01:04.883
+Walk the other way.
+
+23
+00:01:05.366 --> 00:01:05.894
+Kestrel: Hold on.
+
+24
+00:01:05.894 --> 00:01:09.721
+Kestrel: With millions of knobs, how can it know which way is down?
+
+25
+00:01:09.721 --> 00:01:11.436
+Kestrel: It can't see the mountain.
+
+26
+00:01:11.899 --> 00:01:15.088
+It can't, Kestrel, and it doesn't need to.
+
+27
+00:01:15.088 --> 00:01:21.693
+Calculus gives the slope right where you stand, for every knob at once, in one backward
+
+28
+00:01:21.693 --> 00:01:22.148
+sweep.
+
+29
+00:01:22.148 --> 00:01:24.805
+We'll see how in the Neural Forest.
+
+30
+00:01:24.805 --> 00:01:29.346
+It's like walking in fog, feeling the ground with your feet.
+
+31
+00:01:29.346 --> 00:01:31.238
+You never see the valley.
+
+32
+00:01:31.238 --> 00:01:35.249
+You just keep stepping downhill, and trust the slope.
+
+33
+00:01:35.599 --> 00:01:37.315
+Now, the step itself.
+
+34
+00:01:37.315 --> 00:01:44.423
+Take the current weight, and subtract the slope times a small number, eta, the learning
+
+35
+00:01:44.423 --> 00:01:44.831
+rate.
+
+36
+00:01:44.831 --> 00:01:45.406
+Repeat.
+
+37
+00:01:45.406 --> 00:01:47.047
+Big slope, big step.
+
+38
+00:01:47.047 --> 00:01:54.516
+As the ground flattens near the bottom, the steps shrink on their own, and the ball settles
+
+39
+00:01:54.516 --> 00:01:55.829
+into the valley.
+
+40
+00:01:56.299 --> 00:01:57.858
+Lyra: And with many weights?
+
+41
+00:01:57.858 --> 00:02:02.249
+Lyra: I'd like the update written properly, for all of them at once.
+
+42
+00:02:02.699 --> 00:02:04.046
+Of course, Lyra.
+
+43
+00:02:04.046 --> 00:02:08.000
+Stack every weight into one long vector, theta.
+
+44
+00:02:08.000 --> 00:02:12.292
+The gradient is a vector too, one slope per weight.
+
+45
+00:02:12.292 --> 00:02:17.256
+The rule is the same: theta, minus eta, times the gradient.
+
+46
+00:02:17.256 --> 00:02:24.607
+A big language model does that subtraction for hundreds of billions of numbers, at every
+
+47
+00:02:24.607 --> 00:02:25.609
+single step.
+
+48
+00:02:25.966 --> 00:02:29.272
+The learning rate matters more than it looks.
+
+49
+00:02:29.272 --> 00:02:31.623
+Three walkers, three step sizes.
+
+50
+00:02:31.623 --> 00:02:36.759
+Too small, and you crawl, still far from the bottom when the day ends.
+
+51
+00:02:36.759 --> 00:02:39.034
+About right, and you settle in.
+
+52
+00:02:39.034 --> 00:02:44.316
+Too big, and you leap clean over the valley, bouncing higher and higher.
+
+53
+00:02:44.799 --> 00:02:46.053
+Barnaby: Then crank it up!
+
+54
+00:02:46.053 --> 00:02:48.118
+Barnaby: Learning rate, one thousand!
+
+55
+00:02:48.118 --> 00:02:51.509
+Barnaby: Bigger steps, faster learning, I guarantee it!
+
+56
+00:02:51.966 --> 00:02:55.067
+Barnaby, you just watched the third walker.
+
+57
+00:02:55.067 --> 00:03:01.123
+Too big a step overshoots, and the numbers blow up until the model outputs nonsense.
+
+58
+00:03:01.123 --> 00:03:03.214
+Engineers call it divergence.
+
+59
+00:03:03.214 --> 00:03:05.305
+I call it a Tuesday with you.
+
+60
+00:03:05.305 --> 00:03:11.614
+Real training starts gently, warms up, then slowly shrinks the step size as it nears the
+
+61
+00:03:11.614 --> 00:03:12.116
+bottom.
+
+62
+00:03:12.466 --> 00:03:14.325
+Real mountains are bumpy.
+
+63
+00:03:14.325 --> 00:03:20.942
+Here's a map from above, with contour lines, and two dips: a small one, and a deeper one.
+
+64
+00:03:20.942 --> 00:03:24.965
+Smooth steps can get stuck in the first dip they find.
+
+65
+00:03:24.965 --> 00:03:31.670
+Training on small random batches makes each step a little noisy, and that wobble can shake
+
+66
+00:03:31.670 --> 00:03:34.576
+the walker loose, toward better ground.
+
+67
+00:03:34.566 --> 00:03:35.614
+Pack the bag.
+
+68
+00:03:35.614 --> 00:03:36.983
+Loss is a height.
+
+69
+00:03:36.983 --> 00:03:40.367
+The gradient is the slope under your feet.
+
+70
+00:03:40.367 --> 00:03:44.477
+Step downhill by the learning rate times the slope.
+
+71
+00:03:44.477 --> 00:03:47.297
+Too small crawls, too big explodes.
+
+72
+00:03:47.297 --> 00:03:49.311
+And a little noise helps.
+
+73
+00:03:49.311 --> 00:03:56.427
+Next, the Neural Forest, where millions of these weights grow into a network, and we learn
+
+74
+00:03:56.427 --> 00:03:59.036
+how each one finds its own slope.
+

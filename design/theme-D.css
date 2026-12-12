@@ -1,0 +1,36 @@
+/* D: Floating Isles */
+:root{--ink:#2B3A55;--mut:#6B7A96;--xp:#FFB547;--xpt:#DCE6F2;--streak:#FF7A59;--ring:#33B8A5;--shard:#4C9BE8;--done:#5DBB6A;--cur:#FFB547;--lock:#A9B6CC}
+body{font-family:Nunito;color:var(--ink)}
+.card,.hud,.bubble{background:rgba(255,255,255,.86);border:2px solid #fff;border-radius:22px;box-shadow:0 6px 0 rgba(43,58,85,.12),0 18px 30px rgba(43,58,85,.18);backdrop-filter:blur(6px)}
+.card{position:absolute;padding:14px 18px}
+.eyebrow{font:600 11px "Space Grotesk";letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.next{left:1056px;top:640px;width:360px;height:236px}.next h2{font:700 22px "Baloo 2";margin:2px 0}.next p{font:600 14px/20px Nunito}
+.meta{display:flex;gap:12px;margin:8px 0 12px;font:600 12px "Space Grotesk";color:var(--mut)}.meta svg{width:10px;height:10px;fill:var(--xp)}
+.cta{width:100%;height:46px;border:none;border-radius:16px;background:var(--xp);color:#3A2606;font:800 17px "Baloo 2";box-shadow:0 6px 0 #D98A1F}
+.seal{position:absolute;right:18px;top:14px;font:700 12px "Space Grotesk";color:#D98A1F}
+.review{left:836px;top:716px;width:208px;height:74px;padding:10px 14px}.boss{left:836px;top:800px;width:208px;height:76px;padding:10px 14px}
+.row{display:flex;align-items:center;gap:8px;margin-top:4px;font:600 12.5px/16px Nunito}.row svg{width:22px;height:22px;fill:#DCE6F2;stroke:var(--ink);stroke-width:1.5;flex:none}
+.pill{display:none}
+.partyc{left:24px;top:140px;width:178px;height:430px;padding:14px}
+.partyc ul{display:flex;flex-direction:column;gap:8px;margin-top:8px}.partyc li{display:flex;align-items:center;gap:8px}
+.partyc img{width:46px;height:46px;border-radius:16px;object-fit:cover;background:#E9F0F8;border:2px solid #fff;box-shadow:0 3px 0 rgba(43,58,85,.12)}
+.partyc b{display:block;font:700 12px Nunito}.partyc span{font:600 10.5px Nunito;color:var(--mut)}
+.hud{position:absolute;left:24px;top:20px;width:600px;height:64px;display:flex;align-items:center;gap:16px;padding:0 18px 0 8px;border-radius:32px}
+.hud .me{display:flex;align-items:center;gap:10px}
+.avatar img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#E9F0F8;border:3px solid var(--xp)}
+.lvl{font:600 12px Nunito}.lvl b{font:400 9px "Press Start 2P";color:#D98A1F;margin-right:4px}
+.bar.xp{height:10px;width:150px;background:var(--xpt);border-radius:5px;margin:4px 0 1px}.bar.xp i{width:64%;background:var(--xp);border-radius:5px}
+.xpt{font:600 10px "Space Grotesk";color:var(--mut)}
+.stat{display:flex;align-items:center;gap:6px}.stat svg{width:22px;height:22px;fill:#DCE6F2;stroke:var(--ink);stroke-width:1.5}
+.stat b{display:block;font:700 15px/1 "Space Grotesk"}.stat span{font:600 10px Nunito;color:var(--mut)}
+.streak svg{fill:#FFD1C4;stroke:var(--streak)}.shards svg{fill:#CFE3F8}
+.mring{width:38px;height:38px;transform:rotate(-90deg)}.mring .track{fill:none;stroke:var(--xpt);stroke-width:5}.mring .fill{fill:none;stroke:var(--ring);stroke-width:5;stroke-linecap:round}
+.bubble{position:absolute;padding:10px 16px}.bubble b{font:600 11px "Space Grotesk";letter-spacing:.08em;text-transform:uppercase;color:#D98A1F}.bubble p{font:400 17px/20px "Patrick Hand"}
+.bubble:before{content:"";position:absolute;left:-12px;top:24px;border:8px solid transparent;border-right:12px solid #fff}
+.marker .gshadow{fill:rgba(43,58,85,.25)}.marker .gem{stroke:#fff;stroke-width:2}.marker .facet{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.2}
+.marker.done .gem{fill:var(--done)}.marker.current .gem{fill:var(--cur)}.marker.locked .gem{fill:var(--lock);opacity:.9}
+.marker .num{font:700 12px "Space Grotesk";fill:#fff;text-anchor:middle}
+.marker .ring{fill:none;stroke:#fff;stroke-width:3;opacity:.9}.marker .r2{opacity:.45}
+.label .plate{fill:rgba(255,255,255,.92);filter:drop-shadow(0 3px 0 rgba(43,58,85,.15))}.label .ltext{font:700 12px Nunito;fill:var(--ink);text-anchor:middle}
+
+.partyc li div{min-width:0}.partyc b,.partyc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}

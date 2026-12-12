@@ -1,0 +1,350 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.993
+Welcome to the Vector Plains, traveller.
+
+2
+00:00:02.993 --> 00:00:09.580
+Before any machine can think about the world, it has to turn the world into something it
+
+3
+00:00:09.580 --> 00:00:10.328
+can count.
+
+4
+00:00:10.328 --> 00:00:12.815
+Out here, everything is an arrow.
+
+5
+00:00:12.815 --> 00:00:13.869
+Let's see why.
+
+6
+00:00:13.866 --> 00:00:16.371
+A list of numbers is an arrow.
+
+7
+00:00:16.371 --> 00:00:19.294
+Draw a grid, pick a starting point.
+
+8
+00:00:19.294 --> 00:00:24.230
+The list three, two means: three steps right, two steps up.
+
+9
+00:00:24.230 --> 00:00:25.569
+That's a vector.
+
+10
+00:00:25.569 --> 00:00:28.833
+A list, and an arrow, at the same time.
+
+11
+00:00:28.833 --> 00:00:32.819
+Change the numbers, and the arrow swings around.
+
+12
+00:00:32.819 --> 00:00:37.220
+Every list of two numbers is one arrow on this plane.
+
+13
+00:00:37.220 --> 00:00:39.483
+And it doesn't stop at two.
+
+14
+00:00:39.483 --> 00:00:41.578
+A pixel is three numbers.
+
+15
+00:00:41.578 --> 00:00:43.422
+A house might be four.
+
+16
+00:00:43.422 --> 00:00:48.283
+To a language model, a single word is hundreds of numbers.
+
+17
+00:00:48.283 --> 00:00:54.736
+We can't draw seven hundred dimensions, but the maths works exactly the same.
+
+18
+00:00:54.733 --> 00:00:56.650
+So, words become points.
+
+19
+00:00:56.650 --> 00:01:03.282
+Here are some words, placed at random, the way a model starts before it has learned
+
+20
+00:01:03.282 --> 00:01:04.001
+anything.
+
+21
+00:01:04.001 --> 00:01:10.653
+During training, the numbers get nudged, again and again, until words that appear in
+
+22
+00:01:10.653 --> 00:01:13.741
+similar sentences drift close together.
+
+23
+00:01:13.741 --> 00:01:14.806
+Animals here.
+
+24
+00:01:14.806 --> 00:01:16.445
+Vehicles over there.
+
+25
+00:01:16.445 --> 00:01:17.674
+Royalty up top.
+
+26
+00:01:17.674 --> 00:01:20.295
+Nobody told it these categories.
+
+27
+00:01:20.295 --> 00:01:21.360
+They emerged.
+
+28
+00:01:21.360 --> 00:01:28.640
+Real models use hundreds of dimensions, so there's room for many kinds of closeness at once.
+
+29
+00:01:28.640 --> 00:01:32.043
+We're squashing it flat just to look at it.
+
+30
+00:01:32.533 --> 00:01:35.091
+Pip: Wait, who decides the numbers for each word?
+
+31
+00:01:35.091 --> 00:01:36.603
+Pip: Does someone type them in?
+
+32
+00:01:37.066 --> 00:01:38.611
+Nobody types them, Pip.
+
+33
+00:01:38.611 --> 00:01:40.424
+They start as random noise.
+
+34
+00:01:40.424 --> 00:01:46.335
+Then the model plays a guessing game: predict the missing word in millions of sentences.
+
+35
+00:01:46.335 --> 00:01:49.425
+Every wrong guess nudges the numbers a little.
+
+36
+00:01:49.425 --> 00:01:55.317
+Words that show up in the same company, like cat and kitten, get nudged the same way, so
+
+37
+00:01:55.317 --> 00:01:56.858
+they end up neighbours.
+
+38
+00:01:56.858 --> 00:01:59.536
+You know a word by the company it keeps.
+
+39
+00:01:59.899 --> 00:02:02.786
+Now, how does the machine measure close?
+
+40
+00:02:02.786 --> 00:02:03.797
+With an angle.
+
+41
+00:02:03.797 --> 00:02:06.395
+Here's cat, and here's another word.
+
+42
+00:02:06.395 --> 00:02:09.709
+Multiply the matching numbers and add them up.
+
+43
+00:02:09.709 --> 00:02:14.753
+That's the dot product, and it's tied to the angle between the arrows.
+
+44
+00:02:14.753 --> 00:02:17.419
+Pointing the same way gives plus one.
+
+45
+00:02:17.419 --> 00:02:19.004
+At right angles, zero.
+
+46
+00:02:19.004 --> 00:02:20.445
+Opposite, minus one.
+
+47
+00:02:20.445 --> 00:02:24.593
+When the arrows swing close together, the score shoots up.
+
+48
+00:02:24.593 --> 00:02:30.886
+That single number is how search engines and chatbots decide that two things mean nearly
+
+49
+00:02:30.886 --> 00:02:31.529
+the same.
+
+50
+00:02:31.999 --> 00:02:33.467
+Lyra: Why the angle, though?
+
+51
+00:02:33.467 --> 00:02:36.869
+Lyra: Why not just measure the distance between the tips?
+
+52
+00:02:37.333 --> 00:02:38.503
+Good eye, Lyra.
+
+53
+00:02:38.503 --> 00:02:44.979
+Length often tracks something boring, like how common a word is, not what it means.
+
+54
+00:02:44.979 --> 00:02:51.689
+A long arrow and a short arrow pointing the same way still mean nearly the same thing.
+
+55
+00:02:51.689 --> 00:02:55.582
+The angle ignores length and keeps only direction.
+
+56
+00:02:55.582 --> 00:03:00.643
+That's cosine similarity, and it's the default ruler for meaning.
+
+57
+00:03:00.999 --> 00:03:02.786
+Here's the party trick.
+
+58
+00:03:02.786 --> 00:03:05.814
+Arrows between words carry meaning too.
+
+59
+00:03:05.814 --> 00:03:12.206
+The step from man to woman is almost the same arrow as the step from king to queen.
+
+60
+00:03:12.206 --> 00:03:15.979
+So king, minus man, plus woman, lands near queen.
+
+61
+00:03:15.979 --> 00:03:16.528
+Lovely.
+
+62
+00:03:16.528 --> 00:03:19.189
+But treat it as a hint, not a law.
+
+63
+00:03:19.666 --> 00:03:23.409
+Barnaby: So I can add and subtract any words I like!
+
+64
+00:03:23.409 --> 00:03:27.325
+Barnaby: Pizza, minus Italy, plus Japan, equals sushi.
+
+65
+00:03:27.325 --> 00:03:29.936
+Barnaby: Guaranteed, every single time!
+
+66
+00:03:30.399 --> 00:03:31.207
+Guaranteed?
+
+67
+00:03:31.207 --> 00:03:33.337
+Put the potion down, Barnaby.
+
+68
+00:03:33.337 --> 00:03:38.037
+Researchers found the famous examples were partly cherry-picked.
+
+69
+00:03:38.037 --> 00:03:42.957
+Often the nearest answer is just one of the words you started with.
+
+70
+00:03:42.957 --> 00:03:46.751
+The arrows capture real patterns, but they're fuzzy.
+
+71
+00:03:46.751 --> 00:03:49.669
+Use it as intuition, never as a promise.
+
+72
+00:03:50.033 --> 00:03:52.188
+Last stop on the plains.
+
+73
+00:03:52.188 --> 00:03:59.999
+If a vector is a list of numbers, a matrix is a grid of numbers, and it moves the whole
+
+74
+00:03:59.999 --> 00:04:01.256
+space at once.
+
+75
+00:04:01.256 --> 00:04:02.601
+Watch the grid.
+
+76
+00:04:02.601 --> 00:04:06.817
+Every point gets multiplied by the same matrix.
+
+77
+00:04:06.817 --> 00:04:13.185
+Lines stay straight and parallel, but space stretches, tilts and turns.
+
+78
+00:04:13.185 --> 00:04:17.047
+Stretch, turn, tilt, then bend it a little.
+
+79
+00:04:17.047 --> 00:04:20.011
+Keep that picture in your pocket.
+
+80
+00:04:20.011 --> 00:04:24.143
+That is exactly one layer of a neural network.
+
+81
+00:04:24.133 --> 00:04:25.678
+Let's pack the bag.
+
+82
+00:04:25.678 --> 00:04:28.118
+A list of numbers is an arrow.
+
+83
+00:04:28.118 --> 00:04:32.103
+Words become points, and similar words sit close.
+
+84
+00:04:32.103 --> 00:04:33.974
+Similarity is an angle.
+
+85
+00:04:33.974 --> 00:04:37.146
+And matrices move whole spaces at once.
+
+86
+00:04:37.146 --> 00:04:44.041
+Next, we climb the Gradient Mountains, where the machine finds good numbers by rolling
+
+87
+00:04:44.041 --> 00:04:44.763
+downhill.
+

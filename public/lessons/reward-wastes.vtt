@@ -1,0 +1,222 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.595
+Welcome to the Reward Wastes.
+
+2
+00:00:02.595 --> 00:00:07.069
+Out here there are no teachers and no answer keys.
+
+3
+00:00:07.069 --> 00:00:11.902
+Only chests, cacti, and the occasional nasty surprise.
+
+4
+00:00:11.902 --> 00:00:14.697
+This is reinforcement learning.
+
+5
+00:00:14.697 --> 00:00:15.869
+Let's dig in.
+
+6
+00:00:15.866 --> 00:00:17.471
+The setup is a loop.
+
+7
+00:00:17.471 --> 00:00:19.477
+An agent takes an action.
+
+8
+00:00:19.477 --> 00:00:23.809
+The world responds with a new situation, and a reward.
+
+9
+00:00:23.809 --> 00:00:26.269
+Nobody tells it the right move.
+
+10
+00:00:26.269 --> 00:00:32.696
+It only gets a score after acting, and must work out what led to the good scores.
+
+11
+00:00:32.666 --> 00:00:34.849
+Here's the simplest version.
+
+12
+00:00:34.849 --> 00:00:39.371
+Three chests, each paying out at a different, hidden rate.
+
+13
+00:00:39.371 --> 00:00:46.303
+The agent keeps a running guess for each chest, mostly opens its favourite, and sometimes
+
+14
+00:00:46.303 --> 00:00:47.861
+tries one at random.
+
+15
+00:00:47.861 --> 00:00:53.936
+Over a hundred tries, its beliefs settle near the truth, and it finds chest B.
+
+16
+00:00:54.433 --> 00:00:56.367
+Pip: Why waste tries on random chests?
+
+17
+00:00:56.367 --> 00:00:59.063
+Pip: Why not just keep opening the best one so far?
+
+18
+00:00:59.499 --> 00:01:04.463
+Because the best one so far might just have been lucky early on, Pip.
+
+19
+00:01:04.463 --> 00:01:10.002
+If you never look around, you can get stuck with a second-rate chest forever.
+
+20
+00:01:10.002 --> 00:01:14.246
+A little exploring early, and mostly exploiting what works.
+
+21
+00:01:14.246 --> 00:01:20.289
+That balance shows up everywhere, from game-playing A I to how you pick restaurants.
+
+22
+00:01:20.633 --> 00:01:23.882
+Real tasks take many steps before any reward.
+
+23
+00:01:23.882 --> 00:01:28.792
+Here's a small maze, with treasure in the corner and a pit to avoid.
+
+24
+00:01:28.792 --> 00:01:34.079
+Over many tries, the agent learns how good it is to stand on each square.
+
+25
+00:01:34.079 --> 00:01:40.454
+The value spreads backward from the treasure, one step at a time, and turns red near the
+
+26
+00:01:40.454 --> 00:01:40.743
+pit.
+
+27
+00:01:40.743 --> 00:01:44.823
+Now just walk uphill on value, and the path finds itself.
+
+28
+00:01:45.299 --> 00:01:48.979
+Kestrel: And if the reward you designed is slightly wrong?
+
+29
+00:01:48.979 --> 00:01:49.729
+Kestrel: What then?
+
+30
+00:01:50.166 --> 00:01:55.570
+Then you get exactly what you rewarded, Kestrel, not what you meant.
+
+31
+00:01:55.570 --> 00:02:02.643
+In one famous boat racing game, an agent found it could score more by spinning in circles
+
+32
+00:02:02.643 --> 00:02:06.696
+hitting the same targets, never finishing the race.
+
+33
+00:02:06.696 --> 00:02:12.836
+It's called reward hacking, and it's one of the central worries in A I safety.
+
+34
+00:02:13.199 --> 00:02:15.644
+So how do you reward a chatbot?
+
+35
+00:02:15.644 --> 00:02:19.192
+Nobody can write a formula for a good answer.
+
+36
+00:02:19.192 --> 00:02:23.923
+Instead, people compare two answers and pick the better one.
+
+37
+00:02:23.923 --> 00:02:31.008
+A reward model learns to give each answer a score, so that preferred answers score higher.
+
+38
+00:02:31.008 --> 00:02:38.172
+Then the chatbot is tuned with reinforcement learning to earn high scores, on a short leash
+
+39
+00:02:38.172 --> 00:02:40.849
+so it doesn't drift into nonsense.
+
+40
+00:02:40.849 --> 00:02:42.029
+That's R L H F.
+
+41
+00:02:42.499 --> 00:02:45.409
+Barnaby: Then reward it for sounding confident!
+
+42
+00:02:45.409 --> 00:02:48.318
+Barnaby: Confident answers are correct answers.
+
+43
+00:02:48.318 --> 00:02:49.849
+Barnaby: Everyone knows that.
+
+44
+00:02:50.299 --> 00:02:53.419
+Barnaby, you are the living counterexample.
+
+45
+00:02:53.419 --> 00:02:59.657
+If raters reward answers that sound confident or flattering, the model learns to sound
+
+46
+00:02:59.657 --> 00:03:03.066
+confident and flattering, even when it's wrong.
+
+47
+00:03:03.066 --> 00:03:09.359
+That's a known failure called sycophancy, and labs work hard to reward honesty instead,
+
+48
+00:03:09.359 --> 00:03:11.529
+including saying I don't know.
+
+49
+00:03:11.866 --> 00:03:12.966
+Pack the bag.
+
+50
+00:03:12.966 --> 00:03:15.165
+Act, get a reward, adjust.
+
+51
+00:03:15.165 --> 00:03:18.294
+Explore a little, exploit what works.
+
+52
+00:03:18.294 --> 00:03:21.001
+Value spreads back from rewards.
+
+53
+00:03:21.001 --> 00:03:24.722
+You get what you reward, not what you meant.
+
+54
+00:03:24.722 --> 00:03:29.543
+And with R L H F, people's preferences become the reward.
+
+55
+00:03:29.543 --> 00:03:35.656
+Next, the Black Box itself, where everything we've learned comes together.
+

@@ -1,0 +1,212 @@
+{
+ "id": "attention-citadel",
+ "duration": 221.87,
+ "chapters": [
+  {
+   "t": 13.87,
+   "title": "Words in a row"
+  },
+  {
+   "t": 26.67,
+   "title": "Who should it look at?"
+  },
+  {
+   "t": 77.13,
+   "title": "Query, key, value"
+  },
+  {
+   "t": 141.8,
+   "title": "Many heads, then a guess"
+  },
+  {
+   "t": 199.0,
+   "title": "Recap"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 12.12,
+   "speaker": "quill",
+   "text": "Welcome to the Attention Citadel. From that great eye at the top, every word in a sentence can see every other word. This is the heart of every modern chatbot.",
+   "section": ""
+  },
+  {
+   "t0": 12.12,
+   "t1": 13.87,
+   "speaker": "quill",
+   "text": "Let's climb the stairs.",
+   "section": ""
+  },
+  {
+   "t0": 13.87,
+   "t1": 18.87,
+   "speaker": "quill",
+   "text": "First, words in a row. A sentence is split into tokens.",
+   "section": ""
+  },
+  {
+   "t0": 18.87,
+   "t1": 26.7,
+   "speaker": "quill",
+   "text": "And each token becomes a vector, a list of numbers, exactly like we saw on the plains.",
+   "section": "Words in a row"
+  },
+  {
+   "t0": 26.67,
+   "t1": 35.97,
+   "speaker": "quill",
+   "text": "Now the hard part. In this sentence, what does it refer to? You know instantly. The animal. A machine has to work it out.",
+   "section": "Words in a row"
+  },
+  {
+   "t0": 35.97,
+   "t1": 44.28,
+   "speaker": "quill",
+   "text": "Change one word. The street was too wide. Now it means the street, and the focus slides across the sentence.",
+   "section": "Who should it look at?"
+  },
+  {
+   "t0": 44.28,
+   "t1": 50.74,
+   "speaker": "quill",
+   "text": "Same word, different context, different focus. That shifting spotlight is attention.",
+   "section": "Who should it look at?"
+  },
+  {
+   "t0": 51.23,
+   "t1": 56.3,
+   "speaker": "kestrel",
+   "text": "So does it actually understand what it means? Or is it just pattern matching?",
+   "section": "Who should it look at?"
+  },
+  {
+   "t0": 56.77,
+   "t1": 70.95,
+   "speaker": "quill",
+   "text": "Honest answer, Kestrel: it learned patterns from billions of sentences, and those patterns track meaning remarkably well. Whether that counts as understanding is a real debate among researchers.",
+   "section": "Who should it look at?"
+  },
+  {
+   "t0": 70.95,
+   "t1": 76.8,
+   "speaker": "quill",
+   "text": "What's not debated: it can still be confidently wrong. So keep your loupe handy.",
+   "section": "Who should it look at?"
+  },
+  {
+   "t0": 77.13,
+   "t1": 84.98,
+   "speaker": "quill",
+   "text": "How does a word choose where to look? Each word makes three vectors. A query, a key, and a value.",
+   "section": "Who should it look at?"
+  },
+  {
+   "t0": 84.98,
+   "t1": 101.74,
+   "speaker": "quill",
+   "text": "The query of it is compared with every key using the dot product. Similar directions score high. A softmax turns the scores into weights that add up to one, and the biggest score takes most of the spotlight.",
+   "section": "Query, key, value"
+  },
+  {
+   "t0": 101.74,
+   "t1": 110.72,
+   "speaker": "quill",
+   "text": "Finally, it collects a weighted mix of everyone's values. Its new vector now carries a bit of animal inside it.",
+   "section": "Query, key, value"
+  },
+  {
+   "t0": 111.2,
+   "t1": 119.99,
+   "speaker": "lyra",
+   "text": "In the paper it's softmax of Q K transpose over root d, times V. Why divide by root d?",
+   "section": "Query, key, value"
+  },
+  {
+   "t0": 120.43,
+   "t1": 132.04,
+   "speaker": "quill",
+   "text": "Because dot products grow with the number of dimensions, Lyra. With big vectors, the scores get huge, and the softmax turns into a spike that puts everything on one word.",
+   "section": "Query, key, value"
+  },
+  {
+   "t0": 132.04,
+   "t1": 141.46,
+   "speaker": "quill",
+   "text": "Dividing by the square root of the dimension keeps the scores in a sensible range, so the focus stays soft and the gradients stay healthy.",
+   "section": "Query, key, value"
+  },
+  {
+   "t0": 141.8,
+   "t1": 154.9,
+   "speaker": "quill",
+   "text": "One spotlight isn't enough. A transformer runs many attention heads side by side. One tracks who it is, another grammar, another nearby words. Then it stacks dozens of these layers.",
+   "section": "Query, key, value"
+  },
+  {
+   "t0": 154.9,
+   "t1": 166.91,
+   "speaker": "quill",
+   "text": "At the very top, the last vector is turned into a probability for every possible next word. Pick one, add it to the sentence, and repeat. That's how a chatbot writes.",
+   "section": "Many heads, then a guess"
+  },
+  {
+   "t0": 167.4,
+   "t1": 173.79,
+   "speaker": "barnaby",
+   "text": "So bigger always means smarter! A trillion parameters, a trillion I Q! Step right up!",
+   "section": "Many heads, then a guess"
+  },
+  {
+   "t0": 174.23,
+   "t1": 190.21,
+   "speaker": "quill",
+   "text": "Scale did help enormously, Barnaby, I'll give you that. But not always, and not for free. Data quality, training choices and fine-tuning matter just as much, and the gains shrink as you grow.",
+   "section": "Many heads, then a guess"
+  },
+  {
+   "t0": 190.21,
+   "t1": 198.66,
+   "speaker": "quill",
+   "text": "Plenty of small, well-trained models beat bigger ones at real tasks. Size is a tool, not a guarantee.",
+   "section": "Many heads, then a guess"
+  },
+  {
+   "t0": 199.0,
+   "t1": 215.49,
+   "speaker": "quill",
+   "text": "Pack the bag. Every word is a vector. Attention lets each word decide where to look. Query dot key gives a score, softmax gives the focus, and the values get mixed. Many heads, many layers, one next-word guess.",
+   "section": "Many heads, then a guess"
+  },
+  {
+   "t0": 215.49,
+   "t1": 221.07,
+   "speaker": "quill",
+   "text": "Next, the Diffusion Isles, where pictures are pulled out of pure noise.",
+   "section": "Recap"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "kestrel-understand",
+   "speaker": "kestrel",
+   "question": "So does it actually understand what it means? Or is it just pattern matching?",
+   "t0": 50.73,
+   "t1": 77.13
+  },
+  {
+   "id": "lyra-rootd",
+   "speaker": "lyra",
+   "question": "In the paper it's softmax of Q K transpose over root d, times V. Why divide by root d?",
+   "t0": 110.7,
+   "t1": 141.8
+  },
+  {
+   "id": "barnaby-bigger",
+   "speaker": "barnaby",
+   "question": "So bigger always means smarter! A trillion parameters, a trillion I Q! Step right up!",
+   "t0": 166.9,
+   "t1": 199.0
+  }
+ ]
+}

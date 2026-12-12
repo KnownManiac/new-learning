@@ -1,0 +1,265 @@
+{
+ "id": "vector-plains",
+ "duration": 285.53,
+ "chapters": [
+  {
+   "t": 13.87,
+   "title": "A list of numbers is an arrow"
+  },
+  {
+   "t": 54.73,
+   "title": "Words become points"
+  },
+  {
+   "t": 119.9,
+   "title": "Similarity is an angle"
+  },
+  {
+   "t": 181.0,
+   "title": "Arithmetic on meaning"
+  },
+  {
+   "t": 230.03,
+   "title": "Matrices move space"
+  },
+  {
+   "t": 264.13,
+   "title": "Recap"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 10.33,
+   "speaker": "quill",
+   "text": "Welcome to the Vector Plains, traveller. Before any machine can think about the world, it has to turn the world into something it can count.",
+   "section": ""
+  },
+  {
+   "t0": 10.33,
+   "t1": 13.87,
+   "speaker": "quill",
+   "text": "Out here, everything is an arrow. Let's see why.",
+   "section": ""
+  },
+  {
+   "t0": 13.87,
+   "t1": 19.29,
+   "speaker": "quill",
+   "text": "A list of numbers is an arrow. Draw a grid, pick a starting point.",
+   "section": ""
+  },
+  {
+   "t0": 19.29,
+   "t1": 28.83,
+   "speaker": "quill",
+   "text": "The list three, two means: three steps right, two steps up. That's a vector. A list, and an arrow, at the same time.",
+   "section": "A list of numbers is an arrow"
+  },
+  {
+   "t0": 28.83,
+   "t1": 37.22,
+   "speaker": "quill",
+   "text": "Change the numbers, and the arrow swings around. Every list of two numbers is one arrow on this plane.",
+   "section": "A list of numbers is an arrow"
+  },
+  {
+   "t0": 37.22,
+   "t1": 54.74,
+   "speaker": "quill",
+   "text": "And it doesn't stop at two. A pixel is three numbers. A house might be four. To a language model, a single word is hundreds of numbers. We can't draw seven hundred dimensions, but the maths works exactly the same.",
+   "section": "A list of numbers is an arrow"
+  },
+  {
+   "t0": 54.73,
+   "t1": 64.0,
+   "speaker": "quill",
+   "text": "So, words become points. Here are some words, placed at random, the way a model starts before it has learned anything.",
+   "section": "A list of numbers is an arrow"
+  },
+  {
+   "t0": 64.0,
+   "t1": 73.74,
+   "speaker": "quill",
+   "text": "During training, the numbers get nudged, again and again, until words that appear in similar sentences drift close together.",
+   "section": "Words become points"
+  },
+  {
+   "t0": 73.74,
+   "t1": 81.36,
+   "speaker": "quill",
+   "text": "Animals here. Vehicles over there. Royalty up top. Nobody told it these categories. They emerged.",
+   "section": "Words become points"
+  },
+  {
+   "t0": 81.36,
+   "t1": 92.04,
+   "speaker": "quill",
+   "text": "Real models use hundreds of dimensions, so there's room for many kinds of closeness at once. We're squashing it flat just to look at it.",
+   "section": "Words become points"
+  },
+  {
+   "t0": 92.53,
+   "t1": 96.6,
+   "speaker": "pip",
+   "text": "Wait, who decides the numbers for each word? Does someone type them in?",
+   "section": "Words become points"
+  },
+  {
+   "t0": 97.07,
+   "t1": 109.43,
+   "speaker": "quill",
+   "text": "Nobody types them, Pip. They start as random noise. Then the model plays a guessing game: predict the missing word in millions of sentences. Every wrong guess nudges the numbers a little.",
+   "section": "Words become points"
+  },
+  {
+   "t0": 109.43,
+   "t1": 119.54,
+   "speaker": "quill",
+   "text": "Words that show up in the same company, like cat and kitten, get nudged the same way, so they end up neighbours. You know a word by the company it keeps.",
+   "section": "Words become points"
+  },
+  {
+   "t0": 119.9,
+   "t1": 126.4,
+   "speaker": "quill",
+   "text": "Now, how does the machine measure close? With an angle. Here's cat, and here's another word.",
+   "section": "Words become points"
+  },
+  {
+   "t0": 126.4,
+   "t1": 140.45,
+   "speaker": "quill",
+   "text": "Multiply the matching numbers and add them up. That's the dot product, and it's tied to the angle between the arrows. Pointing the same way gives plus one. At right angles, zero. Opposite, minus one.",
+   "section": "Similarity is an angle"
+  },
+  {
+   "t0": 140.45,
+   "t1": 151.53,
+   "speaker": "quill",
+   "text": "When the arrows swing close together, the score shoots up. That single number is how search engines and chatbots decide that two things mean nearly the same.",
+   "section": "Similarity is an angle"
+  },
+  {
+   "t0": 152.0,
+   "t1": 156.87,
+   "speaker": "lyra",
+   "text": "Why the angle, though? Why not just measure the distance between the tips?",
+   "section": "Similarity is an angle"
+  },
+  {
+   "t0": 157.33,
+   "t1": 171.69,
+   "speaker": "quill",
+   "text": "Good eye, Lyra. Length often tracks something boring, like how common a word is, not what it means. A long arrow and a short arrow pointing the same way still mean nearly the same thing.",
+   "section": "Similarity is an angle"
+  },
+  {
+   "t0": 171.69,
+   "t1": 180.64,
+   "speaker": "quill",
+   "text": "The angle ignores length and keeps only direction. That's cosine similarity, and it's the default ruler for meaning.",
+   "section": "Similarity is an angle"
+  },
+  {
+   "t0": 181.0,
+   "t1": 185.81,
+   "speaker": "quill",
+   "text": "Here's the party trick. Arrows between words carry meaning too.",
+   "section": "Similarity is an angle"
+  },
+  {
+   "t0": 185.81,
+   "t1": 195.98,
+   "speaker": "quill",
+   "text": "The step from man to woman is almost the same arrow as the step from king to queen. So king, minus man, plus woman, lands near queen.",
+   "section": "Arithmetic on meaning"
+  },
+  {
+   "t0": 195.98,
+   "t1": 199.19,
+   "speaker": "quill",
+   "text": "Lovely. But treat it as a hint, not a law.",
+   "section": "Arithmetic on meaning"
+  },
+  {
+   "t0": 199.67,
+   "t1": 209.94,
+   "speaker": "barnaby",
+   "text": "So I can add and subtract any words I like! Pizza, minus Italy, plus Japan, equals sushi. Guaranteed, every single time!",
+   "section": "Arithmetic on meaning"
+  },
+  {
+   "t0": 210.4,
+   "t1": 222.96,
+   "speaker": "quill",
+   "text": "Guaranteed? Put the potion down, Barnaby. Researchers found the famous examples were partly cherry-picked. Often the nearest answer is just one of the words you started with.",
+   "section": "Arithmetic on meaning"
+  },
+  {
+   "t0": 222.96,
+   "t1": 229.67,
+   "speaker": "quill",
+   "text": "The arrows capture real patterns, but they're fuzzy. Use it as intuition, never as a promise.",
+   "section": "Arithmetic on meaning"
+  },
+  {
+   "t0": 230.03,
+   "t1": 241.26,
+   "speaker": "quill",
+   "text": "Last stop on the plains. If a vector is a list of numbers, a matrix is a grid of numbers, and it moves the whole space at once.",
+   "section": "Arithmetic on meaning"
+  },
+  {
+   "t0": 241.26,
+   "t1": 253.19,
+   "speaker": "quill",
+   "text": "Watch the grid. Every point gets multiplied by the same matrix. Lines stay straight and parallel, but space stretches, tilts and turns.",
+   "section": "Matrices move space"
+  },
+  {
+   "t0": 253.19,
+   "t1": 264.14,
+   "speaker": "quill",
+   "text": "Stretch, turn, tilt, then bend it a little. Keep that picture in your pocket. That is exactly one layer of a neural network.",
+   "section": "Matrices move space"
+  },
+  {
+   "t0": 264.13,
+   "t1": 277.15,
+   "speaker": "quill",
+   "text": "Let's pack the bag. A list of numbers is an arrow. Words become points, and similar words sit close. Similarity is an angle. And matrices move whole spaces at once.",
+   "section": "Matrices move space"
+  },
+  {
+   "t0": 277.15,
+   "t1": 284.76,
+   "speaker": "quill",
+   "text": "Next, we climb the Gradient Mountains, where the machine finds good numbers by rolling downhill.",
+   "section": "Recap"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "pip-who-decides",
+   "speaker": "pip",
+   "question": "Wait, who decides the numbers for each word? Does someone type them in?",
+   "t0": 92.03,
+   "t1": 119.9
+  },
+  {
+   "id": "lyra-why-angle",
+   "speaker": "lyra",
+   "question": "Why the angle, though? Why not just measure the distance between the tips?",
+   "t0": 151.5,
+   "t1": 181.0
+  },
+  {
+   "id": "barnaby-arith",
+   "speaker": "barnaby",
+   "question": "So I can add and subtract any words I like! Pizza, minus Italy, plus Japan, equals sushi. Guaranteed, every single time!",
+   "t0": 199.17,
+   "t1": 230.03
+  }
+ ]
+}
