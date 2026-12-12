@@ -21,20 +21,33 @@ export class VoiceQueue {
   }
   flush(speaker: Speaker = "quill") { if (this.buffer.trim()) this.say(this.buffer.trim(), speaker); this.buffer = ""; }
 
-  say(text: string, speaker: Speaker = "quill") {
-    if (!this.enabled || !text) return;
+  /** Queue a line. onStart fires when it starts playing (or when its turn comes, if voices are off). */
+  say(text: string, speaker: Speaker = "quill", onStart?: () => void) {
+    if (!text) return;
+    if (!this.enabled) {
+      // No audio: keep the same pacing so drawings still appear in step with reading speed.
+      this.stopped = false;
+      this.queue = this.queue.then(async () => {
+        if (this.stopped) return;
+        onStart?.();
+        await new Promise((r) => setTimeout(r, Math.min(6000, 600 + text.length * 45)));
+      });
+      return this.queue;
+    }
     this.stopped = false;
     // Fetch now (in parallel), play in order.
     const audioUrl = fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, speaker }) })
       .then((r) => (r.ok ? r.blob() : null)).then((b) => (b ? URL.createObjectURL(b) : null)).catch(() => null);
     this.queue = this.queue.then(async () => {
       const url = await audioUrl;
-      if (!url || this.stopped) return;
+      if (this.stopped) return;
+      if (!url) { onStart?.(); return; }
       await new Promise<void>((res) => {
         const a = new Audio(url); this.audio = a;
         this.onSpeaking?.(speaker);
+        a.onplaying = () => { onStart?.(); a.onplaying = null; };
         a.onended = a.onerror = () => { URL.revokeObjectURL(url); res(); };
-        a.play().catch(() => res());
+        a.play().catch(() => { onStart?.(); setTimeout(res, Math.min(6000, 600 + text.length * 45)); });
       });
       this.onSpeaking?.(null);
     });

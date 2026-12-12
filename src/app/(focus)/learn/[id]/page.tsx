@@ -118,16 +118,30 @@ function Player() {
     void refresh();
   };
 
-  const capture = (): string | null => {
-    const v = video.current; if (!v || !v.videoWidth) return null;
+  /** The paused frame, plus a copy with a labelled 0.1 grid so Quill can place marks precisely. */
+  const capture = (): { frame: string | null; grid: string | null } => {
+    const v = video.current; if (!v || !v.videoWidth) return { frame: null, grid: null };
     const c = document.createElement("canvas"); c.width = 1280; c.height = Math.round((1280 * v.videoHeight) / v.videoWidth);
-    c.getContext("2d")!.drawImage(v, 0, 0, c.width, c.height);
-    try { return c.toDataURL("image/jpeg", 0.82).split(",")[1]; } catch { return null; }
+    const g = c.getContext("2d")!;
+    g.drawImage(v, 0, 0, c.width, c.height);
+    try {
+      const frame = c.toDataURL("image/jpeg", 0.85).split(",")[1];
+      g.lineWidth = 1; g.font = "bold 15px sans-serif";
+      for (let k = 1; k < 10; k++) {
+        const x = (k / 10) * c.width, y = (k / 10) * c.height;
+        g.strokeStyle = k === 5 ? "rgba(220,40,120,.55)" : "rgba(220,40,120,.3)";
+        g.beginPath(); g.moveTo(x, 0); g.lineTo(x, c.height); g.moveTo(0, y); g.lineTo(c.width, y); g.stroke();
+        g.fillStyle = "rgba(200,20,100,.9)";
+        g.fillText(`x${(k / 10).toFixed(1)}`, x + 3, 16); g.fillText(`y${(k / 10).toFixed(1)}`, 3, y - 4);
+      }
+      return { frame, grid: c.toDataURL("image/jpeg", 0.8).split(",")[1] };
+    } catch { return { frame: null, grid: null }; }
   };
 
   const askNow = useCallback(async (q: string) => {
     const v = video.current; v?.pause(); setSheet(true); sfx("open");
-    await tutor.ask(q, v?.currentTime ?? 0, capture());
+    const shot = capture();
+    await tutor.ask(q, v?.currentTime ?? 0, shot.frame, shot.grid);
   }, [tutor]);
 
   const toggle = () => {
@@ -198,7 +212,7 @@ function Player() {
             <video ref={video} src={L.video} playsInline preload="auto" crossOrigin="anonymous" className="absolute inset-0 h-full w-full"
               onTimeUpdate={onTime} onPlay={() => { setPlaying(true); setEnded(null); }} onPause={() => setPlaying(false)} onEnded={onEnded} onClick={toggle}>
             </video>
-            {!playing && <div className="pointer-events-none absolute inset-0 bg-[#0B1426]/25" />}
+            {!playing && !marks && <div className="pointer-events-none absolute inset-0 bg-[#0B1426]/25" />}
             {marks && !playing && <FrameMarks marks={marks} />}
             {/* skip chip */}
             <AnimatePresence>

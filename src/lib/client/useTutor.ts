@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { VoiceQueue } from "./voice";
 import type { Rewards } from "./api";
 
-export type Mark = { kind: "circle" | "arrow" | "box" | "underline" | "label"; x: number; y: number; x2?: number; y2?: number; r?: number; text?: string; color?: string };
+export type Mark = { kind: "circle" | "arrow" | "box" | "underline" | "label" | "write" | "highlight"; x: number; y: number; x2?: number; y2?: number; r?: number; text?: string; size?: "s" | "m" | "l"; color?: string; i?: number; delay?: number; dur?: number };
 export type Classmate = "pip" | "lyra" | "brom" | "kestrel" | "barnaby";
 export type TutorItem =
   | { id: number; type: "you"; text: string; t: number }
@@ -42,7 +42,7 @@ export function useTutor(opts: { lessonId: string; voices: boolean; onMarks: (m:
 
   const stop = useCallback(() => { abort.current?.abort(); voice.current?.stop(); setBusy(false); }, []);
 
-  const ask = useCallback(async (question: string, t: number, frame: string | null) => {
+  const ask = useCallback(async (question: string, t: number, frame: string | null, grid: string | null = null) => {
     if (!question.trim()) return;
     stop();
     const ac = new AbortController(); abort.current = ac;
@@ -51,11 +51,13 @@ export function useTutor(opts: { lessonId: string; voices: boolean; onMarks: (m:
     let quillId: number | null = null;
     let answer = "";
     let statusId: number | null = null;
+    const drawn: Mark[] = []; let drewAny = false; let stepped = false; let stepsSeen = false; let tail = "";
+    optsRef.current.onMarks(null);
     const clearStatus = () => { if (statusId !== null) { const s = statusId; setItems((x) => x.filter((i) => i.id !== s)); statusId = null; } };
     try {
       const r = await fetch("/api/tutor", {
         method: "POST", signal: ac.signal, headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lessonId: optsRef.current.lessonId, t, question, frame, history: history.current }),
+        body: JSON.stringify({ lessonId: optsRef.current.lessonId, t, question, frame, grid, history: history.current }),
       });
       if (!r.ok || !r.body) throw new Error(String(r.status));
       const reader = r.body.getReader(); const dec = new TextDecoder(); let buf = "";
@@ -71,16 +73,35 @@ export function useTutor(opts: { lessonId: string; voices: boolean; onMarks: (m:
           if (ev.type === "text") {
             clearStatus();
             answer += ev.delta;
+            if (stepsSeen) { tail += ev.delta; continue; } // spoken after the walkthrough, see below
             if (quillId === null) quillId = push({ type: "quill", text: ev.delta, streaming: true });
             else { const q = quillId; patch(q, (it) => (it.type === "quill" ? { ...it, text: it.text + ev.delta } : it)); }
             voice.current?.feed(ev.delta, "quill");
+          } else if (ev.type === "step") {
+            clearStatus();
+            const st = ev.step as { say: string; draw?: Mark[] };
+            answer += (answer ? " " : "") + st.say;
+            // The bubble fills in as Quill says each step, so text, voice and drawing stay together.
+            if (quillId === null) quillId = push({ type: "quill", text: "", streaming: true });
+            const bubble = quillId; stepped = true; stepsSeen = true;
+            voice.current?.flush("quill");
+            const marks = st.draw ?? [];
+            const per = Math.max(0.5, Math.min(1.6, (st.say.length * 0.06) / Math.max(1, marks.length)));
+            voice.current?.say(st.say, "quill", () => {
+              patch(bubble, (it) => (it.type === "quill" ? { ...it, text: it.text ? it.text + " " + st.say : st.say } : it));
+              if (!marks.length) return;
+              // Spread this step's strokes across the sentence, like drawing while talking.
+              marks.forEach((m, k) => drawn.push({ ...m, i: drawn.length, delay: 0.15 + k * per, dur: m.kind === "write" ? Math.min(2.2, 0.35 + (m.text?.length ?? 4) * 0.06) : 0.7 }));
+              drewAny = true;
+              optsRef.current.onMarks([...drawn]);
+            });
+            if (marks.length) answer += ` [drew: ${marks.map((m) => m.kind + (m.text ? ` "${m.text}"` : "")).join(", ")}]`;
           } else if (ev.type === "status") {
             if (statusId === null) statusId = push({ type: "status", text: ev.text });
           } else if (ev.type === "tool") {
             clearStatus();
             const n = ev.name, inp = ev.input;
-            if (n === "draw_on_frame") { push({ type: "marks", marks: inp.marks, caption: inp.caption }); optsRef.current.onMarks(inp.marks); }
-            else if (n === "whiteboard") push({ type: "whiteboard", title: inp.title, lines: inp.lines });
+            if (n === "whiteboard") push({ type: "whiteboard", title: inp.title, lines: inp.lines });
             else if (n === "classmate_chime") {
               // A chime splits Quill's message so the chat reads in order.
               if (quillId !== null) { const q = quillId; patch(q, (it) => (it.type === "quill" ? { ...it, streaming: false } : it)); quillId = null; }
@@ -99,8 +120,9 @@ export function useTutor(opts: { lessonId: string; voices: boolean; onMarks: (m:
         }
       }
       voice.current?.flush("quill");
+      if (tail.trim()) { const line = tail.trim(); voice.current?.say(line, "quill", () => { push({ type: "quill", text: line, streaming: false }); }); }
       if (quillId !== null) { const q = quillId; patch(q, (it) => (it.type === "quill" ? { ...it, streaming: false } : it)); }
-      history.current.push({ role: "user", text: question }, { role: "assistant", text: answer || "(showed something on the board)" });
+      history.current.push({ role: "user", text: question }, { role: "assistant", text: answer || (drewAny ? "(drew on the board)" : "(answered)") });
     } catch (e) {
       clearStatus();
       if (!(e instanceof DOMException && e.name === "AbortError")) push({ type: "error", text: "Old Quill lost his train of thought. Try again?" });

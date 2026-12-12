@@ -1,7 +1,7 @@
 import "server-only";
 import { getCourse } from "./course";
 import { BADGES, levelFor } from "./game";
-import { retrievability, toCard } from "./srs";
+import { creatureFor, retrievability, toCard } from "./srs";
 import type { UserRecord } from "./types";
 
 export type RegionStatus = "locked" | "open" | "lesson-done" | "cleared";
@@ -59,6 +59,30 @@ export function dueCards(u: UserRecord, now = new Date()) {
   return Object.values(u.cards).filter((s) => toCard(s).due.getTime() <= now.getTime());
 }
 
+/** Where the fog creatures are, how bright each region's memory is, and when the next one appears. */
+function fog(u: UserRecord) {
+  const course = getCourse();
+  const regionOf: Record<string, string> = {};
+  for (const r of course.regions) for (const k of course.lessons[r.lessonId].cards) regionOf[k.id] = r.id;
+  const now = new Date();
+  const dueByRegion: Record<string, { count: number; top: string[] }> = {};
+  const mem: Record<string, number[]> = {};
+  let nextDue: string | null = null;
+  for (const s of Object.values(u.cards)) {
+    const rid = regionOf[s.cardId]; if (!rid) continue;
+    const c = toCard(s);
+    if (c.due.getTime() <= now.getTime()) {
+      const d = (dueByRegion[rid] ??= { count: 0, top: [] });
+      d.count++; d.top.push(creatureFor(s, now).creature);
+    } else if (!nextDue || c.due.toISOString() < nextDue) nextDue = c.due.toISOString();
+    (mem[rid] ??= []).push(c.reps === 0 ? 1 : retrievability(s, now));
+  }
+  const rank: Record<string, number> = { thornback: 0, hollow: 1, fogmoth: 2, shade: 3, wisp: 4, stag: 5 };
+  for (const d of Object.values(dueByRegion)) d.top = d.top.sort((a, b) => rank[a] - rank[b]).slice(0, 3);
+  const memoryByRegion = Object.fromEntries(Object.entries(mem).map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / v.length]));
+  return { dueByRegion, memoryByRegion, nextDue };
+}
+
 export function snapshot(u: UserRecord) {
   const course = getCourse();
   const st = regionStatuses(u);
@@ -85,6 +109,7 @@ export function snapshot(u: UserRecord) {
     cleared: course.regions.filter((r) => st[r.id] === "cleared").length,
     nextStop: nextStop ?? null,
     due: dueCards(u).length,
+    ...fog(u),
     deck: Object.keys(u.cards).length,
     mastery: { overall: m.overall, byConcept: m.byConcept },
     badges: Object.entries(u.badges).map(([id, at]) => ({ id, at, ...(BADGES[id] ?? course.regions.find((r) => r.badge.id === id)?.badge ?? { name: id, desc: "" }) })),

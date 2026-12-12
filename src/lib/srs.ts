@@ -42,3 +42,15 @@ export function retrievability(s: StoredCard, now = new Date()) {
   if (c.reps === 0) return 0;
   return f.retrievability(c, now);
 }
+
+export type Creature = "wisp" | "thornback" | "hollow" | "stag" | "fogmoth" | "shade";
+/** The fog creature a card shows up as, from its memory state (see design/encounters-spec.md). */
+export function creatureFor(s: StoredCard, now = new Date()): { creature: Creature; pips: 1 | 2 | 3 } {
+  const c = toCard(s);
+  if (c.reps === 0) return { creature: "wisp", pips: 1 };
+  if (c.lapses >= 2 || c.state === 3) return { creature: "thornback", pips: 3 };
+  if (f.retrievability(c, now) < 0.6) return { creature: "hollow", pips: 3 };
+  if (c.stability >= 21) return { creature: "stag", pips: 1 };
+  if (c.stability < 4) return { creature: "fogmoth", pips: 2 };
+  return { creature: "shade", pips: 2 };
+}

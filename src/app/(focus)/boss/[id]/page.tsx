@@ -7,6 +7,7 @@ import { useApp } from "@/components/AppState";
 import { QuizRunner, type PubQ, type SubmitResult } from "@/components/QuizRunner";
 import { api } from "@/lib/client/api";
 import { sfx } from "@/lib/client/sfx";
+import { setMood } from "@/lib/client/music";
 
 type Reg = { id: string; name: string; order: number; boss: { name: string; title: string; taunt: string; questions: PubQ[] }; badge: { name: string } };
 
@@ -28,7 +29,7 @@ function BossPage() {
 
   if (stage === "fight") return (
     <QuizRunner key={attempt} kind="boss" scope={id} questions={reg.boss.questions}
-      onDone={(r) => { setRes(r); celebrate(r.rewards); setStage(r.passed ? "won" : "lost"); sfx(r.passed ? "victory" : "wrong"); }}
+      onDone={(r) => { setRes(r); celebrate(r.rewards); setStage(r.passed ? "won" : "lost"); sfx(r.passed ? "victory" : "wrong"); if (r.passed) setMood("victory"); }}
       header={<div className="mt-4 flex items-center gap-3"><img src={`/art/bosses/${id}.webp`} alt="" className="h-10 w-10 rounded-lg object-cover ring-1 ring-[var(--danger)]/50" /><div><p className="eyebrow !text-[var(--danger)]">Checkpoint</p><p className="font-[family-name:var(--font-display)] text-[16px] font-semibold">{reg.boss.name}</p></div><span className="ml-auto text-[12px] text-[var(--muted)]">two right to pass</span></div>} />
   );
 
@@ -48,7 +49,10 @@ function BossPage() {
             {status === "open" || status === "locked" ? (
               <><p className="mt-6 text-[14px] text-[var(--muted)]">Finish the lesson first. Old Quill won't let you face this one unprepared.</p><Link href="/" className="btn-ghost mt-3 w-full">Back to the map</Link></>
             ) : (
-              <button onClick={() => { setStage("fight"); sfx("boss"); }} className="btn-cta mt-7 h-12 w-full">{status === "cleared" ? "Face it again" : "Face the guardian"}</button>
+              <>
+                <button onClick={() => { setStage("fight"); sfx("boss"); }} className="btn-cta mt-7 h-12 w-full">{status === "cleared" ? "Face it again" : "Face the guardian"}</button>
+                <Link href={`/encounter?mode=boss&region=${id}&next=${encodeURIComponent(`/boss/${id}`)}`} className="btn-ghost mt-2 h-12 w-full">Sharpen up first</Link>
+              </>
             )}
           </motion.div>
         )}

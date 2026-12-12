@@ -13,6 +13,8 @@ import "@fontsource/kalam/700.css";
 import "./globals.css";
 import { AppState } from "@/components/AppState";
 import { Toasts } from "@/components/Shell";
+import { MusicByRoute } from "@/components/Music";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Lanternpath · How AI Works, Visually",
@@ -29,7 +31,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full">
-      <body className="min-h-dvh"><AppState>{children}<Toasts /></AppState></body>
+      <body className="min-h-dvh"><AppState>{children}<Toasts /><Suspense fallback={null}><MusicByRoute /></Suspense></AppState></body>
     </html>
   );
 }

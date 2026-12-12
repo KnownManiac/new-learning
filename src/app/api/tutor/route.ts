@@ -8,6 +8,7 @@ import { runTutor } from "@/lib/tutor";
 const B = z.object({
   lessonId: z.string(), t: z.number().min(0), question: z.string().min(1).max(1200),
   frame: z.string().max(3_000_000).nullish(),
+  grid: z.string().max(3_000_000).nullish(),
   history: z.array(z.object({ role: z.enum(["user", "assistant"]), text: z.string().max(4000) })).max(20).default([]),
 });
 

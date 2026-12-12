@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useApp } from "./AppState";
+import { MusicToggle } from "./Music";
 
 export function MasteryRing({ value, size = 40, stroke = 4, label = true }: { value: number; size?: number; stroke?: number; label?: boolean }) {
   const r = (size - stroke) / 2; const c = 2 * Math.PI * r;
@@ -21,6 +22,7 @@ export function MasteryRing({ value, size = 40, stroke = 4, label = true }: { va
 const Icon = {
   flame: <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="var(--streak)" strokeWidth="1.7"><path d="M12 3c1 3 4 4.5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1.5.8 2.5 2 2.5 0-3-1-5 0-7.5z" /></svg>,
   shard: <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="var(--shard)" strokeWidth="1.7"><path d="M12 3l6 6-6 12-6-12z M6 9h12" /></svg>,
+  fog: <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="var(--streak)" strokeWidth="1.7"><path d="M5 20c0-6 2-12 7-12s7 6 7 12l-2-2-2 2-3-2-3 2-2-2z" /><circle cx="10" cy="13" r=".8" fill="var(--streak)" /><circle cx="14" cy="13" r=".8" fill="var(--streak)" /></svg>,
   map: <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="var(--text)" strokeWidth="1.7"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14" /></svg>,
 };
 
@@ -41,7 +43,8 @@ export function Hud() {
         </Link>
         <div className="ml-auto flex items-center gap-3 font-[family-name:var(--font-label)] text-[14px] font-semibold">
           <span className="flex items-center gap-1" aria-label={`${me?.streak.count ?? 0} day streak`}>{Icon.flame}{me?.streak.count ?? 0}</span>
-          <span className="flex items-center gap-1" aria-label={`${me?.shards ?? 0} shards`}>{Icon.shard}{me?.shards ?? 0}</span>
+          {!!me?.due && <Link href="/encounter" className="flex items-center gap-1 text-[var(--streak)]" aria-label={`${me.due} creatures in the fog`}>{Icon.fog}{me.due}</Link>}
+          <MusicToggle className="!h-8 !w-8" />
           <span aria-label={`Mastery ${Math.round((me?.mastery.overall ?? 0) * 100)}%`}><MasteryRing value={me?.mastery.overall ?? 0} size={30} stroke={3} /></span>
         </div>
       </header>
@@ -65,14 +68,14 @@ export function Hud() {
         <div className="pointer-events-auto mt-2 flex gap-2">
           <Stat icon={Icon.flame} v={me?.streak.count ?? 0} l="day streak" />
           <Stat icon={Icon.map} v={`${me?.cleared ?? 0} / 7`} l="regions" />
-          <Stat icon={Icon.shard} v={me?.shards ?? 0} l="shards" />
+          {!!me?.due && <Link href="/encounter"><Stat icon={Icon.fog} v={me.due} l="in the fog" /></Link>}
         </div>
       </header>
       <nav className="glass fixed right-6 top-5 z-30 hidden h-10 items-center gap-1 !rounded-full px-1.5 md:flex" aria-label="Main">
         <TopLink href="/" label="Map" />
-        <TopLink href="/review" label={`Review${me?.due ? ` · ${me.due}` : ""}`} />
         <TopLink href="/journal" label="Journal" />
         <TopLink href="/you" label="You" />
+        <MusicToggle />
       </nav>
     </>
   );
@@ -89,8 +92,7 @@ function TopLink({ href, label }: { href: string; label: string }) {
 export function TabBar() {
   const p = usePathname(); const { me } = useApp();
   const tabs = [
-    { href: "/", label: "Map", d: "M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14" },
-    { href: "/review", label: "Review", d: "M5 4h10a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z M9 8h5 M9 12h5 M17 7h2v13", badge: me?.due },
+    { href: "/", label: "Map", d: "M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14", badge: me?.due },
     { href: "/journal", label: "Journal", d: "M6 3h11a1 1 0 0 1 1 1v16l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z M9 8h6 M9 12h4" },
     { href: "/you", label: "You", d: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c1-4 4-6 8-6s7 2 8 6" },
   ];

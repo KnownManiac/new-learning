@@ -4,6 +4,9 @@ import { motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useApp } from "@/components/AppState";
 import { Face } from "@/components/TutorPanel";
+import { MapLayer } from "@/components/MapLayer";
+import { Creature } from "@/components/Creature";
+import { useRouter } from "next/navigation";
 import { CAST } from "@/lib/cast";
 import { sfx } from "@/lib/client/sfx";
 import type { Snapshot } from "@/lib/progress";
@@ -41,12 +44,12 @@ export default function MapPage() {
   if (!me) return <div className="grid min-h-dvh place-items-center"><p className="hand animate-pulse text-xl text-[var(--muted)]">Lighting the lanterns…</p></div>;
 
   const markers = (labelAll: boolean) => me.regions.map((r, i) => (
-    <Marker key={r.id} r={r} n={i + 1} current={r.id === current} selected={r.id === sel} label={labelAll || r.id === current || r.id === sel}
+    <Marker key={r.id} r={r} n={i + 1} memory={me.memoryByRegion[r.id]} current={r.id === current} selected={r.id === sel} label={labelAll || r.id === current || r.id === sel}
       onClick={() => { if (r.status === "locked") { sfx("wrong"); setSel(r.id); } else { sfx("tap"); setSel(r.id); } }} />
   ));
   const quillLine = !me.user.placed ? "Before we set off, let me see what you already know. Five minutes, no penalties."
     : me.cleared === 7 ? "Every region cleared. The fog never fully lifts, but you know its shape now."
-    : me.due > 0 ? `${me.due} of your cards are fading. A quick review keeps them bright.`
+    : me.due > 0 ? `${me.due === 1 ? "A shape" : `${["", "", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][me.due] ?? me.due} shapes`} in the fog behind us. Best to greet them before they grow.`
     : "The path is lit. Every step forward is a step toward the Black Box.";
 
   return (
@@ -55,6 +58,7 @@ export default function MapPage() {
       <div className="fixed inset-0 hidden overflow-hidden md:block">
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: "max(100vw, 150vh)", height: "max(100vh, 66.667vw)" }}>
           <img src="/art/map.webp" alt="Map of the seven regions" className="absolute inset-0 h-full w-full" />
+          <MapLayer me={me} pos={POS} />
           {markers(true)}
         </div>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,transparent_55%,#0B142699)]" />
@@ -64,6 +68,7 @@ export default function MapPage() {
       <div ref={strip} className="relative h-[58svh] overflow-x-auto overflow-y-hidden md:hidden" style={{ scrollbarWidth: "none" }}>
         <div className="relative h-full" style={{ width: "calc(58svh * 1.5)" }}>
           <img src="/art/map.webp" alt="Map of the seven regions" className="absolute inset-0 h-full w-full" />
+          <MapLayer me={me} pos={POS} compact />
           {markers(false)}
         </div>
       </div>
@@ -85,13 +90,7 @@ export default function MapPage() {
           </Link>
         )}
         {region && <NextStop r={region} me={me} />}
-        {me.due > 0 && (
-          <Link href="/review" className="glass flex items-center gap-3 p-4">
-            <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" fill="none" stroke="var(--text)" strokeWidth="1.5"><path d="M5 4h10a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z M9 8h5 M9 12h5" /></svg>
-            <div className="min-w-0"><p className="eyebrow">Daily review</p><p className="text-[14px]"><b>{me.due} cards</b> are fading from memory</p></div>
-            <span className="ml-auto font-[family-name:var(--font-label)] text-[12px] font-semibold text-[var(--amber)]">+{me.due * 10} XP</span>
-          </Link>
-        )}
+        <FogCard me={me} />
         <Party />
       </section>
 
@@ -104,13 +103,13 @@ export default function MapPage() {
   );
 }
 
-function Marker({ r, n, current, selected, label, onClick }: { r: R; n: number; current: boolean; selected: boolean; label: boolean; onClick: () => void }) {
+function Marker({ r, n, current, selected, label, onClick, memory }: { r: R; n: number; current: boolean; selected: boolean; label: boolean; onClick: () => void; memory?: number }) {
   const [x, y] = POS[r.id];
   const state = r.status === "cleared" ? "done" : r.status === "locked" ? "locked" : "current";
   const fill = state === "done" ? "var(--done)" : state === "locked" ? "var(--lock)" : "var(--cur)";
   return (
     <button onClick={onClick} aria-label={`${r.name}: ${r.status === "locked" ? "locked" : r.status === "cleared" ? "cleared" : "open"}`}
-      className="absolute z-10 grid h-12 w-12 -translate-x-1/2 -translate-y-[70%] place-items-center" style={{ left: `${x}%`, top: `${y}%` }}>
+      className="absolute z-10 grid h-12 w-12 -translate-x-1/2 -translate-y-[70%] place-items-center transition-opacity" style={{ left: `${x}%`, top: `${y}%`, opacity: memory === undefined || memory >= 0.9 ? 1 : Math.max(0.55, 0.55 + (memory - 0.5) * 1.1) }}>
       {current && state !== "done" && (
         <>
           <motion.span className="absolute h-14 w-14 rounded-full bg-[#FFC766]/20" animate={{ scale: [1, 1.5], opacity: [0.5, 0] }} transition={{ repeat: Infinity, duration: 2.4 }} />
@@ -133,6 +132,7 @@ function Marker({ r, n, current, selected, label, onClick }: { r: R; n: number; 
 }
 
 function NextStop({ r, me }: { r: R; me: Snapshot }) {
+  const router = useRouter();
   const locked = r.status === "locked";
   const href = r.status === "lesson-done" ? `/boss/${r.id}` : `/learn/${r.lessonId}`;
   const verb = locked ? "Locked" : r.status === "cleared" ? "Walk it again" : r.status === "lesson-done" ? `Face ${r.boss.name}` : r.watched > 20 ? "Continue the journey" : "Begin";
@@ -152,7 +152,12 @@ function NextStop({ r, me }: { r: R; me: Snapshot }) {
       {locked || !r.ready ? (
         <button disabled className="btn-cta mt-3 w-full">{locked ? "Locked" : "Video still rendering"}</button>
       ) : (
-        <Link href={href} onClick={() => sfx("open")} className="btn-cta mt-3 w-full">{verb}</Link>
+        <Link href={href} onClick={(e) => {
+          sfx("open");
+          // Once a day, if the fog has gathered, a few creatures meet you on the path before you go on.
+          const today = new Date().toISOString().slice(0, 10);
+          if (me.due >= 3 && r.status !== "cleared" && localStorage.getItem("nl_ambush") !== today) { e.preventDefault(); router.push(`/encounter?mode=ambush&region=${r.id}&next=${encodeURIComponent(href)}`); }
+        }} className="btn-cta mt-3 w-full">{verb}</Link>
       )}
     </motion.div>
   );
@@ -175,5 +180,27 @@ function Party() {
         ))}
       </ul>
     </div>
+  );
+}
+
+function FogCard({ me }: { me: Snapshot }) {
+  if (!me.deck) return null;
+  const regions = Object.keys(me.dueByRegion);
+  if (!me.due) {
+    const h = me.nextDue ? Math.max(1, Math.round((Date.parse(me.nextDue) - Date.now()) / 36e5)) : null;
+    return (
+      <div className="glass flex min-h-14 items-center gap-3 px-4 py-2.5 text-[13px] text-[var(--muted)]">
+        <span className="flex-1">The path is quiet.{h ? ` Next creature expected ${h < 24 ? `in about ${h} hours` : `in about ${Math.round(h / 24)} days`}.` : ""}</span>
+        <Link href="/encounter?mode=scout" className="shrink-0 font-semibold text-[var(--shard)] hover:underline">Scout the fog</Link>
+      </div>
+    );
+  }
+  const faces = regions.flatMap((id) => me.dueByRegion[id].top.map((k) => ({ k, id }))).slice(0, 3);
+  return (
+    <Link href="/encounter" onClick={() => sfx("open")} className="glass flex min-h-[76px] items-center gap-3 p-4">
+      <div className="flex shrink-0 -space-x-2">{faces.map((f, i) => <Creature key={i} kind={f.k} region={f.id} size={32} round />)}</div>
+      <div className="min-w-0"><p className="eyebrow !text-[var(--streak)]">Fog on the path</p><p className="text-[14px]"><b>{me.due} creature{me.due > 1 ? "s" : ""}</b> across {regions.length} region{regions.length > 1 ? "s" : ""}</p></div>
+      <span className="ml-auto font-[family-name:var(--font-label)] text-[12px] font-semibold text-[var(--amber)]">+{me.due * 10} XP</span>
+    </Link>
   );
 }
