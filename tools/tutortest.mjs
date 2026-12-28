@@ -1,12 +1,13 @@
 // node tools/tutortest.mjs <lesson> <t> "<question>" <outprefix>
 import { chromium } from "playwright";
 const [, , lesson, t, q, out] = process.argv;
+const B = process.env.BASE ?? "http://localhost:3000";
 const b = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
 const page = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
 page.on("pageerror", (e) => console.log("pageerror:", e.message.slice(0, 200)));
-await page.goto("http://localhost:3001/signin");
+await page.goto(`${B}/signin`);
 await page.evaluate(() => fetch("/api/auth/dev", { method: "POST" }));
-await page.goto(`http://localhost:3001/learn/${lesson}`, { waitUntil: "networkidle" });
+await page.goto(`${B}/learn/${lesson}`, { waitUntil: "networkidle" });
 await page.evaluate((t) => { const v = document.querySelector("video"); v.currentTime = Number(t); }, t);
 await page.waitForTimeout(1500);
 const t0 = Date.now();

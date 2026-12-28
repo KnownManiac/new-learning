@@ -1,9 +1,10 @@
 #!/bin/bash
-# usage: publish.sh module Scene lesson-id   (after a 1080p render)
+# usage: publish.sh module Scene lesson-id [quality-dir]   (after a render; quality-dir defaults to 1080p30)
 cd "$(dirname "$0")"
 ROOT="$(cd ../.. && pwd)"
+Q="${4:-1080p30}"
 mkdir -p "$ROOT/public/lessons" "$ROOT/content/lessons"
-cp "media/videos/$1/1080p30/$2.mp4" "$ROOT/public/lessons/$3.mp4"
+cp "media/videos/$1/$Q/$2.mp4" "$ROOT/public/lessons/$3.mp4"
 cp "../out/$3.json" "$ROOT/content/lessons/$3.json"
 python3 - "$3" "$ROOT" <<'PY'
 import sys, re

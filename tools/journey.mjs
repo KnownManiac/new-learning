@@ -1,6 +1,6 @@
 // Map movement + encounters test. node tools/journey.mjs <outdir> [phone|desk]
 import { chromium, devices } from "playwright";
-const out = process.argv[2], mode = process.argv[3] ?? "desk", base = "http://localhost:3001";
+const out = process.argv[2], mode = process.argv[3] ?? "desk", base = process.env.BASE ?? "http://localhost:3000";
 const b = await chromium.launch();
 const ctx = await b.newContext(mode === "phone" ? { ...devices["iPhone 14"] } : { viewport: { width: 1440, height: 900 } });
 const page = await ctx.newPage();

@@ -1,6 +1,6 @@
 // End-to-end: dev login → watch L1 (simulated via ticks) → quiz → boss → map. Screens at phone/desktop.
 import { chromium, devices } from "playwright";
-const base = "http://localhost:3100"; const out = process.argv[2]; const mode = process.argv[3] ?? "phone";
+const base = process.env.BASE ?? "http://localhost:3000"; const out = process.argv[2]; const mode = process.argv[3] ?? "phone";
 const b = await chromium.launch();
 const ctx = await b.newContext(mode === "phone" ? { ...devices["iPhone 14"] } : { viewport: { width: 1440, height: 900 } });
 const page = await ctx.newPage();

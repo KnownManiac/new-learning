@@ -12,10 +12,13 @@ from manim import *
 ROOT = Path(__file__).resolve().parent
 AUDIO = ROOT / "audio"
 AUDIO.mkdir(exist_ok=True)
+(ROOT.parent / "out").mkdir(exist_ok=True)   # manifests and captions land here
 
 BG = "#FBF9F3"; INK = "#1F2A44"; RED_M = "#D2453B"; BLUE_M = "#2F6DB5"
 GREEN_M = "#2E8B57"; ORANGE_M = "#E08A1E"; GREY_M = "#8A8F99"; HL = "#FFE45C"
-HAND = "Noteworthy"; TITLE = "Marker Felt"
+import os as _os
+# macOS fonts by default; set WB_HAND_FONT / WB_TITLE_FONT elsewhere (e.g. "Patrick Hand", "Kalam")
+HAND = _os.environ.get("WB_HAND_FONT", "Noteworthy"); TITLE = _os.environ.get("WB_TITLE_FONT", "Marker Felt")
 VOICE = "aura-2-draco-en"   # Old Quill narrates
 VOICES = {"quill": "aura-2-draco-en", "pip": "aura-2-aries-en", "lyra": "aura-2-pandora-en",
           "brom": "aura-2-hyperion-en", "kestrel": "aura-2-helena-en", "barnaby": "aura-2-atlas-en"}

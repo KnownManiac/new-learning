@@ -1,0 +1,6 @@
+# Python side: the lesson video engine (Manim + Deepgram narration) and the art tools.
+# Install into its own venv, e.g.  pipx install manim==0.19.0 && pipx inject manim av pillow
+manim==0.19.0
+av
+pillow
+numpy

@@ -1,7 +1,7 @@
 // usage: node tools/shoot.mjs <path> <out.png> [phone|desk] [waitMs]
 import { chromium, devices } from "playwright";
 const [, , path = "/", out = "shot.png", mode = "desk", wait = "1500"] = process.argv;
-const base = process.env.BASE ?? "http://localhost:3100";
+const base = process.env.BASE ?? "http://localhost:3000";
 const browser = await chromium.launch();
 const ctx = await browser.newContext(mode === "phone" ? { ...devices["iPhone 14"] } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
 const page = await ctx.newPage();
