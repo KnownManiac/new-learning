@@ -26,7 +26,8 @@ The current direction (answering creatures, honest progress, a 150-video story a
 git clone https://github.com/KnownManiac/new-learning && cd new-learning
 pnpm install
 cp .env.example .env.local      # fill in the keys you were sent; never commit this file
-pnpm dev                        # http://localhost:3000
+pnpm exec next typegen          # once after cloning: generates route types, or tsc fails on RouteContext/LayoutProps
+pnpm dev                        # http://localhost:3000, then "Local test sign-in"
 ```
 
 | Setting in `.env.local` | Needed for |

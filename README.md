@@ -7,6 +7,7 @@ A calm, dark, mobile-first quest game that teaches how AI works. You travel a pa
 ```bash
 pnpm install
 cp .env.example .env.local   # add the keys you were given
+pnpm exec next typegen       # once, so type-checking works
 pnpm dev                     # http://localhost:3000, use "Local test sign-in"
 ```
 
