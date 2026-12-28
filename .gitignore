@@ -47,3 +47,4 @@ lessons/_src/audio/
 lessons/_src/__pycache__/
 lessons/_src/log_*.txt
 lessons/out/
+!.env.example
