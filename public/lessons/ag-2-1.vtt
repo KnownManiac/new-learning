@@ -1,0 +1,130 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.638
+We've come up the hill to the Bead Mill.
+
+2
+00:00:02.638 --> 00:00:05.869
+This is where your helper turns words into beads.
+
+3
+00:00:05.899 --> 00:00:09.475
+A model doesn't read words the way you do.
+
+4
+00:00:09.475 --> 00:00:13.477
+It chops text into small pieces, called tokens.
+
+5
+00:00:13.477 --> 00:00:16.233
+Short words are often one token.
+
+6
+00:00:16.233 --> 00:00:18.127
+Longer ones get split.
+
+7
+00:00:18.127 --> 00:00:20.969
+So here, four words became seven.
+
+8
+00:00:21.500 --> 00:00:23.300
+Lyra: So is a token a word?
+
+9
+00:00:23.300 --> 00:00:24.930
+Lyra: How many is a page?
+
+10
+00:00:25.400 --> 00:00:27.669
+A bit less than a word, Lyra.
+
+11
+00:00:27.669 --> 00:00:32.443
+In English, plan on around four tokens for every three words.
+
+12
+00:00:32.443 --> 00:00:34.870
+A full page is several hundred.
+
+13
+00:00:35.266 --> 00:00:39.747
+Now, the string those beads sit on has a fixed length.
+
+14
+00:00:39.747 --> 00:00:41.904
+That's the context window.
+
+15
+00:00:41.904 --> 00:00:45.389
+It's everything the model can see at once.
+
+16
+00:00:45.389 --> 00:00:48.296
+Keep talking, and the string fills.
+
+17
+00:00:48.296 --> 00:00:52.615
+New beads come on, and the oldest slide off the end.
+
+18
+00:00:52.615 --> 00:00:54.940
+It can't see those any more.
+
+19
+00:00:54.940 --> 00:01:00.736
+Some tools shrink the old part into a summary, so a little of it stays.
+
+20
+00:01:00.766 --> 00:01:04.397
+When it writes, it adds one bead at a time.
+
+21
+00:01:04.397 --> 00:01:08.112
+For each, it weighs up what could come next.
+
+22
+00:01:08.112 --> 00:01:12.961
+Then it draws one, a little like rolling a weighted dice.
+
+23
+00:01:12.961 --> 00:01:14.151
+Usually bread.
+
+24
+00:01:14.151 --> 00:01:15.767
+Now and then, cake.
+
+25
+00:01:15.767 --> 00:01:21.636
+That's called sampling, and it's why one prompt can give two answers.
+
+26
+00:01:21.666 --> 00:01:25.724
+Some tools give you a dial for this, called temperature.
+
+27
+00:01:25.724 --> 00:01:29.565
+Turn it low, and you nearly always get the favourite.
+
+28
+00:01:29.565 --> 00:01:32.536
+Turn it high, and you get more surprises.
+
+29
+00:01:32.566 --> 00:01:39.236
+Text becomes tokens, the window only holds so many, and each next one is drawn with a bit
+
+30
+00:01:39.236 --> 00:01:39.835
+of luck.
+
+31
+00:01:39.835 --> 00:01:42.040
+Tally will count your answer.
+
+32
+00:01:42.040 --> 00:01:42.876
+Every bead.
+

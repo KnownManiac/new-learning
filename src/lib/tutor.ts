@@ -6,8 +6,9 @@ import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { partialParse } from "@anthropic-ai/sdk/_vendor/partial-json-parser/parser";
 import { CAST } from "./cast";
-import { getCourse } from "./course";
-import { mastery, regionStatuses } from "./progress";
+import { agentModules, courseOf, statusesOf } from "./agents";
+import type { Course } from "./types";
+import { mastery } from "./progress";
 import { secret } from "./secrets";
 import type { UserRecord } from "./types";
 
@@ -79,15 +80,14 @@ Kinds: circle (centre x,y, radius r, about 0.03 to 0.12); arrow (from x,y to x2,
     input_schema: { type: "object", properties: { query: { type: "string" } }, required: ["query"] } },
 ];
 
-function systemPrompt() {
-  const c = getCourse();
+function systemPrompt(c: Course) {
   const outline = c.regions.map((r, i) => {
     const l = c.lessons[r.lessonId];
     const ch = l.chapters.map((x) => `    ${x.t.toFixed(0)}s ${x.title}`).join("\n");
     return `${i + 1}. ${r.name} — lesson "${l.title}" (id ${l.id}, ${l.duration ? Math.round(l.duration) + "s" : "not rendered yet"}): ${r.topic}\n${ch}`;
   }).join("\n");
   const cast = Object.entries(CAST).map(([id, p]) => `- ${p.name} (${id}, ${p.role}): ${p.persona}`).join("\n");
-  return `You are Old Quill, the guide and tutor in "How AI Works, Visually", a calm fantasy-quest course that teaches how modern AI works through seven regions and short whiteboard videos.
+  return `You are Old Quill, the guide and tutor in "${c.title}", a calm fantasy-quest course told through places on a map and short whiteboard videos. ${c.tagline}
 
 The learner has paused a lesson video to ask you something. You see the frame they paused on, the narration around that moment, and their question.
 
@@ -117,7 +117,7 @@ function client() {
 }
 
 function transcript(lessonId: string, from = 0, to = Infinity) {
-  const l = getCourse().lessons[lessonId];
+  const l = courseOf(lessonId).lessons[lessonId];
   if (!l) return `No lesson with id ${lessonId}.`;
   if (!l.script.length) return `Lesson ${lessonId} has no narration yet.`;
   return l.script.filter((s) => s.t1 >= from && s.t0 <= to).map((s) => `[${s.t0.toFixed(1)}–${s.t1.toFixed(1)}s] ${CAST[s.speaker as keyof typeof CAST]?.name ?? s.speaker}: ${s.text}`).join("\n");
@@ -131,14 +131,15 @@ const srcCache = new Map<string, string>();
 /** The Manim source that draws a lesson's board. Scene coordinates: x from -7.11 (left) to 7.11, y from 4 (top) to -4. */
 function boardSource(lessonId: string) {
   if (srcCache.has(lessonId)) return srcCache.get(lessonId)!;
-  const f = path.join(process.cwd(), "lessons/_src", `${SRC[lessonId]}.py`);
-  const out = SRC[lessonId] && existsSync(f) ? readFileSync(f, "utf8") : "";
+  const mod = SRC[lessonId] ?? agentModules()[lessonId];
+  const f = path.join(process.cwd(), "lessons/_src", `${mod}.py`);
+  const out = mod && existsSync(f) ? readFileSync(f, "utf8") : "";
   srcCache.set(lessonId, out);
   return out;
 }
 
 function fullNarration(lessonId: string, t: number) {
-  const l = getCourse().lessons[lessonId];
+  const l = courseOf(lessonId).lessons[lessonId];
   let marked = false; let sec = "";
   const lines: string[] = [];
   for (const s of l.script) {
@@ -152,8 +153,8 @@ function fullNarration(lessonId: string, t: number) {
   return lines.join("\n");
 }
 
-function search(query: string) {
-  const c = getCourse();
+function search(query: string, _c: Course) {
+  const c = _c;
   const words = query.toLowerCase().split(/\W+/).filter((w) => w.length > 2);
   const hits: { score: number; line: string }[] = [];
   for (const r of c.regions) {
@@ -187,12 +188,12 @@ export interface TutorRequest {
 }
 
 export async function* runTutor(u: UserRecord, req: TutorRequest, signal?: AbortSignal): AsyncGenerator<TutorEvent> {
-  const c = getCourse();
+  const c = courseOf(req.lessonId);
   const lesson = c.lessons[req.lessonId];
   if (!lesson) { yield { type: "error", message: "Unknown lesson." }; return; }
   const region = c.regions.find((r) => r.lessonId === lesson.id)!;
   const chapter = [...lesson.chapters].reverse().find((ch) => ch.t <= req.t)?.title ?? "Introduction";
-  const st = regionStatuses(u);
+  const st = statusesOf(u, c);
   const m = mastery(u);
   const shaky = Object.entries(m.byConcept).filter(([, v]) => v.score < 0.6).map(([k]) => c.concepts[k]?.name).filter(Boolean);
   const strong = Object.entries(m.byConcept).filter(([, v]) => v.score >= 0.8).map(([k]) => c.concepts[k]?.name).filter(Boolean);
@@ -237,7 +238,7 @@ ${fullNarration(lesson.id, req.t)}`;
   }
 
   const anthropic = client();
-  const system = systemPrompt();
+  const system = systemPrompt(c);
   const concepts = new Set<string>();
   for (const [id, info] of Object.entries(c.concepts)) {
     const q = req.question.toLowerCase();
@@ -327,7 +328,7 @@ ${fullNarration(lesson.id, req.t)}`;
         const i = input as z.infer<typeof IN.read_lesson_transcript>;
         results.push({ type: "tool_result", tool_use_id: t.id, content: transcript(i.lessonId, i.from, i.to) });
       } else {
-        results.push({ type: "tool_result", tool_use_id: t.id, content: search((input as { query: string }).query) });
+        results.push({ type: "tool_result", tool_use_id: t.id, content: search((input as { query: string }).query, c) });
       }
     }
     messages.push({ role: "user", content: results });

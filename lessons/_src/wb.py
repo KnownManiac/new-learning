@@ -43,6 +43,11 @@ def spoken(text):
         text = re.sub(r"(?<![\w])" + re.escape(k) + r"(?![\w])", v, text)
     return text
 
+# Some networks have broken IPv6, which makes each request hang: try IPv4 addresses first.
+import socket as _socket
+_gai = _socket.getaddrinfo
+_socket.getaddrinfo = lambda *a, **k: sorted(_gai(*a, **k), key=lambda r: r[0] != _socket.AF_INET)
+
 def tts(text, pad=0.35, voice=None):
     voice = voice or VOICE
     text = spoken(text)
@@ -53,15 +58,15 @@ def tts(text, pad=0.35, voice=None):
         req = urllib.request.Request(url, data=json.dumps({"text": text}).encode(),
                                      headers={"Authorization": "Token " + _key(),
                                               "Content-Type": "application/json"})
-        for attempt in range(4):
+        for attempt in range(6):
             try:
-                with urllib.request.urlopen(req, timeout=180) as r:
+                with urllib.request.urlopen(req, timeout=40) as r:
                     pcm = r.read()
                 break
             except Exception:
-                if attempt == 3:
+                if attempt == 5:
                     raise
-                import time; time.sleep(5 * (attempt + 1))
+                import time; time.sleep(2 * (attempt + 1))
         pcm += b"\x00\x00" * int(pad * SR)
         with wave.open(str(p), "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm)
@@ -202,7 +207,7 @@ class Lecture(Scene):
         self.camera.background_color = BG
         self.sched = []
         self.cap = VGroup(); self.cap.cur = None
-        def upd(m):
+        def upd(m, dt=0):  # taking dt keeps Manim drawing frames during still waits, so captions keep changing
             t = self.renderer.time
             txt = next((c for s, e, c in self.sched if s <= t < e), "")
             if txt != m.cur:

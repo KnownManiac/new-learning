@@ -56,7 +56,8 @@ export function mastery(u: UserRecord, now = new Date()) {
 }
 
 export function dueCards(u: UserRecord, now = new Date()) {
-  return Object.values(u.cards).filter((s) => toCard(s).due.getTime() <= now.getTime());
+  // (cards whose id starts with ag- belong to the Agent AI world, which has its own revision)
+  return Object.values(u.cards).filter((s) => !s.cardId.startsWith("ag-") && toCard(s).due.getTime() <= now.getTime());
 }
 
 /** Where the fog creatures are, how bright each region's memory is, and when the next one appears. */
@@ -110,7 +111,7 @@ export function snapshot(u: UserRecord) {
     nextStop: nextStop ?? null,
     due: dueCards(u).length,
     ...fog(u),
-    deck: Object.keys(u.cards).length,
+    deck: Object.keys(u.cards).filter((k) => !k.startsWith("ag-")).length,
     mastery: { overall: m.overall, byConcept: m.byConcept },
     badges: Object.entries(u.badges).map(([id, at]) => ({ id, at, ...(BADGES[id] ?? course.regions.find((r) => r.badge.id === id)?.badge ?? { name: id, desc: "" }) })),
   };

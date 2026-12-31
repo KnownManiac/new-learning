@@ -1,0 +1,132 @@
+{
+ "id": "ag-2-4",
+ "duration": 95.2,
+ "chapters": [
+  {
+   "t": 7.63,
+   "title": "Two kinds of well"
+  },
+  {
+   "t": 19.13,
+   "title": "What thinking looks like"
+  },
+  {
+   "t": 48.03,
+   "title": "What it costs you"
+  },
+  {
+   "t": 63.2,
+   "title": "Which well?"
+  },
+  {
+   "t": 73.13,
+   "title": "When you can't decide"
+  },
+  {
+   "t": 82.17,
+   "title": "What you carry"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 7.63,
+   "speaker": "quill",
+   "text": "Quiet now. These are the Echo Wells. Some are shallow, and some go down a very long way.",
+   "section": ""
+  },
+  {
+   "t0": 7.63,
+   "t1": 9.68,
+   "speaker": "quill",
+   "text": "Models come in both kinds.",
+   "section": ""
+  },
+  {
+   "t0": 9.68,
+   "t1": 19.1,
+   "speaker": "quill",
+   "text": "A shallow one answers straight away. A deep one, called a reasoning model, works on the problem first, and then answers.",
+   "section": "Two kinds of well"
+  },
+  {
+   "t0": 19.13,
+   "t1": 34.68,
+   "speaker": "quill",
+   "text": "Here's what that work looks like. Forty rolls, a small oven, and a fair at nine. It takes the problem apart, one step at a time. Batches, minutes, the drive. Then it tells you to start by seven.",
+   "section": "Two kinds of well"
+  },
+  {
+   "t0": 35.2,
+   "t1": 39.35,
+   "speaker": "barnaby",
+   "text": "Always pick the biggest, smartest model! Why would anyone not?",
+   "section": "What thinking looks like"
+  },
+  {
+   "t0": 39.83,
+   "t1": 47.66,
+   "speaker": "quill",
+   "text": "Because you'd wait a minute and pay more to fix a typo, Barnaby. Nobody lowers a bucket sixty feet to wash one cup.",
+   "section": "What thinking looks like"
+  },
+  {
+   "t0": 48.03,
+   "t1": 57.94,
+   "speaker": "quill",
+   "text": "Thinking takes time and money. On hard problems it's worth it. On simple sorting, both do about as well, so you're paying for nothing.",
+   "section": "What thinking looks like"
+  },
+  {
+   "t0": 57.94,
+   "t1": 63.18,
+   "speaker": "quill",
+   "text": "That's my sketch, by the way. Real numbers change with every new model.",
+   "section": "What it costs you"
+  },
+  {
+   "t0": 63.2,
+   "t1": 65.95,
+   "speaker": "quill",
+   "text": "So which well would you use for these?",
+   "section": "What it costs you"
+  },
+  {
+   "t0": 65.95,
+   "t1": 73.11,
+   "speaker": "quill",
+   "text": "Lots of simple things, use the fast one. Several steps that depend on each other, use the deep one.",
+   "section": "Which well?"
+  },
+  {
+   "t0": 73.13,
+   "t1": 82.16,
+   "speaker": "quill",
+   "text": "Not sure? Start small. If the answers aren't good enough, go deeper. And test both on ten real examples of your own.",
+   "section": "Which well?"
+  },
+  {
+   "t0": 82.17,
+   "t1": 89.87,
+   "speaker": "quill",
+   "text": "How hard is it, how fast do you need it, and what does it cost. Those three choose the well.",
+   "section": "When you can't decide"
+  },
+  {
+   "t0": 89.87,
+   "t1": 94.4,
+   "speaker": "quill",
+   "text": "One well left. It answers beautifully, and it's empty.",
+   "section": "What you carry"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "barnaby-biggest",
+   "speaker": "barnaby",
+   "question": "Always pick the biggest, smartest model! Why would anyone not?",
+   "t0": 34.7,
+   "t1": 48.03
+  }
+ ]
+}

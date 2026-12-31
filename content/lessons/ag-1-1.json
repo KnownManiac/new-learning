@@ -1,0 +1,163 @@
+{
+ "id": "ag-1-1",
+ "duration": 98.37,
+ "chapters": [
+  {
+   "t": 10.9,
+   "title": "It answers"
+  },
+  {
+   "t": 26.67,
+   "title": "It goes and does"
+  },
+  {
+   "t": 43.1,
+   "title": "Round and round"
+  },
+  {
+   "t": 73.77,
+   "title": "One test"
+  },
+  {
+   "t": 86.2,
+   "title": "What you carry"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 5.47,
+   "speaker": "quill",
+   "text": "Evening, traveller. Nearly every app now says it has an agent inside.",
+   "section": ""
+  },
+  {
+   "t0": 5.47,
+   "t1": 10.87,
+   "speaker": "quill",
+   "text": "So let's learn to tell a helper that talks from a helper that works.",
+   "section": ""
+  },
+  {
+   "t0": 10.9,
+   "t1": 13.79,
+   "speaker": "quill",
+   "text": "You ask a chatbot for a table on Friday.",
+   "section": ""
+  },
+  {
+   "t0": 13.79,
+   "t1": 17.69,
+   "speaker": "quill",
+   "text": "It replies with a nice restaurant, and a phone number.",
+   "section": "It answers"
+  },
+  {
+   "t0": 17.69,
+   "t1": 26.65,
+   "speaker": "quill",
+   "text": "Then it stops. You make the call, you pick the time, you write it down. The words were its job, and the work is still yours.",
+   "section": "It answers"
+  },
+  {
+   "t0": 26.67,
+   "t1": 31.69,
+   "speaker": "quill",
+   "text": "Give the same line to a personal agent, and it treats it as an errand.",
+   "section": "It answers"
+  },
+  {
+   "t0": 31.69,
+   "t1": 37.72,
+   "speaker": "quill",
+   "text": "It reaches for the things you let it use: your calendar, a booking site, your email.",
+   "section": "It goes and does"
+  },
+  {
+   "t0": 37.72,
+   "t1": 43.1,
+   "speaker": "quill",
+   "text": "It sees you're free at seven thirty, books the table, and sends the invite.",
+   "section": "It goes and does"
+  },
+  {
+   "t0": 43.1,
+   "t1": 50.32,
+   "speaker": "quill",
+   "text": "Underneath is a simple loop. It looks at where things stand, it acts, and it checks what happened.",
+   "section": "It goes and does"
+  },
+  {
+   "t0": 50.32,
+   "t1": 55.47,
+   "speaker": "quill",
+   "text": "Then it goes round again. If the table is gone, it tries another time.",
+   "section": "Round and round"
+  },
+  {
+   "t0": 55.47,
+   "t1": 59.89,
+   "speaker": "quill",
+   "text": "It keeps going until the goal is met, or until it needs you.",
+   "section": "Round and round"
+  },
+  {
+   "t0": 60.4,
+   "t1": 64.51,
+   "speaker": "pip",
+   "text": "If I ask for a table and it gives me the phone number, is that an agent?",
+   "section": "Round and round"
+  },
+  {
+   "t0": 65.0,
+   "t1": 73.39,
+   "speaker": "quill",
+   "text": "Not that time, Pip. It handed you information and left you the errand. An agent would come back and say, it's booked.",
+   "section": "Round and round"
+  },
+  {
+   "t0": 73.77,
+   "t1": 78.6,
+   "speaker": "quill",
+   "text": "So here's a test that works on any product, whatever the label says.",
+   "section": "Round and round"
+  },
+  {
+   "t0": 78.6,
+   "t1": 81.37,
+   "speaker": "quill",
+   "text": "After the reply, who is doing the work?",
+   "section": "One test"
+  },
+  {
+   "t0": 81.37,
+   "t1": 86.2,
+   "speaker": "quill",
+   "text": "Plenty of apps can do both, so ask it about the job in front of you.",
+   "section": "One test"
+  },
+  {
+   "t0": 86.2,
+   "t1": 93.8,
+   "speaker": "quill",
+   "text": "A chatbot answers. An agent takes steps, with tools you gave it, until the goal is met.",
+   "section": "One test"
+  },
+  {
+   "t0": 93.8,
+   "t1": 97.55,
+   "speaker": "quill",
+   "text": "Nib is waiting at the gate. Wipe your feet.",
+   "section": "What you carry"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "pip-number",
+   "speaker": "pip",
+   "question": "If I ask for a table and it gives me the phone number, is that an agent?",
+   "t0": 59.9,
+   "t1": 73.77
+  }
+ ]
+}

@@ -20,6 +20,35 @@ A calm, dark, mobile-first quest that teaches how AI works. The look is called "
 
 The current direction (answering creatures, honest progress, a 150-video story across 7 realms) is in `design/plan-v2.md`. Its 13 decisions are still waiting for Giri's approval, so don't build from it without checking. `design/ui-spec.md` is the visual spec, and `design/encounters-spec.md` covers the creatures.
 
+## The second world: the Errand Road (Agent AI)
+
+The Agent AI course is a separate world at `/agents`, with its own map, story, points and revision. Its full design is `design/agents-world.md`. Five places (15 lessons) are built; ten more show as locked.
+
+| Path | What |
+|---|---|
+| `content/agents/world.ts` | Places, map positions, lessons, gate questions, rubrics, hints, model answers, prologue |
+| `content/agents/voices.ts` | Every fixed spoken line, by character and moment |
+| `content/agents/cards.ts` | Revision cards: front, back, four options |
+| `content/agents/tools.ts` | Current tool picks, shown at `/agents/picks`. Re-check and update `CHECKED` when prices or products change. |
+| `src/lib/light.ts` | The points: 10 for watching, 60/40/25/10 for the gate, 10 x answer quality, ranks, what opens next |
+| `src/lib/judge.ts` | Claude grades typed or spoken answers 0 to 3 against a rubric. A failed call never counts as a miss. |
+| `src/lib/agents.ts` | World state, and how these lessons plug into the shared player and tutor |
+| `src/app/(road)/agents`, `(focus)/gate/[id]`, `(focus)/night` | Map, living gates, revision games |
+| `src/components/road/` | `Creature` (sprite animation), `GateScene` (doors, bolts), `Maren` (the guide), `Light` (the ring) |
+| `src/lib/client/roadVoice.ts` | Plays recorded lines, drives mouths from loudness, synthesizes creature and gate sounds |
+| `lessons/_src/a1_1.py` to `a2_5.py` | The lessons. They share `agentkit.py` (icons, bubbles, the `Road` base class). |
+
+**Open a new place on the road:**
+
+1. In `world.ts`, set `built: true`, add a `keeper` and its `lessons`. Lesson ids look like `ag-3-1`, with module `a3_1`.
+2. Add the keeper's lines to `voices.ts` with a Deepgram voice nobody else uses, then run `python3 tools/voices.py`. It records only new or changed lines.
+3. Add the keeper's id to the `keeper` enum in `src/app/api/tts/route.ts`, to `Who` and `CHIRP` in `roadVoice.ts`, and to `KEEPER` and `PLACE` in `agentkit.py`.
+4. Add a creature sheet and a `gate-<place>` scene to `art/gen_agents.sh`, run it, then run `art/cut_agents.py`. Measure the doors and add them to `DOOR` in `GateScene.tsx`. Save a 3:2 crop of the open gate as `lessons/_src/art/<place>.png`.
+5. Write the lessons, check drafts with `sheetn.py`, then `tools/render_road.sh a3_1 a3_2` renders and publishes them.
+6. Add 4 cards per lesson to `cards.ts`.
+
+**Test without playing through:** `POST /api/dev/road?gates=N&ready=1` puts the local test user in front of gate N+1. It resets that user's Errand Road progress.
+
 ## Run it locally
 
 ```bash
@@ -193,6 +222,8 @@ im.resize((640, 640), Image.LANCZOS).save("public/art/bosses/marsh.webp", qualit
 | Claude Code time | The biggest cost | Point Claude at this skill and `lesson-video` first. Give it one region or one file at a time, and the example to copy (`l2_gradient.py`, an existing `REGIONS` entry). |
 
 ## Known gaps
+
+- Errand Road scoring trusts the browser for which revision answers were right. That's fine locally; move the check to the server before opening the app to the public.
 
 - Region data is spread across 5 places: `content/course.ts`, `POS` and `BLURB` in the map page, `ORDER` in `MapLayer.tsx`, `REGION_COLOR` in `Creature.tsx`, and `SRC` in `tutor.ts`. Moving them all into `content/course.ts` would make adding a region a one-file change.
 - The map is one painting with 7 fixed spots. More regions need a new painting, or the realm and world maps from `design/plan-v2.md` section 6.

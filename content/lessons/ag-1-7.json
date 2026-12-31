@@ -1,0 +1,139 @@
+{
+ "id": "ag-1-7",
+ "duration": 94.53,
+ "chapters": [
+  {
+   "t": 7.93,
+   "title": "Its first day"
+  },
+  {
+   "t": 20.9,
+   "title": "Say what's inside"
+  },
+  {
+   "t": 27.9,
+   "title": "One home per project"
+  },
+  {
+   "t": 57.0,
+   "title": "Words it can read"
+  },
+  {
+   "t": 69.73,
+   "title": "A note on the door"
+  },
+  {
+   "t": 84.43,
+   "title": "What you carry"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 5.42,
+   "speaker": "quill",
+   "text": "Bellows can find any tool in the dark, because every drawer has a label.",
+   "section": ""
+  },
+  {
+   "t0": 5.42,
+   "t1": 7.91,
+   "speaker": "quill",
+   "text": "Let's do the same for your files.",
+   "section": ""
+  },
+  {
+   "t0": 7.93,
+   "t1": 14.93,
+   "speaker": "quill",
+   "text": "Think of the AI as a new assistant on the first morning. It opens your folder, and finds this.",
+   "section": ""
+  },
+  {
+   "t0": 14.93,
+   "t1": 20.88,
+   "speaker": "quill",
+   "text": "Three finals, and a mystery screenshot. It has to guess, and it may guess wrong.",
+   "section": "Its first day"
+  },
+  {
+   "t0": 20.9,
+   "t1": 27.89,
+   "speaker": "quill",
+   "text": "Start with names. A good name says what's inside, so it can be found without opening it.",
+   "section": "Its first day"
+  },
+  {
+   "t0": 27.9,
+   "t1": 35.77,
+   "speaker": "quill",
+   "text": "Then give each project one home. If the oven has a folder, everything about the oven goes there.",
+   "section": "Say what's inside"
+  },
+  {
+   "t0": 35.77,
+   "t1": 42.17,
+   "speaker": "quill",
+   "text": "Move old copies into an archive, so nobody reads last year's price by mistake.",
+   "section": "One home per project"
+  },
+  {
+   "t0": 42.7,
+   "t1": 47.61,
+   "speaker": "brom",
+   "text": "My notes are a mess of screenshots. What's the least tidying that helps?",
+   "section": "One home per project"
+  },
+  {
+   "t0": 48.1,
+   "t1": 56.61,
+   "speaker": "quill",
+   "text": "Rename the ten files you use most, Brom, and write one short note on where things are. Do the rest when it annoys you.",
+   "section": "One home per project"
+  },
+  {
+   "t0": 57.0,
+   "t1": 69.71,
+   "speaker": "quill",
+   "text": "Next, plain words. Some tools can read a photo of a whiteboard, but typed text is quicker to search and harder to misread. So ask the AI to type it up.",
+   "section": "One home per project"
+  },
+  {
+   "t0": 69.73,
+   "t1": 78.19,
+   "speaker": "quill",
+   "text": "Last, leave a note on the door. A small file called start here, that says what this is and where things live.",
+   "section": "Words it can read"
+  },
+  {
+   "t0": 78.19,
+   "t1": 84.4,
+   "speaker": "quill",
+   "text": "It reads that first, and knows its way around. So does the next person you hire.",
+   "section": "A note on the door"
+  },
+  {
+   "t0": 84.43,
+   "t1": 90.07,
+   "speaker": "quill",
+   "text": "Clear names, one home for each project, and a start here note.",
+   "section": "A note on the door"
+  },
+  {
+   "t0": 90.07,
+   "t1": 93.7,
+   "speaker": "quill",
+   "text": "The bench is set. Next stop, the market.",
+   "section": "What you carry"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "brom-least",
+   "speaker": "brom",
+   "question": "My notes are a mess of screenshots. What's the least tidying that helps?",
+   "t0": 42.2,
+   "t1": 57.0
+  }
+ ]
+}

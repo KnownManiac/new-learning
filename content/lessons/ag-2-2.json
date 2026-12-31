@@ -1,0 +1,128 @@
+{
+ "id": "ag-2-2",
+ "duration": 84.5,
+ "chapters": [
+  {
+   "t": 4.5,
+   "title": "Two kinds of paper"
+  },
+  {
+   "t": 23.13,
+   "title": "Said once, used every time"
+  },
+  {
+   "t": 46.03,
+   "title": "A clear ticket"
+  },
+  {
+   "t": 60.97,
+   "title": "Give the reason"
+  },
+  {
+   "t": 72.67,
+   "title": "What you carry"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 4.47,
+   "speaker": "quill",
+   "text": "Every morning in the mill, two kinds of paper go up on the board.",
+   "section": ""
+  },
+  {
+   "t0": 4.5,
+   "t1": 15.81,
+   "speaker": "quill",
+   "text": "One is the foreman's standing orders. Who you are, how we do things here, what we never do. The other is today's ticket, one job to do now.",
+   "section": ""
+  },
+  {
+   "t0": 15.81,
+   "t1": 23.13,
+   "speaker": "quill",
+   "text": "For a model, the first is called the system instructions. The second is just your message.",
+   "section": "Two kinds of paper"
+  },
+  {
+   "t0": 23.13,
+   "t1": 28.59,
+   "speaker": "quill",
+   "text": "The standing orders get read with every ticket that comes in. You write them once.",
+   "section": "Two kinds of paper"
+  },
+  {
+   "t0": 28.59,
+   "t1": 32.44,
+   "speaker": "quill",
+   "text": "So the jobs change all day, and the manner stays the same.",
+   "section": "Said once, used every time"
+  },
+  {
+   "t0": 32.97,
+   "t1": 36.76,
+   "speaker": "pip",
+   "text": "If I just say it in my message every time, isn't that the same?",
+   "section": "Said once, used every time"
+  },
+  {
+   "t0": 37.23,
+   "t1": 45.66,
+   "speaker": "quill",
+   "text": "It can work, Pip, until the day you forget, or word it differently. Put it in the orders, and it's there every time.",
+   "section": "Said once, used every time"
+  },
+  {
+   "t0": 46.03,
+   "t1": 53.75,
+   "speaker": "quill",
+   "text": "Now, the ticket. Ask for something for my customer, and you'll get something for nobody in particular.",
+   "section": "Said once, used every time"
+  },
+  {
+   "t0": 53.75,
+   "t1": 60.94,
+   "speaker": "quill",
+   "text": "So say what you want, who it's for, and what good looks like. If you've an example, clip it on.",
+   "section": "A clear ticket"
+  },
+  {
+   "t0": 60.97,
+   "t1": 67.11,
+   "speaker": "quill",
+   "text": "One more trick. Add the reason. Be brief, because she's reading on her phone, in a queue.",
+   "section": "A clear ticket"
+  },
+  {
+   "t0": 67.11,
+   "t1": 72.64,
+   "speaker": "quill",
+   "text": "A rule covers the cases you thought of. A reason helps with the ones you didn't.",
+   "section": "Give the reason"
+  },
+  {
+   "t0": 72.67,
+   "t1": 80.25,
+   "speaker": "quill",
+   "text": "Standing orders for what's always true. The message for this one job. And a reason wherever it helps.",
+   "section": "Give the reason"
+  },
+  {
+   "t0": 80.25,
+   "t1": 83.7,
+   "speaker": "quill",
+   "text": "Next door, the mill pours answers into moulds.",
+   "section": "What you carry"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "pip-same",
+   "speaker": "pip",
+   "question": "If I just say it in my message every time, isn't that the same?",
+   "t0": 32.47,
+   "t1": 46.03
+  }
+ ]
+}

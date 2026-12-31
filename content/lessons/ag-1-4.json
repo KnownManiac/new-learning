@@ -1,0 +1,146 @@
+{
+ "id": "ag-1-4",
+ "duration": 92.53,
+ "chapters": [
+  {
+   "t": 6.6,
+   "title": "Saying it again"
+  },
+  {
+   "t": 17.8,
+   "title": "Instructions"
+  },
+  {
+   "t": 27.3,
+   "title": "Projects"
+  },
+  {
+   "t": 37.93,
+   "title": "Memory"
+  },
+  {
+   "t": 65.2,
+   "title": "Connectors"
+  },
+  {
+   "t": 78.03,
+   "title": "What you carry"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 6.59,
+   "speaker": "quill",
+   "text": "Welcome to the workshop. Bellows sets the bench at night, so the morning starts easy.",
+   "section": ""
+  },
+  {
+   "t0": 6.6,
+   "t1": 12.46,
+   "speaker": "quill",
+   "text": "Most people start every chat from nothing. Who I am, what I do, how I like it.",
+   "section": ""
+  },
+  {
+   "t0": 12.46,
+   "t1": 17.79,
+   "speaker": "quill",
+   "text": "I'll use Claude here, and other assistants have similar tools for this.",
+   "section": "Saying it again"
+  },
+  {
+   "t0": 17.8,
+   "t1": 22.92,
+   "speaker": "quill",
+   "text": "First, instructions. Write down, once, how you like to work.",
+   "section": "Saying it again"
+  },
+  {
+   "t0": 22.92,
+   "t1": 27.27,
+   "speaker": "quill",
+   "text": "Every new chat reads that note before it reads you.",
+   "section": "Instructions"
+  },
+  {
+   "t0": 27.3,
+   "t1": 32.65,
+   "speaker": "quill",
+   "text": "Second, projects. Each one keeps its own files, notes and chats together.",
+   "section": "Instructions"
+  },
+  {
+   "t0": 32.65,
+   "t1": 37.93,
+   "speaker": "quill",
+   "text": "Ask about wedding cakes, and it isn't digging through your tax receipts.",
+   "section": "Projects"
+  },
+  {
+   "t0": 37.93,
+   "t1": 44.21,
+   "speaker": "quill",
+   "text": "Third, memory. As you work, it keeps small facts it picked up along the way.",
+   "section": "Projects"
+  },
+  {
+   "t0": 44.21,
+   "t1": 50.08,
+   "speaker": "quill",
+   "text": "It can keep a wrong one too. So open the list now and then, and fix it.",
+   "section": "Memory"
+  },
+  {
+   "t0": 50.6,
+   "t1": 55.15,
+   "speaker": "brom",
+   "text": "Projects or memory. Which one do I set up first on a Monday?",
+   "section": "Memory"
+  },
+  {
+   "t0": 55.63,
+   "t1": 64.82,
+   "speaker": "quill",
+   "text": "Instructions first, Brom, that's five minutes. Then one project for the work you do most. Memory fills itself in.",
+   "section": "Memory"
+  },
+  {
+   "t0": 65.2,
+   "t1": 71.25,
+   "speaker": "quill",
+   "text": "Fourth, connectors. They plug your apps in, like mail, calendar and files.",
+   "section": "Memory"
+  },
+  {
+   "t0": 71.25,
+   "t1": 78.03,
+   "speaker": "quill",
+   "text": "So instead of pasting things in, you say, check my calendar, and it goes and looks.",
+   "section": "Connectors"
+  },
+  {
+   "t0": 78.03,
+   "t1": 88.17,
+   "speaker": "quill",
+   "text": "Instructions for how you work, projects for each kind of work, memory for what it learns, and connectors for where your things live.",
+   "section": "Connectors"
+  },
+  {
+   "t0": 88.17,
+   "t1": 91.7,
+   "speaker": "quill",
+   "text": "Now, let's put it to work inside your folders.",
+   "section": "What you carry"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "brom-first",
+   "speaker": "brom",
+   "question": "Projects or memory. Which one do I set up first on a Monday?",
+   "t0": 50.1,
+   "t1": 65.2
+  }
+ ]
+}

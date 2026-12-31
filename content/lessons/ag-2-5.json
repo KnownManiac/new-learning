@@ -1,0 +1,143 @@
+{
+ "id": "ag-2-5",
+ "duration": 105.77,
+ "chapters": [
+  {
+   "t": 5.3,
+   "title": "A lovely answer"
+  },
+  {
+   "t": 16.3,
+   "title": "Likely is not the same as true"
+  },
+  {
+   "t": 32.9,
+   "title": "Both sound the same"
+  },
+  {
+   "t": 61.6,
+   "title": "Where wells run dry"
+  },
+  {
+   "t": 71.43,
+   "title": "Four ways to fill the well"
+  },
+  {
+   "t": 82.83,
+   "title": "Ask it again"
+  },
+  {
+   "t": 92.23,
+   "title": "What you carry"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 5.27,
+   "speaker": "quill",
+   "text": "This is the last well on tonight's road. Lean over and ask it something.",
+   "section": ""
+  },
+  {
+   "t0": 5.3,
+   "t1": 12.78,
+   "speaker": "quill",
+   "text": "Who won the Lowlight Baking Cup, in nineteen eighty-seven? And back comes a name. Even the recipe.",
+   "section": ""
+  },
+  {
+   "t0": 12.78,
+   "t1": 16.29,
+   "speaker": "quill",
+   "text": "It's a lovely answer. There was never any cup.",
+   "section": "A lovely answer"
+  },
+  {
+   "t0": 16.3,
+   "t1": 27.24,
+   "speaker": "quill",
+   "text": "Remember the mill. A model builds an answer from whatever is likely to come next. After, the winner was, a name is very likely. I don't know is rare.",
+   "section": "A lovely answer"
+  },
+  {
+   "t0": 27.24,
+   "t1": 32.89,
+   "speaker": "quill",
+   "text": "So it picks what sounds right. Nothing in that step checks whether it's true.",
+   "section": "Likely is not the same as true"
+  },
+  {
+   "t0": 32.9,
+   "t1": 39.66,
+   "speaker": "quill",
+   "text": "And here's the trap. When it knows, and when it doesn't, it uses the same calm voice.",
+   "section": "Likely is not the same as true"
+  },
+  {
+   "t0": 39.66,
+   "t1": 46.81,
+   "speaker": "quill",
+   "text": "People call the false ones hallucinations. You can't hear the difference, so don't try to.",
+   "section": "Both sound the same"
+  },
+  {
+   "t0": 47.33,
+   "t1": 51.64,
+   "speaker": "kestrel",
+   "text": "If it can't tell when it's wrong, why should I trust any of it?",
+   "section": "Both sound the same"
+  },
+  {
+   "t0": 52.13,
+   "t1": 61.2,
+   "speaker": "quill",
+   "text": "Don't trust the voice, Kestrel. Trust what you can check. Ask it to show where each claim comes from, and then go and look.",
+   "section": "Both sound the same"
+  },
+  {
+   "t0": 61.6,
+   "t1": 71.43,
+   "speaker": "quill",
+   "text": "Some places run dry more often. Names and dates, exact numbers, quotes, and anything small, local or very new.",
+   "section": "Both sound the same"
+  },
+  {
+   "t0": 71.43,
+   "t1": 82.82,
+   "speaker": "quill",
+   "text": "So fill the well before you ask. Give it the source. Or let it search, and link each claim. Tell it that not knowing is fine. And check anything that matters.",
+   "section": "Where wells run dry"
+  },
+  {
+   "t0": 82.83,
+   "t1": 92.22,
+   "speaker": "quill",
+   "text": "Watch. The same question, with the town records attached, and permission to say no. And now it tells you the truth. It isn't there.",
+   "section": "Four ways to fill the well"
+  },
+  {
+   "t0": 92.23,
+   "t1": 98.55,
+   "speaker": "quill",
+   "text": "It writes what's likely. Give it something true to work from, and check what counts.",
+   "section": "Ask it again"
+  },
+  {
+   "t0": 98.55,
+   "t1": 104.94,
+   "speaker": "quill",
+   "text": "That's as far as the road is built, traveller. Look up. The lamp's a little brighter.",
+   "section": "What you carry"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "kestrel-trust",
+   "speaker": "kestrel",
+   "question": "If it can't tell when it's wrong, why should I trust any of it?",
+   "t0": 46.83,
+   "t1": 61.6
+  }
+ ]
+}

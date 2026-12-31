@@ -44,6 +44,30 @@ export interface UserRecord {
   badges: Record<string, string>;
   journal: { at: string; report: JournalReport }[];
   xpLog: { at: string; amount: number; reason: string }[];
+  agents?: AgentProgress; // the Agent AI world: its own gates and light
+}
+
+/** One living gate at the end of an Agent-world lesson. */
+export interface GateRecord {
+  misses: number; // misses so far in the open round
+  near: boolean; // the free near-miss has been used this round
+  passed: boolean; // got through on their own at least once
+  given: boolean; // the keeper gave the answer away after the third miss
+  light: number; // best gate + quality light earned here (replays can raise it)
+  quality: number; // best judge score 0..3
+  at?: string;
+  log: { answer: string; score: number; at: string }[];
+}
+
+export interface AgentProgress {
+  gates: Record<string, GateRecord>; // by lessonId
+  prologueSeen?: boolean;
+  run?: { count: number; at: string }; // first-try passes in a row (resets after 2h idle)
+  bestRun?: number;
+  bonus?: Record<string, number>; // steady-hand light, by location
+  revision?: Record<string, number>; // revision light, by lesson (max 20 each)
+  revised?: Record<string, string>; // card -> last day it earned revision light
+  sprint?: { best: number; bestCombo: number; most: number; plays: number; light: number; day?: string; dayLight?: number };
 }
 
 export interface JournalReport {

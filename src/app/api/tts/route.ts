@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { VOICES } from "../../../../content/agents/voices";
 import { CAST } from "@/lib/cast";
 import { bad, withUser } from "@/lib/http";
 import { secret } from "@/lib/secrets";
 
-const B = z.object({ text: z.string().min(1).max(2000), speaker: z.enum(["quill", "pip", "lyra", "brom", "kestrel", "barnaby"]).default("quill") });
+const B = z.object({ text: z.string().min(1).max(2000), speaker: z.enum(["quill", "pip", "lyra", "brom", "kestrel", "barnaby"]).default("quill"), keeper: z.enum(["nib", "bellows", "haggle", "tally", "plink", "mumble"]).optional() });
 
 /** Streams Deepgram Aura-2 speech (mp3) for one sentence or short passage. */
 export const POST = withUser(async (_u, req) => {
@@ -11,7 +12,7 @@ export const POST = withUser(async (_u, req) => {
   if (!p.success) return bad("bad body");
   const key = secret("DEEPGRAM_API_KEY");
   if (!key) return bad("voice is not configured", 503);
-  const r = await fetch(`https://api.deepgram.com/v1/speak?model=${CAST[p.data.speaker].voice}&encoding=mp3`, {
+  const r = await fetch(`https://api.deepgram.com/v1/speak?model=${p.data.keeper ? VOICES[p.data.keeper].voice : CAST[p.data.speaker].voice}&encoding=mp3`, {
     method: "POST",
     headers: { Authorization: `Token ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({ text: p.data.text }),

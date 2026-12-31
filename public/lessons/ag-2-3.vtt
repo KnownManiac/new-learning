@@ -1,0 +1,126 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.269
+In this room, answers get poured into moulds, so every one comes out the same shape.
+
+2
+00:00:06.299 --> 00:00:08.800
+Say an order comes in by email.
+
+3
+00:00:08.800 --> 00:00:13.235
+The model reads it, and replies in a friendly sentence.
+
+4
+00:00:13.235 --> 00:00:15.010
+A person can use that.
+
+5
+00:00:15.010 --> 00:00:19.330
+But in an agent, the next reader is usually a program.
+
+6
+00:00:19.330 --> 00:00:22.769
+And it has no idea which bit is the number.
+
+7
+00:00:22.800 --> 00:00:25.399
+So we give the model a mould.
+
+8
+00:00:25.399 --> 00:00:26.385
+Four slots.
+
+9
+00:00:26.385 --> 00:00:28.447
+Name, item, count, day.
+
+10
+00:00:28.447 --> 00:00:33.660
+It pours the answer in, and each part lands in its own slot.
+
+11
+00:00:33.660 --> 00:00:38.331
+Written down for a program, it often looks like this.
+
+12
+00:00:38.331 --> 00:00:39.830
+It's called JSON.
+
+13
+00:00:40.333 --> 00:00:45.043
+Brom: What breaks in my pipeline if it adds a friendly sentence before the JSON?
+
+14
+00:00:45.533 --> 00:00:48.675
+The program chokes on the word sure, Brom.
+
+15
+00:00:48.675 --> 00:00:53.089
+So use the tool's structured output setting, if it has one.
+
+16
+00:00:53.089 --> 00:00:55.483
+It holds the model to the shape.
+
+17
+00:00:55.866 --> 00:00:59.981
+The description of the mould is called a schema.
+
+18
+00:00:59.981 --> 00:01:04.696
+It says which slots there are, and what may go in each.
+
+19
+00:01:04.696 --> 00:01:06.448
+And you still check.
+
+20
+00:01:06.448 --> 00:01:09.338
+Twelve is a number, so it passes.
+
+21
+00:01:09.338 --> 00:01:11.702
+A dozen, in words, doesn't.
+
+22
+00:01:11.702 --> 00:01:13.016
+Send that back.
+
+23
+00:01:13.033 --> 00:01:15.942
+This is what lets an agent do real work.
+
+24
+00:01:15.942 --> 00:01:22.486
+The email comes in, the model fills the mould, code checks it, and the order goes through.
+
+25
+00:01:22.486 --> 00:01:26.168
+The right shape can still hold a wrong fact, mind.
+
+26
+00:01:26.168 --> 00:01:28.230
+The check catches the shape.
+
+27
+00:01:28.230 --> 00:01:29.703
+You watch the facts.
+
+28
+00:01:29.733 --> 00:01:37.140
+When a program reads next, ask for a fixed shape, describe it with a schema, and check
+
+29
+00:01:37.140 --> 00:01:38.690
+before you use it.
+
+30
+00:01:38.690 --> 00:01:40.078
+That's the mill.
+
+31
+00:01:40.078 --> 00:01:43.723
+The wells are quieter, and a lot stranger.
+

@@ -1,0 +1,153 @@
+{
+ "id": "ag-1-3",
+ "duration": 99.8,
+ "chapters": [
+  {
+   "t": 5.57,
+   "title": "The whole keyring"
+  },
+  {
+   "t": 17.77,
+   "title": "Just this door"
+  },
+  {
+   "t": 35.9,
+   "title": "How bad is a mistake?"
+  },
+  {
+   "t": 67.07,
+   "title": "Trust is a staircase"
+  },
+  {
+   "t": 78.87,
+   "title": "Never in the chat"
+  },
+  {
+   "t": 88.7,
+   "title": "What you carry"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 5.55,
+   "speaker": "quill",
+   "text": "An agent can only use the doors you unlock. So tonight we sort the keys.",
+   "section": ""
+  },
+  {
+   "t0": 5.57,
+   "t1": 12.37,
+   "speaker": "quill",
+   "text": "Setting one up, you'll be offered the whole keyring. Email, calendar, files, payments.",
+   "section": ""
+  },
+  {
+   "t0": 12.37,
+   "t1": 17.76,
+   "speaker": "quill",
+   "text": "One friendly button that says, allow everything. Don't press it yet.",
+   "section": "The whole keyring"
+  },
+  {
+   "t0": 17.77,
+   "t1": 26.07,
+   "speaker": "quill",
+   "text": "Start from the job. If you want to know what's on this week, it needs your calendar, and only to read it.",
+   "section": "The whole keyring"
+  },
+  {
+   "t0": 26.07,
+   "t1": 30.82,
+   "speaker": "quill",
+   "text": "It doesn't need your email, your payments or your passwords.",
+   "section": "Just this door"
+  },
+  {
+   "t0": 30.82,
+   "t1": 35.88,
+   "speaker": "quill",
+   "text": "People call that least access. Give it only what this job needs.",
+   "section": "Just this door"
+  },
+  {
+   "t0": 35.9,
+   "t1": 45.66,
+   "speaker": "quill",
+   "text": "Next, picture it getting something wrong. A bad draft costs you nothing. A payment or a deleted folder is hard to take back.",
+   "section": "Just this door"
+  },
+  {
+   "t0": 45.66,
+   "t1": 51.41,
+   "speaker": "quill",
+   "text": "So for anything costly, or hard to undo, keep the final yes for yourself.",
+   "section": "How bad is a mistake?"
+  },
+  {
+   "t0": 51.93,
+   "t1": 56.08,
+   "speaker": "kestrel",
+   "text": "Why would I give it my inbox at all? What's the worst that happens?",
+   "section": "How bad is a mistake?"
+  },
+  {
+   "t0": 56.57,
+   "t1": 66.68,
+   "speaker": "quill",
+   "text": "It could send something you didn't mean, or obey an email written to trick it. So let it read and draft first, and press send yourself.",
+   "section": "How bad is a mistake?"
+  },
+  {
+   "t0": 67.07,
+   "t1": 73.07,
+   "speaker": "quill",
+   "text": "Trust goes up like a staircase. Read only, then drafts, then small things on its own.",
+   "section": "How bad is a mistake?"
+  },
+  {
+   "t0": 73.07,
+   "t1": 78.86,
+   "speaker": "quill",
+   "text": "If it does something odd, take it back down a step. That's what the steps are for.",
+   "section": "Trust is a staircase"
+  },
+  {
+   "t0": 78.87,
+   "t1": 82.93,
+   "speaker": "quill",
+   "text": "Two things never go in the chat. Passwords and card numbers.",
+   "section": "Trust is a staircase"
+  },
+  {
+   "t0": 82.93,
+   "t1": 88.7,
+   "speaker": "quill",
+   "text": "Sign in through the account's own page instead, or let a password manager fill it in.",
+   "section": "Never in the chat"
+  },
+  {
+   "t0": 88.7,
+   "t1": 95.25,
+   "speaker": "quill",
+   "text": "Match the keys to the job, keep the final yes on costly things, and widen slowly.",
+   "section": "Never in the chat"
+  },
+  {
+   "t0": 95.25,
+   "t1": 98.97,
+   "speaker": "quill",
+   "text": "That's the cottage done, once Nib lets you by.",
+   "section": "What you carry"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "kestrel-inbox",
+   "speaker": "kestrel",
+   "question": "Why would I give it my inbox at all? What's the worst that happens?",
+   "t0": 51.43,
+   "t1": 67.07
+  }
+ ]
+}

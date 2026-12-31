@@ -81,3 +81,16 @@ body { font-family: var(--font-body); -webkit-font-smoothing: antialiased; -webk
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* The Errand Road (Agent AI world): a sunset coast, so plum, coral and sea-glass instead of navy and amber */
+.road {
+  --bg: #1C0F26; --bg2: #26142F; --surface: rgba(42, 20, 48, .84); --surface-solid: #341A3B;
+  --border: rgba(255, 138, 122, .34); --border-soft: rgba(255, 196, 180, .16);
+  --text: #FFF1E2; --muted: #D3B4C4; --amber: #FF9A7A; --amber-ink: #2A0F1C; --track: #4B2A52; --ring: #6FE3D0; --cur: #FFC766;
+  background: var(--bg); color: var(--text);
+}
+.road .btn-cta { background: linear-gradient(180deg, #FFB08F, #FF8A72); box-shadow: 0 0 26px #FF8A7266; }
+.road .btn-ghost { background: rgba(75, 42, 82, .5); }
+@keyframes road-flicker { 0%, 100% { opacity: .92 } 18% { opacity: .78 } 34% { opacity: 1 } 61% { opacity: .84 } 80% { opacity: .97 } }
+@keyframes road-mote { 0% { transform: translate3d(0, 0, 0); opacity: 0 } 15% { opacity: .9 } 100% { transform: translate3d(var(--dx), var(--dy), 0); opacity: 0 } }
+@keyframes road-beam { from { transform: rotate(-26deg) } to { transform: rotate(26deg) } }

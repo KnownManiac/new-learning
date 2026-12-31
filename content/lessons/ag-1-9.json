@@ -1,0 +1,132 @@
+{
+ "id": "ag-1-9",
+ "duration": 96.4,
+ "chapters": [
+  {
+   "t": 7.7,
+   "title": "Two passes"
+  },
+  {
+   "t": 17.43,
+   "title": "Research"
+  },
+  {
+   "t": 33.8,
+   "title": "Meetings"
+  },
+  {
+   "t": 61.43,
+   "title": "Writing, slides, data"
+  },
+  {
+   "t": 74.2,
+   "title": "Where to look hardest"
+  },
+  {
+   "t": 83.97,
+   "title": "What you carry"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 7.67,
+   "speaker": "quill",
+   "text": "Work tools are the loudest stalls in the market. Each one says it will do your job for you.",
+   "section": ""
+  },
+  {
+   "t0": 7.7,
+   "t1": 13.22,
+   "speaker": "quill",
+   "text": "Think of it as two passes. The tool makes the first pass, quickly.",
+   "section": ""
+  },
+  {
+   "t0": 13.22,
+   "t1": 17.41,
+   "speaker": "quill",
+   "text": "You make the second, slowly, only where it counts.",
+   "section": "Two passes"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.99,
+   "speaker": "quill",
+   "text": "Take research. A tool like Perplexity reads the web and answers with little numbers, for its sources.",
+   "section": "Two passes"
+  },
+  {
+   "t0": 25.99,
+   "t1": 33.78,
+   "speaker": "quill",
+   "text": "Click them. Two of these are solid. The third is one old blog post, so I wouldn't repeat it.",
+   "section": "Research"
+  },
+  {
+   "t0": 33.8,
+   "t1": 40.4,
+   "speaker": "quill",
+   "text": "Take meetings. A notetaker listens, then hands you a summary and a list of actions.",
+   "section": "Research"
+  },
+  {
+   "t0": 40.4,
+   "t1": 47.79,
+   "speaker": "quill",
+   "text": "Check the names, the dates, and who promised what. It heard the fifteenth. We said the fifth.",
+   "section": "Meetings"
+  },
+  {
+   "t0": 48.3,
+   "t1": 51.97,
+   "speaker": "kestrel",
+   "text": "The meeting notes look right. How would I know if they aren't?",
+   "section": "Meetings"
+  },
+  {
+   "t0": 52.47,
+   "t1": 61.06,
+   "speaker": "quill",
+   "text": "They always look right, Kestrel, that's the trouble. Read them within the hour, while you still remember, and fix the actions first.",
+   "section": "Meetings"
+  },
+  {
+   "t0": 61.43,
+   "t1": 74.18,
+   "speaker": "quill",
+   "text": "The rest work the same way. Drafts from your notes. A first deck. Sums and charts from your data. Each saves you the blank page, and each has its own thing to check.",
+   "section": "Meetings"
+  },
+  {
+   "t0": 74.2,
+   "t1": 83.95,
+   "speaker": "quill",
+   "text": "If you're short of time, ask where a confident mistake would hurt most. Numbers, names, dates and promises. Start there.",
+   "section": "Writing, slides, data"
+  },
+  {
+   "t0": 83.97,
+   "t1": 91.67,
+   "speaker": "quill",
+   "text": "Let the tool do the first pass. Open the sources, check the names and numbers, and put your own name on it last.",
+   "section": "Where to look hardest"
+  },
+  {
+   "t0": 91.67,
+   "t1": 95.6,
+   "speaker": "quill",
+   "text": "One stall left. The one where you decide what to pay for.",
+   "section": "What you carry"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "kestrel-notes",
+   "speaker": "kestrel",
+   "question": "The meeting notes look right. How would I know if they aren't?",
+   "t0": 47.8,
+   "t1": 61.43
+  }
+ ]
+}

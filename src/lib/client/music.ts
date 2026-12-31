@@ -4,7 +4,7 @@
  * pentatonic scale, all through a long synthetic reverb. Each mood changes the
  * key, tempo and colour. It never repeats exactly, and fades between moods. */
 
-export type Mood = "home" | "quiz" | "boss" | "encounter" | "victory" | "off";
+export type Mood = "home" | "quiz" | "boss" | "encounter" | "victory" | "coast" | "off";
 
 type MoodDef = { root: number; scale: number[]; bpm: number; pad: OscillatorType; bell: OscillatorType; density: number; drone: number; gain: number; bright: number };
 const MOODS: Record<Exclude<Mood, "off">, MoodDef> = {
@@ -16,6 +16,8 @@ const MOODS: Record<Exclude<Mood, "off">, MoodDef> = {
   boss: { root: 45, scale: [0, 3, 5, 7, 10], bpm: 48, pad: "sawtooth", bell: "triangle", density: 0.35, drone: 0.09, gain: 0.42, bright: 900 },
   // misty, uneasy: fog creatures on the path
   encounter: { root: 47, scale: [0, 2, 3, 7, 8], bpm: 52, pad: "triangle", bell: "sine", density: 0.45, drone: 0.06, gain: 0.4, bright: 1300 },
+  // the sunset coast: open fifths, a slower tide, warmer bells
+  coast: { root: 48, scale: [0, 2, 4, 6, 7, 9, 11], bpm: 60, pad: "sine", bell: "triangle", density: 0.5, drone: 0.05, gain: 0.46, bright: 2100 },
   victory: { root: 52, scale: [0, 2, 4, 7, 9, 11], bpm: 72, pad: "triangle", bell: "triangle", density: 0.75, drone: 0.04, gain: 0.5, bright: 2600 },
 };
 

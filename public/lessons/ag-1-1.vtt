@@ -1,0 +1,110 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.529
+Evening, traveller.
+
+2
+00:00:01.529 --> 00:00:05.474
+Nearly every app now says it has an agent inside.
+
+3
+00:00:05.474 --> 00:00:10.869
+So let's learn to tell a helper that talks from a helper that works.
+
+4
+00:00:10.899 --> 00:00:13.789
+You ask a chatbot for a table on Friday.
+
+5
+00:00:13.789 --> 00:00:17.691
+It replies with a nice restaurant, and a phone number.
+
+6
+00:00:17.691 --> 00:00:18.719
+Then it stops.
+
+7
+00:00:18.719 --> 00:00:22.831
+You make the call, you pick the time, you write it down.
+
+8
+00:00:22.831 --> 00:00:26.649
+The words were its job, and the work is still yours.
+
+9
+00:00:26.666 --> 00:00:31.688
+Give the same line to a personal agent, and it treats it as an errand.
+
+10
+00:00:31.688 --> 00:00:37.715
+It reaches for the things you let it use: your calendar, a booking site, your email.
+
+11
+00:00:37.715 --> 00:00:43.096
+It sees you're free at seven thirty, books the table, and sends the invite.
+
+12
+00:00:43.100 --> 00:00:45.183
+Underneath is a simple loop.
+
+13
+00:00:45.183 --> 00:00:50.316
+It looks at where things stand, it acts, and it checks what happened.
+
+14
+00:00:50.316 --> 00:00:52.184
+Then it goes round again.
+
+15
+00:00:52.184 --> 00:00:55.471
+If the table is gone, it tries another time.
+
+16
+00:00:55.471 --> 00:00:59.890
+It keeps going until the goal is met, or until it needs you.
+
+17
+00:01:00.399 --> 00:01:04.509
+Pip: If I ask for a table and it gives me the phone number, is that an agent?
+
+18
+00:01:04.999 --> 00:01:06.386
+Not that time, Pip.
+
+19
+00:01:06.386 --> 00:01:10.033
+It handed you information and left you the errand.
+
+20
+00:01:10.033 --> 00:01:13.389
+An agent would come back and say, it's booked.
+
+21
+00:01:13.766 --> 00:01:18.596
+So here's a test that works on any product, whatever the label says.
+
+22
+00:01:18.596 --> 00:01:21.366
+After the reply, who is doing the work?
+
+23
+00:01:21.366 --> 00:01:26.196
+Plenty of apps can do both, so ask it about the job in front of you.
+
+24
+00:01:26.199 --> 00:01:27.789
+A chatbot answers.
+
+25
+00:01:27.789 --> 00:01:33.795
+An agent takes steps, with tools you gave it, until the goal is met.
+
+26
+00:01:33.795 --> 00:01:36.209
+Nib is waiting at the gate.
+
+27
+00:01:36.209 --> 00:01:37.549
+Wipe your feet.
+

@@ -1,0 +1,128 @@
+{
+ "id": "ag-2-1",
+ "duration": 103.7,
+ "chapters": [
+  {
+   "t": 5.9,
+   "title": "Words become beads"
+  },
+  {
+   "t": 35.27,
+   "title": "A string of fixed length"
+  },
+  {
+   "t": 60.77,
+   "title": "Choosing the next bead"
+  },
+  {
+   "t": 81.67,
+   "title": "The temperature dial"
+  },
+  {
+   "t": 92.57,
+   "title": "What you carry"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 5.87,
+   "speaker": "quill",
+   "text": "We've come up the hill to the Bead Mill. This is where your helper turns words into beads.",
+   "section": ""
+  },
+  {
+   "t0": 5.9,
+   "t1": 13.48,
+   "speaker": "quill",
+   "text": "A model doesn't read words the way you do. It chops text into small pieces, called tokens.",
+   "section": ""
+  },
+  {
+   "t0": 13.48,
+   "t1": 20.97,
+   "speaker": "quill",
+   "text": "Short words are often one token. Longer ones get split. So here, four words became seven.",
+   "section": "Words become beads"
+  },
+  {
+   "t0": 21.5,
+   "t1": 24.93,
+   "speaker": "lyra",
+   "text": "So is a token a word? How many is a page?",
+   "section": "Words become beads"
+  },
+  {
+   "t0": 25.4,
+   "t1": 34.87,
+   "speaker": "quill",
+   "text": "A bit less than a word, Lyra. In English, plan on around four tokens for every three words. A full page is several hundred.",
+   "section": "Words become beads"
+  },
+  {
+   "t0": 35.27,
+   "t1": 45.39,
+   "speaker": "quill",
+   "text": "Now, the string those beads sit on has a fixed length. That's the context window. It's everything the model can see at once.",
+   "section": "Words become beads"
+  },
+  {
+   "t0": 45.39,
+   "t1": 54.94,
+   "speaker": "quill",
+   "text": "Keep talking, and the string fills. New beads come on, and the oldest slide off the end. It can't see those any more.",
+   "section": "A string of fixed length"
+  },
+  {
+   "t0": 54.94,
+   "t1": 60.74,
+   "speaker": "quill",
+   "text": "Some tools shrink the old part into a summary, so a little of it stays.",
+   "section": "A string of fixed length"
+  },
+  {
+   "t0": 60.77,
+   "t1": 68.11,
+   "speaker": "quill",
+   "text": "When it writes, it adds one bead at a time. For each, it weighs up what could come next.",
+   "section": "A string of fixed length"
+  },
+  {
+   "t0": 68.11,
+   "t1": 81.64,
+   "speaker": "quill",
+   "text": "Then it draws one, a little like rolling a weighted dice. Usually bread. Now and then, cake. That's called sampling, and it's why one prompt can give two answers.",
+   "section": "Choosing the next bead"
+  },
+  {
+   "t0": 81.67,
+   "t1": 92.54,
+   "speaker": "quill",
+   "text": "Some tools give you a dial for this, called temperature. Turn it low, and you nearly always get the favourite. Turn it high, and you get more surprises.",
+   "section": "Choosing the next bead"
+  },
+  {
+   "t0": 92.57,
+   "t1": 99.84,
+   "speaker": "quill",
+   "text": "Text becomes tokens, the window only holds so many, and each next one is drawn with a bit of luck.",
+   "section": "The temperature dial"
+  },
+  {
+   "t0": 99.84,
+   "t1": 102.88,
+   "speaker": "quill",
+   "text": "Tally will count your answer. Every bead.",
+   "section": "What you carry"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "lyra-token",
+   "speaker": "lyra",
+   "question": "So is a token a word? How many is a page?",
+   "t0": 21.0,
+   "t1": 35.27
+  }
+ ]
+}

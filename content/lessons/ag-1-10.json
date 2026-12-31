@@ -1,0 +1,132 @@
+{
+ "id": "ag-1-10",
+ "duration": 88.73,
+ "chapters": [
+  {
+   "t": 5.0,
+   "title": "How it creeps up"
+  },
+  {
+   "t": 14.6,
+   "title": "Start from your week"
+  },
+  {
+   "t": 25.7,
+   "title": "The basket"
+  },
+  {
+   "t": 56.37,
+   "title": "Pay slowly"
+  },
+  {
+   "t": 70.17,
+   "title": "The same bill, after"
+  },
+  {
+   "t": 77.6,
+   "title": "What you carry"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 4.99,
+   "speaker": "quill",
+   "text": "Haggle likes a customer who leaves with a small basket. They come back.",
+   "section": ""
+  },
+  {
+   "t0": 5.0,
+   "t1": 10.68,
+   "speaker": "quill",
+   "text": "Here's how it goes wrong. Twenty here, nineteen there, and one you forgot about.",
+   "section": ""
+  },
+  {
+   "t0": 10.68,
+   "t1": 14.59,
+   "speaker": "quill",
+   "text": "Ninety-two dollars a month. Over eleven hundred a year.",
+   "section": "How it creeps up"
+  },
+  {
+   "t0": 14.6,
+   "t1": 25.67,
+   "speaker": "quill",
+   "text": "So don't start with the stalls. Start with your week. What do you do, and how often? This baker writes email daily, and makes a video once a month.",
+   "section": "How it creeps up"
+  },
+  {
+   "t0": 25.7,
+   "t1": 31.32,
+   "speaker": "quill",
+   "text": "Put one good general assistant in the basket first. It covers most of that list.",
+   "section": "Start from your week"
+  },
+  {
+   "t0": 31.32,
+   "t1": 39.69,
+   "speaker": "quill",
+   "text": "Then make every other tool earn its place. Does the assistant already do it? Do I need it weekly? Is it clearly better?",
+   "section": "The basket"
+  },
+  {
+   "t0": 40.2,
+   "t1": 45.59,
+   "speaker": "lyra",
+   "text": "Are two tools that each do eighty percent better than one that does ninety-five?",
+   "section": "The basket"
+  },
+  {
+   "t0": 46.07,
+   "t1": 55.98,
+   "speaker": "quill",
+   "text": "Usually not, Lyra. They tend to do the same eighty, and you pay twice. Add a second tool for the part the first one can't do.",
+   "section": "The basket"
+  },
+  {
+   "t0": 56.37,
+   "t1": 64.48,
+   "speaker": "quill",
+   "text": "Then pay slowly. Use the free plan, then one month, and only take the yearly deal once it's a habit.",
+   "section": "The basket"
+  },
+  {
+   "t0": 64.48,
+   "t1": 70.16,
+   "speaker": "quill",
+   "text": "And on the first of each month, ask what you didn't open. Cancel that.",
+   "section": "Pay slowly"
+  },
+  {
+   "t0": 70.17,
+   "t1": 77.6,
+   "speaker": "quill",
+   "text": "Here's our baker again. One assistant, a meeting tool, and video only in the month they need it.",
+   "section": "Pay slowly"
+  },
+  {
+   "t0": 77.6,
+   "t1": 82.75,
+   "speaker": "quill",
+   "text": "Start from your week, one assistant first, and pay by the month.",
+   "section": "The same bill, after"
+  },
+  {
+   "t0": 82.75,
+   "t1": 87.91,
+   "speaker": "quill",
+   "text": "You can live with a helper now. Up the hill, we look inside one.",
+   "section": "What you carry"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "lyra-overlap",
+   "speaker": "lyra",
+   "question": "Are two tools that each do eighty percent better than one that does ninety-five?",
+   "t0": 39.7,
+   "t1": 56.37
+  }
+ ]
+}

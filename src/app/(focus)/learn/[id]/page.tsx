@@ -12,7 +12,7 @@ import { sfx } from "@/lib/client/sfx";
 import { useTutor, type Mark } from "@/lib/client/useTutor";
 import type { ClassmateEvent, Lesson, LessonProgress, Settings } from "@/lib/types";
 
-type LessonResp = { lesson: Lesson; region: { id: string; name: string; order: number; intro: string; topic: string }; status: string; progress: LessonProgress | null; locked: boolean; settings: Settings };
+type LessonResp = { lesson: Lesson; region: { id: string; name: string; order: number; intro: string; topic: string }; status: string; progress: LessonProgress | null; locked: boolean; settings: Settings; world?: "agents" | "ml" };
 const fmt = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 
 export default function Page() {
@@ -192,15 +192,15 @@ function Player() {
   };
 
   return (
-    <main className="min-h-dvh bg-[var(--bg)] md:flex md:h-dvh md:overflow-hidden">
+    <main className={`${data.world === "agents" ? "road " : ""}min-h-dvh bg-[var(--bg)] md:flex md:h-dvh md:overflow-hidden`}>
       <div className="min-w-0 md:flex-1 md:overflow-y-auto md:px-6 md:pb-8 md:pt-5">
         {/* top bar */}
         <div className="flex h-12 items-center gap-2 px-2 pt-[var(--safe-t)] md:mb-3 md:h-auto md:px-0 md:pt-0">
-          <Link href="/" className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/5" aria-label="Back to the map">
+          <Link href={data.world === "agents" ? "/agents" : "/"} className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/5" aria-label="Back to the map">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 5l-7 7 7 7" /></svg>
           </Link>
           <div className="min-w-0">
-            <p className="eyebrow truncate">{data.region.name} · lesson {data.region.order + 1}{data.locked ? " · peeking ahead" : ""}</p>
+            <p className="eyebrow truncate">{data.region.name}{data.world === "agents" ? "" : ` · lesson ${data.region.order + 1}`}{data.locked ? " · peeking ahead" : ""}</p>
             <h1 className="truncate font-[family-name:var(--font-display)] text-[18px] font-semibold md:text-[22px]">{L.title}</h1>
           </div>
           {sp.get("revise") && <Link href={sp.get("back") ?? `/quiz/${L.id}`} className="btn-ghost ml-auto !min-h-9 shrink-0 text-[13px]">Back to quiz</Link>}
@@ -259,8 +259,8 @@ function Player() {
               <>
                 <p className="eyebrow">Lesson complete</p>
                 <p className="mt-1 font-[family-name:var(--font-display)] text-[22px] font-semibold">Well walked, traveller.</p>
-                <p className="mt-1 text-[14px] text-[#D9D2C2]">{ended.cardsAdded ? `${ended.cardsAdded} memory cards joined your deck. ` : ""}Four quick questions to lock it in, then the checkpoint.</p>
-                <Link href={`/quiz/${L.id}`} className="btn-cta mt-4 w-full md:w-auto">Take the quiz</Link>
+                <p className="mt-1 text-[14px] text-[#D9D2C2]">{ended.cardsAdded ? `${ended.cardsAdded} memory cards joined your deck. ` : ""}{data.world === "agents" ? "One question stands between you and the next lantern." : "Four quick questions to lock it in, then the checkpoint."}</p>
+                <Link href={data.world === "agents" ? `/gate/${L.id}` : `/quiz/${L.id}`} className="btn-cta mt-4 w-full md:w-auto">{data.world === "agents" ? "Walk up to the gate" : "Take the quiz"}</Link>
               </>
             ) : (
               <>

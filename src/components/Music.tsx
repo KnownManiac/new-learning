@@ -6,6 +6,9 @@ import { initMusic, musicEnabled, setMood, setMusic, type Mood } from "@/lib/cli
 function moodFor(p: string): Mood {
   if (p.startsWith("/learn")) return "off"; // the lesson has its own narration
   if (p.startsWith("/boss")) return "boss";
+  if (p.startsWith("/gate")) return "encounter"; // the gate itself moves the mood on
+  if (p.startsWith("/agents")) return "coast";
+  if (p.startsWith("/night")) return "quiz";
   if (p.startsWith("/quiz") || p.startsWith("/placement")) return "quiz";
   if (p.startsWith("/review") || p.startsWith("/encounter")) return "encounter";
   return "home";

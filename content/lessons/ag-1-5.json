@@ -1,0 +1,146 @@
+{
+ "id": "ag-1-5",
+ "duration": 94.0,
+ "chapters": [
+  {
+   "t": 10.33,
+   "title": "Behind the glass"
+  },
+  {
+   "t": 20.33,
+   "title": "Inside the folder"
+  },
+  {
+   "t": 30.83,
+   "title": "Three things it can do"
+  },
+  {
+   "t": 52.27,
+   "title": "A job with no coding in it"
+  },
+  {
+   "t": 67.1,
+   "title": "Before you let it loose"
+  },
+  {
+   "t": 81.07,
+   "title": "What you carry"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 5.76,
+   "speaker": "quill",
+   "text": "These next tools are called coding tools, and the name puts people off.",
+   "section": ""
+  },
+  {
+   "t0": 5.76,
+   "t1": 10.31,
+   "speaker": "quill",
+   "text": "That's a shame, because most of what they do isn't code.",
+   "section": ""
+  },
+  {
+   "t0": 10.33,
+   "t1": 17.57,
+   "speaker": "quill",
+   "text": "In an ordinary chat window, the helper sits behind glass. It can tell you how to sort your receipts.",
+   "section": ""
+  },
+  {
+   "t0": 17.57,
+   "t1": 20.32,
+   "speaker": "quill",
+   "text": "But it can't reach out and touch them.",
+   "section": "Behind the glass"
+  },
+  {
+   "t0": 20.33,
+   "t1": 26.75,
+   "speaker": "quill",
+   "text": "Claude Code and Codex go through the glass. You point one at a folder on your computer.",
+   "section": "Behind the glass"
+  },
+  {
+   "t0": 26.75,
+   "t1": 30.8,
+   "speaker": "quill",
+   "text": "And it climbs in, and works right where your files are.",
+   "section": "Inside the folder"
+  },
+  {
+   "t0": 30.83,
+   "t1": 40.34,
+   "speaker": "quill",
+   "text": "In there it can do three things. It can read, it can change things, and it can run small programs to handle the fiddly parts.",
+   "section": "Inside the folder"
+  },
+  {
+   "t0": 40.87,
+   "t1": 43.98,
+   "speaker": "pip",
+   "text": "I can't code. Is Claude Code still for me?",
+   "section": "Three things it can do"
+  },
+  {
+   "t0": 44.47,
+   "t1": 51.9,
+   "speaker": "quill",
+   "text": "Yes, Pip. You say what you want in plain words. If it needs some code to get there, that's its problem.",
+   "section": "Three things it can do"
+  },
+  {
+   "t0": 52.27,
+   "t1": 59.27,
+   "speaker": "quill",
+   "text": "Say you've a folder of badly named receipts. You ask for one table, sorted by month.",
+   "section": "Three things it can do"
+  },
+  {
+   "t0": 59.27,
+   "t1": 67.1,
+   "speaker": "quill",
+   "text": "It opens each one, reads the shop and the total, and builds the table. No copying, no pasting.",
+   "section": "A job with no coding in it"
+  },
+  {
+   "t0": 67.1,
+   "t1": 75.99,
+   "speaker": "quill",
+   "text": "Since it can change real files, take some care. One folder, a copy of anything precious, and ask for the plan first.",
+   "section": "A job with no coding in it"
+  },
+  {
+   "t0": 75.99,
+   "t1": 81.05,
+   "speaker": "quill",
+   "text": "Then look over what it changed, the way you would with anyone new.",
+   "section": "Before you let it loose"
+  },
+  {
+   "t0": 81.07,
+   "t1": 89.34,
+   "speaker": "quill",
+   "text": "They work inside your folders, they can change files and run things, and that helps with far more than code.",
+   "section": "Before you let it loose"
+  },
+  {
+   "t0": 89.34,
+   "t1": 93.18,
+   "speaker": "quill",
+   "text": "Next, how to stop asking for the same thing twice.",
+   "section": "What you carry"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "pip-code",
+   "speaker": "pip",
+   "question": "I can't code. Is Claude Code still for me?",
+   "t0": 40.37,
+   "t1": 52.27
+  }
+ ]
+}

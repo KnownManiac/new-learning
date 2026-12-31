@@ -1,0 +1,135 @@
+{
+ "id": "ag-2-3",
+ "duration": 104.53,
+ "chapters": [
+  {
+   "t": 6.3,
+   "title": "Who reads it next?"
+  },
+  {
+   "t": 22.8,
+   "title": "The mould"
+  },
+  {
+   "t": 55.87,
+   "title": "The schema and the check"
+  },
+  {
+   "t": 73.03,
+   "title": "Why agents need it"
+  },
+  {
+   "t": 89.73,
+   "title": "What you carry"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 6.27,
+   "speaker": "quill",
+   "text": "In this room, answers get poured into moulds, so every one comes out the same shape.",
+   "section": ""
+  },
+  {
+   "t0": 6.3,
+   "t1": 15.01,
+   "speaker": "quill",
+   "text": "Say an order comes in by email. The model reads it, and replies in a friendly sentence. A person can use that.",
+   "section": ""
+  },
+  {
+   "t0": 15.01,
+   "t1": 22.77,
+   "speaker": "quill",
+   "text": "But in an agent, the next reader is usually a program. And it has no idea which bit is the number.",
+   "section": "Who reads it next?"
+  },
+  {
+   "t0": 22.8,
+   "t1": 28.45,
+   "speaker": "quill",
+   "text": "So we give the model a mould. Four slots. Name, item, count, day.",
+   "section": "Who reads it next?"
+  },
+  {
+   "t0": 28.45,
+   "t1": 33.66,
+   "speaker": "quill",
+   "text": "It pours the answer in, and each part lands in its own slot.",
+   "section": "The mould"
+  },
+  {
+   "t0": 33.66,
+   "t1": 39.83,
+   "speaker": "quill",
+   "text": "Written down for a program, it often looks like this. It's called JSON.",
+   "section": "The mould"
+  },
+  {
+   "t0": 40.33,
+   "t1": 45.04,
+   "speaker": "brom",
+   "text": "What breaks in my pipeline if it adds a friendly sentence before the JSON?",
+   "section": "The mould"
+  },
+  {
+   "t0": 45.53,
+   "t1": 55.48,
+   "speaker": "quill",
+   "text": "The program chokes on the word sure, Brom. So use the tool's structured output setting, if it has one. It holds the model to the shape.",
+   "section": "The mould"
+  },
+  {
+   "t0": 55.87,
+   "t1": 64.7,
+   "speaker": "quill",
+   "text": "The description of the mould is called a schema. It says which slots there are, and what may go in each.",
+   "section": "The mould"
+  },
+  {
+   "t0": 64.7,
+   "t1": 73.02,
+   "speaker": "quill",
+   "text": "And you still check. Twelve is a number, so it passes. A dozen, in words, doesn't. Send that back.",
+   "section": "The schema and the check"
+  },
+  {
+   "t0": 73.03,
+   "t1": 82.49,
+   "speaker": "quill",
+   "text": "This is what lets an agent do real work. The email comes in, the model fills the mould, code checks it, and the order goes through.",
+   "section": "The schema and the check"
+  },
+  {
+   "t0": 82.49,
+   "t1": 89.7,
+   "speaker": "quill",
+   "text": "The right shape can still hold a wrong fact, mind. The check catches the shape. You watch the facts.",
+   "section": "Why agents need it"
+  },
+  {
+   "t0": 89.73,
+   "t1": 98.69,
+   "speaker": "quill",
+   "text": "When a program reads next, ask for a fixed shape, describe it with a schema, and check before you use it.",
+   "section": "Why agents need it"
+  },
+  {
+   "t0": 98.69,
+   "t1": 103.72,
+   "speaker": "quill",
+   "text": "That's the mill. The wells are quieter, and a lot stranger.",
+   "section": "What you carry"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "brom-pipeline",
+   "speaker": "brom",
+   "question": "What breaks in my pipeline if it adds a friendly sentence before the JSON?",
+   "t0": 39.83,
+   "t1": 55.87
+  }
+ ]
+}

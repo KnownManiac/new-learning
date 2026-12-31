@@ -1,9 +1,8 @@
 import { z } from "zod";
-import { getCourse } from "@/lib/course";
+import { courseOf, isAgentLesson, statusesOf } from "@/lib/agents";
 import { updateUser } from "@/lib/db";
-import { XP } from "@/lib/game";
+import { touchStreak, XP } from "@/lib/game";
 import { bad, withUser } from "@/lib/http";
-import { regionStatuses } from "@/lib/progress";
 import { Rewards } from "@/lib/rewards";
 import { newCard } from "@/lib/srs";
 import type { LessonProgress } from "@/lib/types";
@@ -22,11 +21,11 @@ export const POST = withUser(async (u, req) => {
   const p = Body.safeParse(await req.json().catch(() => null));
   if (!p.success) return bad("bad body");
   const b = p.data;
-  const course = getCourse();
+  const course = courseOf(b.lessonId);
   const lesson = course.lessons[b.lessonId];
   if (!lesson) return bad("no such lesson", 404);
   const region = course.regions.find((r) => r.lessonId === lesson.id)!;
-  if (regionStatuses(u)[region.id] === "locked") return bad("this region is still locked", 403);
+  if (statusesOf(u, course)[region.id] === "locked") return bad("this region is still locked", 403);
 
   const out = await updateUser(u.id, (x) => {
     const lp = (x.lessons[b.lessonId] ??= blank());
@@ -39,7 +38,7 @@ export const POST = withUser(async (u, req) => {
       if (!lp.skippedQuestions.includes(b.eventId)) lp.skippedQuestions.push(b.eventId);
     } else if (b.type === "question-watched") {
       const key = `q:${b.lessonId}:${b.eventId}`;
-      if (!x.xpLog.some((l) => l.reason === key)) r.give(XP.questionWatched, key);
+      if (!isAgentLesson(b.lessonId) && !x.xpLog.some((l) => l.reason === key)) r.give(XP.questionWatched, key);
     } else if (b.type === "marker") {
       lp.markers.push({ t: b.t, note: b.note });
     } else if (b.type === "complete") {
@@ -47,7 +46,8 @@ export const POST = withUser(async (u, req) => {
       if (lp.status === "done") return { already: true, rewards: r.done() };
       if (lp.watchedSec < 0.8 * (lesson.duration - skippedSec)) return { notYet: true, watched: lp.watchedSec, need: 0.8 * (lesson.duration - skippedSec) };
       lp.status = "done"; lp.completedAt = new Date().toISOString();
-      r.give(XP.lessonComplete, `lesson:${lesson.id}`);
+      // The Agent AI world pays in Light, not XP.
+      if (isAgentLesson(lesson.id)) touchStreak(x); else r.give(XP.lessonComplete, `lesson:${lesson.id}`);
       for (const c of lesson.cards) x.cards[c.id] ??= newCard(c.id);
       r.badge("first-steps");
       r.checkTotals();

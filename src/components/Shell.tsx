@@ -71,13 +71,20 @@ export function Hud() {
           {!!me?.due && <Link href="/encounter"><Stat icon={Icon.fog} v={me.due} l="in the fog" /></Link>}
         </div>
       </header>
-      <nav className="glass fixed right-6 top-5 z-30 hidden h-10 items-center gap-1 !rounded-full px-1.5 md:flex" aria-label="Main">
-        <TopLink href="/" label="Map" />
-        <TopLink href="/journal" label="Journal" />
-        <TopLink href="/you" label="You" />
-        <MusicToggle />
-      </nav>
+      <TopNav music />
     </>
+  );
+}
+
+export function TopNav({ music = false }: { music?: boolean }) {
+  return (
+    <nav className="glass fixed right-6 top-5 z-30 hidden h-10 items-center gap-1 !rounded-full px-1.5 md:flex" aria-label="Main">
+      <TopLink href="/" label="Map" />
+      <TopLink href="/agents" label="Agent AI" />
+      <TopLink href="/journal" label="Journal" />
+      <TopLink href="/you" label="You" />
+      {music && <MusicToggle />}
+    </nav>
   );
 }
 
@@ -93,13 +100,14 @@ export function TabBar() {
   const p = usePathname(); const { me } = useApp();
   const tabs = [
     { href: "/", label: "Map", d: "M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14", badge: me?.due },
+    { href: "/agents", label: "Agent AI", d: "M9 21l1.2-12h3.6L15 21z M8 21h8 M9.5 9V5.5h5V9 M9 5.5L12 3l3 2.5 M3 7l3 .8 M21 7l-3 .8" },
     { href: "/journal", label: "Journal", d: "M6 3h11a1 1 0 0 1 1 1v16l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z M9 8h6 M9 12h4" },
     { href: "/you", label: "You", d: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c1-4 4-6 8-6s7 2 8 6" },
   ];
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 flex border-t border-[var(--border-soft)] bg-[#0F1B33]/92 pb-[var(--safe-b)] backdrop-blur-md md:hidden">
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 flex border-t border-[var(--border-soft)] bg-[var(--bg2)] pb-[var(--safe-b)] backdrop-blur-md md:hidden">
       {tabs.map((t) => {
-        const on = p === t.href;
+        const on = p === t.href || (t.href !== "/" && p.startsWith(t.href));
         return (
           <Link key={t.href} href={t.href} className="relative flex h-14 flex-1 flex-col items-center justify-center gap-0.5" aria-current={on ? "page" : undefined}>
             {on && <motion.span layoutId="tabdot" className="absolute top-1 h-1 w-1 rounded-full bg-[var(--amber)]" />}

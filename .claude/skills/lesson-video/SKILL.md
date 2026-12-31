@@ -133,7 +133,7 @@ Captions show the written text; the voice reads `SAY` substitutions in `wb.py` (
 ```bash
 cd lessons/_src
 ./render.sh l2_gradient L2 "-ql"                  # fast draft, 480p15, under a minute
-~/.local/pipx/venvs/manim/bin/python sheetn.py media/videos/l2_gradient/480p15/L2.mp4 /tmp/sheet.png 16
+~/.local/pipx/venvs/manim/bin/python sheetn.py media/l2_gradient/videos/l2_gradient/480p15/L2.mp4 /tmp/sheet.png 16
                                                   # 16 timestamped frames in one image: check layout and overlaps
 ./render.sh l2_gradient L2                        # final, 1080p30, a few minutes
 ```

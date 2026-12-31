@@ -1,0 +1,160 @@
+{
+ "id": "ag-1-2",
+ "duration": 98.93,
+ "chapters": [
+  {
+   "t": 8.83,
+   "title": "A queue at the door"
+  },
+  {
+   "t": 18.97,
+   "title": "Muse"
+  },
+  {
+   "t": 36.4,
+   "title": "Instinct"
+  },
+  {
+   "t": 61.73,
+   "title": "Four questions to ask"
+  },
+  {
+   "t": 74.5,
+   "title": "What to keep off its plate"
+  },
+  {
+   "t": 87.0,
+   "title": "What you carry"
+  }
+ ],
+ "script": [
+  {
+   "t0": 0,
+   "t1": 4.69,
+   "speaker": "quill",
+   "text": "In twenty twenty-six, helpers started turning up at everyone's door.",
+   "section": ""
+  },
+  {
+   "t0": 4.69,
+   "t1": 8.83,
+   "speaker": "quill",
+   "text": "Let's meet two of them, and learn how to judge the next one.",
+   "section": ""
+  },
+  {
+   "t0": 8.83,
+   "t1": 13.21,
+   "speaker": "quill",
+   "text": "They look alike in the queue. Each one promises to run your errands.",
+   "section": ""
+  },
+  {
+   "t0": 13.21,
+   "t1": 18.94,
+   "speaker": "quill",
+   "text": "But each was built around a different way of working, and that's what you choose between.",
+   "section": "A queue at the door"
+  },
+  {
+   "t0": 18.97,
+   "t1": 27.12,
+   "speaker": "quill",
+   "text": "This is Muse, from Meta. It works on its own computer in the cloud, and you can watch it click around.",
+   "section": "A queue at the door"
+  },
+  {
+   "t0": 27.12,
+   "t1": 32.48,
+   "speaker": "quill",
+   "text": "When something matters, like spending money, it stops and asks you.",
+   "section": "Muse"
+  },
+  {
+   "t0": 32.48,
+   "t1": 36.4,
+   "speaker": "quill",
+   "text": "That suits errands, bookings and planning a trip.",
+   "section": "Muse"
+  },
+  {
+   "t0": 36.4,
+   "t1": 42.03,
+   "speaker": "quill",
+   "text": "This is Instinct. You mostly talk to it by text message, as if it were a friend.",
+   "section": "Muse"
+  },
+  {
+   "t0": 42.03,
+   "t1": 46.61,
+   "speaker": "quill",
+   "text": "Connect your mail, calendar and chat, and it can act across them.",
+   "section": "Instinct"
+  },
+  {
+   "t0": 46.61,
+   "t1": 50.55,
+   "speaker": "quill",
+   "text": "That suits people who run their day from their messages.",
+   "section": "Instinct"
+  },
+  {
+   "t0": 51.07,
+   "t1": 54.74,
+   "speaker": "barnaby",
+   "text": "Surely the newest one does everything, so I only need that one!",
+   "section": "Instinct"
+  },
+  {
+   "t0": 55.23,
+   "t1": 61.34,
+   "speaker": "quill",
+   "text": "Newest only tells you when it arrived, Barnaby. Pick the one whose habits fit your errand.",
+   "section": "Instinct"
+  },
+  {
+   "t0": 61.73,
+   "t1": 74.48,
+   "speaker": "quill",
+   "text": "By the time you watch this there'll be more of them. So ask every one the same four questions. Where do I talk to it, what can it reach, when does it ask first, and what does it learn from me?",
+   "section": "Instinct"
+  },
+  {
+   "t0": 74.5,
+   "t1": 81.77,
+   "speaker": "quill",
+   "text": "And some errands don't belong with any of them yet. Bills that nobody checks, and your company's data.",
+   "section": "Four questions to ask"
+  },
+  {
+   "t0": 81.77,
+   "t1": 86.97,
+   "speaker": "quill",
+   "text": "These are made for one person. They don't have the controls a team needs.",
+   "section": "What to keep off its plate"
+  },
+  {
+   "t0": 87.0,
+   "t1": 91.75,
+   "speaker": "quill",
+   "text": "Match the helper to the errand, and ask the four questions.",
+   "section": "What to keep off its plate"
+  },
+  {
+   "t0": 91.75,
+   "t1": 98.11,
+   "speaker": "quill",
+   "text": "The up to date list is on Haggle's tool picks page. Nib has a question for you.",
+   "section": "What you carry"
+  }
+ ],
+ "classmates": [
+  {
+   "id": "barnaby-newest",
+   "speaker": "barnaby",
+   "question": "Surely the newest one does everything, so I only need that one!",
+   "t0": 50.57,
+   "t1": 61.73
+  }
+ ]
+}

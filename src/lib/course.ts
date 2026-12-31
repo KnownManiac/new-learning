@@ -4,11 +4,11 @@ import path from "node:path";
 import { CONCEPTS, PLACEMENT, REGIONS, STORY, type Q } from "../../content/course";
 import type { ClassmateEvent, Course, Lesson, QuizQuestion, Region, ScriptLine } from "./types";
 
-type Manifest = { id: string; duration: number; chapters: { t: number; title: string }[]; script: ScriptLine[]; classmates: ClassmateEvent[] };
+export type Manifest = { id: string; duration: number; chapters: { t: number; title: string }[]; script: ScriptLine[]; classmates: ClassmateEvent[] };
 
 let cache: { at: number; course: Course } | null = null;
 
-function manifest(id: string): Manifest | null {
+export function manifest(id: string): Manifest | null {
   const f = path.join(process.cwd(), "content", "lessons", `${id}.json`);
   if (!existsSync(f)) return null;
   return JSON.parse(readFileSync(f, "utf8"));
