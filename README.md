@@ -80,6 +80,8 @@ The game runs as one small server on Azure App Service. Your keys stay on that s
 tools/azure_deploy.sh my-errand-road ~/errand-road-build-1
 ```
 
+If Azure says you need additional quota, that region is full for your subscription. Put `AZ_LOCATION=westus` (or another region) in front of the command and try again.
+
 **2. Let Google sign-in work there.** In [Google Cloud credentials](https://console.cloud.google.com/apis/credentials), open the OAuth client whose ID is in `NEXT_PUBLIC_GOOGLE_CLIENT_ID`. Under **Authorized JavaScript origins**, add `https://my-errand-road.azurewebsites.net` and save. Google can take a few minutes to apply it.
 
 **3. Add your keys:**

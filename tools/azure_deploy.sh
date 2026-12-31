@@ -1,10 +1,11 @@
 #!/bin/bash
 # Create (or update) the hosted game on Azure App Service. It sets no secrets, and nobody can sign in until
 # tools/azure_keys.py has been run. Needs `az login`. usage: tools/azure_deploy.sh <app-name> <new-empty-build-dir>
-# Cost: one Basic B1 Linux plan, about $13 a month in Central US, until you delete the resource group.
+# Cost: one Basic B1 Linux plan, about $13 a month, until you delete the resource group.
+# "Additional quota" error: that region has no room on your subscription. Try another, e.g. AZ_LOCATION=westus.
 set -euo pipefail
 APP="${1:?usage: tools/azure_deploy.sh <app-name> <new-empty-build-dir>}"; OUT="${2:?give a new empty folder for the build}"
-RG="${AZ_GROUP:-errand-road-rg}"; PLAN="$APP-plan"; LOC="${AZ_LOCATION:-centralus}"
+RG="${AZ_GROUP:-errand-road-rg}"; PLAN="$APP-plan"; LOC="${AZ_LOCATION:-centralindia}"
 cd "$(dirname "$0")/.."
 # The Google client id is public (every visitor's browser sees it). It is built into the pages.
 if [ -z "${HOSTED_GOOGLE_CLIENT_ID:-}" ] && [ -f .env.local ]; then
@@ -12,7 +13,7 @@ if [ -z "${HOSTED_GOOGLE_CLIENT_ID:-}" ] && [ -f .env.local ]; then
 fi
 export HOSTED_GOOGLE_CLIENT_ID
 tools/build_server.sh "$OUT"
-az group create -n "$RG" -l "$LOC" -o none
+az group show -n "$RG" -o none 2>/dev/null || az group create -n "$RG" -l "$LOC" -o none
 az appservice plan show -g "$RG" -n "$PLAN" -o none 2>/dev/null || az appservice plan create -g "$RG" -n "$PLAN" --is-linux --sku B1 -l "$LOC" -o none
 az webapp show -g "$RG" -n "$APP" -o none 2>/dev/null || az webapp create -g "$RG" -p "$PLAN" -n "$APP" --runtime "NODE:22-lts" -o none
 # Azure sets HOSTNAME to the container's name, which the server would try to bind to.
