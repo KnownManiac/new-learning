@@ -6,7 +6,7 @@ app, where only the server can read them. The first run also makes a sign-in sec
 --guest-link also makes a new private link that lets people play with just a name, no Google account. Making another
 one stops the old link.
 --check only lists which settings the site has, by name. Keys are never printed."""
-import json, os, secrets, socket, subprocess, sys, urllib.error, urllib.request
+import json, os, re, secrets, shutil, socket, subprocess, sys, urllib.error, urllib.request
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from keys import key
@@ -15,8 +15,20 @@ from keys import key
 _gai = socket.getaddrinfo
 socket.getaddrinfo = lambda *a, **k: sorted(_gai(*a, **k), key=lambda r: r[0] != socket.AF_INET)
 
+IPV4_AZ = """import socket, runpy, sys
+g = socket.getaddrinfo
+socket.getaddrinfo = lambda *a, **k: [r for r in g(*a, **k) if r[0] == socket.AF_INET] or g(*a, **k)
+sys.argv[0] = 'az'
+runpy.run_module('azure.cli', run_name='__main__')"""
+
 def az(*a):
-    r = subprocess.run(["az", *a, "-o", "tsv"], capture_output=True, text=True)
+    """Run the Azure CLI over IPv4 when we can find the Python it uses, else as it is."""
+    exe = shutil.which("az") or sys.exit("The Azure CLI (az) isn't installed.")
+    try: m = re.search(r"(/\S*python[\d.]*)\s+-\S*m azure\.cli", Path(exe).read_text())
+    except (UnicodeDecodeError, OSError): m = None
+    cmd = [m.group(1), "-I", "-c", IPV4_AZ] if m and Path(m.group(1)).exists() else [exe]
+    try: r = subprocess.run([*cmd, *a, "-o", "tsv"], capture_output=True, text=True, timeout=90)
+    except subprocess.TimeoutExpired: sys.exit("Azure didn't answer within 90 seconds. Check your internet connection and run this again.")
     if r.returncode: sys.exit("Azure said: " + r.stderr.strip()[:600] + "\nIf you're signed out, run: az login")
     return r.stdout.strip()
 
@@ -30,8 +42,10 @@ def call(method, path, body=None):
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 if len(args) != 1: sys.exit(__doc__)
 app, group = args[0], os.environ.get("AZ_GROUP", "errand-road-rg")
+print("1/3 Signing in to Azure…", flush=True)
 token = az("account", "get-access-token", "--query", "accessToken")
 BASE = f"https://management.azure.com/subscriptions/{az('account', 'show', '--query', 'id')}/resourceGroups/{group}/providers/Microsoft.Web/sites/{app}"
+print("2/3 Reading the site's settings…", flush=True)
 now = call("POST", "/config/appsettings/list")["properties"]
 if "--check" in sys.argv:
     sys.exit("Settings on the site: " + ", ".join(sorted(now)))
@@ -39,6 +53,7 @@ new = {"ANTHROPIC_API_KEY": key("ANTHROPIC_API_KEY"), "DEEPGRAM_API_KEY": key("D
 if not now.get("SESSION_SECRET"): new["SESSION_SECRET"] = secrets.token_urlsafe(48)
 code = None
 if "--guest-link" in sys.argv: code = new["INVITE_CODE"] = secrets.token_urlsafe(9)
+print("3/3 Adding your keys…", flush=True)
 call("PUT", "/config/appsettings", {"properties": {**now, **new}})  # keeps the settings already there; the site restarts by itself
 print("Set: " + ", ".join(new))
 print(f"\nShare this address: https://{app}.azurewebsites.net")
