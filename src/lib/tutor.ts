@@ -8,6 +8,7 @@ import { partialParse } from "@anthropic-ai/sdk/_vendor/partial-json-parser/pars
 import { CAST } from "./cast";
 import { agentModules, courseOf, statusesOf } from "./agents";
 import type { Course } from "./types";
+import { charge, claudeUsd, overBudget } from "./budget";
 import { mastery } from "./progress";
 import { secret } from "./secrets";
 import type { UserRecord } from "./types";
@@ -247,6 +248,7 @@ ${fullNarration(lesson.id, req.t)}`;
   if (!concepts.size) for (const [id, info] of Object.entries(c.concepts)) if (info.region === region.id && chapter && c.lessons[lesson.id].cards.some((k) => k.concept === id && k.clip && k.clip[0] <= req.t && req.t < k.clip[1])) concepts.add(id);
 
   let retries = 0;
+  const broke = overBudget(u.id); if (broke) { yield { type: "text", delta: broke }; return; }
   for (let turn = 0; turn < MAX_TURNS; turn++) {
     const stream = anthropic.beta.messages.stream({
       model: MODEL,
@@ -289,7 +291,7 @@ ${fullNarration(lesson.id, req.t)}`;
       if (ev.type === "content_block_stop" && toolName === "explain_on_frame") { yield* flushSteps(true); toolName = ""; }
     }
     let msg;
-    try { msg = await stream.finalMessage(); retries = 0; }
+    try { msg = await stream.finalMessage(); retries = 0; charge(u.id, "tutor", claudeUsd(msg.usage)); }
     catch (e) {
       if (e instanceof Anthropic.APIError || retries++ >= 2) throw e;
       turn--; continue;

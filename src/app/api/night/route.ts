@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { agentLesson, agentSnapshot, blankAgents } from "@/lib/agents";
 import { updateUser } from "@/lib/db";
+import { overBudget } from "@/lib/budget";
 import { today, touchStreak } from "@/lib/game";
 import { bad, withUser } from "@/lib/http";
 import { judge, JudgeError } from "@/lib/judge";
@@ -47,7 +48,8 @@ export const POST = withUser(async (u, req) => {
   const b = p.data;
   if (b.type === "say") {
     const c = SRC.get(b.cardId); if (!c || !u.cards[c.id]) return bad("no such card", 404);
-    try { const v = await judge(c.front, [c.back], c.back, b.answer); return Response.json({ score: v.score, praise: v.praise, back: c.back }); }
+    const broke = overBudget(u.id); if (broke) return bad(broke, 429);
+    try { const v = await judge(u.id, c.front, [c.back], c.back, b.answer); return Response.json({ score: v.score, praise: v.praise, back: c.back }); }
     catch (e) { if (e instanceof JudgeError) return bad("Mumble didn't catch that. Try again.", 503); throw e; }
   }
   const out = await updateUser(u.id, (x) => {

@@ -6,12 +6,19 @@ import { newUser } from "./game";
 import type { UserRecord } from "./types";
 
 const COOKIE = "nl_session";
-const key = () => new TextEncoder().encode(process.env.SESSION_SECRET ?? "dev-only-secret-change-me-please-32b");
+const key = () => {
+  const s = process.env.SESSION_SECRET;
+  // Anyone could forge a sign-in with the development secret, so a real server refuses to run on it.
+  if (process.env.NODE_ENV === "production" && (!s || s.length < 32)) throw new Error("SESSION_SECRET must be set to at least 32 characters");
+  return new TextEncoder().encode(s ?? "dev-only-secret-change-me-please-32b");
+};
 const googleJWKS = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2/v3/certs"));
 
 export function allowed(email: string) {
   const list = (process.env.ALLOWED_EMAILS ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
-  return list.length === 0 || list.includes(email.toLowerCase());
+  // An empty list lets anyone in on a local copy, but on a server it lets nobody in: share the invite link instead.
+  if (!list.length) return process.env.NODE_ENV !== "production";
+  return list.includes(email.toLowerCase());
 }
 
 /** Verify a Google Identity Services ID token (no client secret needed). */
@@ -27,8 +34,8 @@ export async function verifyGoogle(idToken: string) {
 export async function startSession(p: { sub: string; email: string; name: string; picture?: string }) {
   const id = "g_" + p.sub;
   await upsertUser(id, () => newUser(id, p.email, p.name, p.picture), (u) => { u.name = p.name; u.picture = p.picture; });
-  const jwt = await new SignJWT({ uid: id }).setProtectedHeader({ alg: "HS256" }).setIssuedAt().setExpirationTime("30d").sign(key());
-  (await cookies()).set(COOKIE, jwt, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30 });
+  const jwt = await new SignJWT({ uid: id }).setProtectedHeader({ alg: "HS256" }).setIssuedAt().setExpirationTime("180d").sign(key());
+  (await cookies()).set(COOKIE, jwt, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 24 * 180 });
   return id;
 }
 

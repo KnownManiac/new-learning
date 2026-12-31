@@ -46,7 +46,7 @@ export default function SignIn() {
           <h1 className="mt-2 font-[family-name:var(--font-display)] text-[30px] leading-tight font-semibold">How AI Works, Visually</h1>
           <p className="hand mt-3 text-[17px] leading-snug text-[#E8DFC9]">“A storm hides how the machines think. Walk with me, traveller, and we’ll find out what’s inside.”</p>
           <div className="mt-6 flex min-h-[44px] justify-center" ref={btn} />
-          {!clientId && <p className="mt-2 text-sm text-[var(--muted)]">Google sign-in is not configured.</p>}
+          {!clientId && <p className="mt-2 text-sm text-[var(--muted)]">{local ? "Google sign-in is not configured." : "Open the invite link you were sent to play."}</p>}
           {local && <button onClick={dev} className="btn-ghost mt-4 w-full text-[13px]">Local test sign-in</button>}
           {err && <p role="alert" className="mt-3 text-sm text-[var(--danger)]">{err}</p>}
         </div>

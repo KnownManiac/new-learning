@@ -24,7 +24,7 @@ export function AppState({ children }: { children: React.ReactNode }) {
   const refresh = useCallback(async () => {
     try { const s = await api<Snapshot>("/api/me"); setMe(s); setSfx(s.user.settings.sfx); return s; } catch { return null; }
   }, []);
-  useEffect(() => { if (!location.pathname.startsWith("/signin")) void refresh(); }, [refresh]);
+  useEffect(() => { if (!/^\/(signin|join)/.test(location.pathname)) void refresh(); }, [refresh]);
 
   const toast = useCallback((t: Omit<Toast, "id">) => {
     const id = nextId.current++;

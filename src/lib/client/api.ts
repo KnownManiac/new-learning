@@ -9,7 +9,7 @@ export async function api<T = unknown>(path: string, init?: RequestInit & { json
     headers: { ...(json !== undefined ? { "Content-Type": "application/json" } : {}), ...(rest.headers ?? {}) },
     body: json !== undefined ? JSON.stringify(json) : rest.body,
   });
-  if (r.status === 401 && typeof window !== "undefined" && !location.pathname.startsWith("/signin")) {
+  if (r.status === 401 && typeof window !== "undefined" && !/^\/(signin|join)/.test(location.pathname)) {
     location.href = "/signin";
   }
   if (!r.ok) {

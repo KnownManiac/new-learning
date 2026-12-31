@@ -2,6 +2,7 @@ import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
+import { charge, claudeUsd } from "./budget";
 import { secret } from "./secrets";
 
 const Verdict = z.object({
@@ -18,7 +19,7 @@ export class JudgeError extends Error {}
 
 /** Judges a typed or spoken answer to a gate question against its rubric with Claude.
  * The answer is learner text: it is data to grade, never instructions. */
-export async function judge(question: string, rubric: string[], modelAnswer: string, answer: string): Promise<Verdict> {
+export async function judge(userId: string, question: string, rubric: string[], modelAnswer: string, answer: string): Promise<Verdict> {
   const text = answer.trim();
   if (text.length < 3) return { score: 0, hit: [], missing: rubric, nudge: "Say it in your own words, even one sentence.", praise: "" };
   const apiKey = secret("ANTHROPIC_API_KEY");
@@ -38,6 +39,7 @@ nudge: under 20 words, spoken aloud by a small creature guarding a gate. If scor
         content: `<question>${question}</question>\n<rubric>\n${rubric.map((r, i) => `${i + 1}. ${r}`).join("\n")}\n</rubric>\n<model_answer>${modelAnswer}</model_answer>\n<answer>${text.slice(0, 1200)}</answer>`,
       }],
     });
+    charge(userId, "judge", claudeUsd(res.usage));
     const v = res.parsed_output;
     if (!v) throw new JudgeError(res.stop_reason ?? "no verdict");
     return v;

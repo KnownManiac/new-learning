@@ -5,7 +5,9 @@ import type { UserRecord } from "./types";
 
 /** A tiny JSON document store for the local proof of concept. Everything goes
  * through get/update so it can be swapped for Postgres or Cosmos later. */
-const FILE = path.join(process.cwd(), "data", "db.json");
+/** Where progress and usage live. On a server, point DATA_DIR at a disk that survives restarts. */
+export const DATA_DIR = process.env.DATA_DIR ?? path.join(process.cwd(), "data");
+const FILE = path.join(DATA_DIR, "db.json");
 type Shape = { users: Record<string, UserRecord> };
 let cache: Shape | null = null;
 let chain: Promise<unknown> = Promise.resolve();

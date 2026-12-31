@@ -2,6 +2,7 @@ import { z } from "zod";
 import { agentLesson, agentStatuses, blankAgents } from "@/lib/agents";
 import { requireUser } from "@/lib/auth";
 import { updateUser } from "@/lib/db";
+import { overBudget } from "@/lib/budget";
 import { touchStreak } from "@/lib/game";
 import { bad } from "@/lib/http";
 import { judge, JudgeError } from "@/lib/judge";
@@ -42,8 +43,9 @@ export async function POST(req: Request, ctx: RouteContext<"/api/gate/[id]">) {
     const st = agentStatuses(u)[id];
     if (st === "locked" || st === "open") return bad("watch the lesson first", 403);
     const { gate } = a.l;
+    const broke = overBudget(u.id); if (broke) return bad(broke, 429);
     let v;
-    try { v = await judge(gate.q, gate.rubric, gate.answer, p.data.answer); }
+    try { v = await judge(u.id, gate.q, gate.rubric, gate.answer, p.data.answer); }
     catch (e) { if (e instanceof JudgeError) return bad("The keeper couldn't hear you. That one doesn't count, try again.", 503); throw e; }
 
     const out = await updateUser(u.id, (x) => {

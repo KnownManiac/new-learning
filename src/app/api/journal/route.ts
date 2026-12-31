@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 import { getCourse } from "@/lib/course";
+import { charge, claudeUsd, overBudget } from "@/lib/budget";
 import { updateUser } from "@/lib/db";
 import { levelFor } from "@/lib/game";
 import { withUser } from "@/lib/http";
@@ -46,6 +47,7 @@ Previous journal summary: ${u.journal.at(-1)?.report.summary ?? "none (first ent
 
   const apiKey = secret("ANTHROPIC_API_KEY");
   if (!apiKey) return Response.json({ error: "not configured" }, { status: 503 });
+  const broke = overBudget(u.id); if (broke) return Response.json({ error: broke }, { status: 429 });
   const client = new Anthropic({ apiKey });
   const res = await client.beta.messages.parse({
     model: "claude-opus-5-5",
@@ -56,6 +58,7 @@ Previous journal summary: ${u.journal.at(-1)?.report.summary ?? "none (first ent
     system: `You are Old Quill, the guide in a fantasy-quest course on how AI works, writing an entry in the learner's Traveller's Journal: a short, honest, encouraging growth report. Base every claim on the data given; when there is little data, say so and keep it short. Name concepts in plain words. "shaky" lists at most 3 concepts with a concrete action each (rewatch a chapter, review cards, ask about X). nextSteps has 2 to 4 items; href may be "/learn/<lessonId>", "/review", "/map" or "/boss/<regionId>". quillNote is two warm, slightly sassy sentences in Quill's voice. No markdown.`,
     messages: [{ role: "user", content: data }],
   });
+  charge(u.id, "journal", claudeUsd(res.usage));
   if (res.stop_reason === "refusal" || !res.parsed_output) return Response.json({ error: "Quill couldn't write today. Try again later." }, { status: 502 });
   const report = res.parsed_output;
   await updateUser(u.id, (x) => { x.journal.push({ at: new Date().toISOString(), report }); });
