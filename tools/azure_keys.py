@@ -1,9 +1,10 @@
-"""Give the hosted game its keys and print the share link. Run it yourself: it sends your keys to your Azure app.
-usage: python3 tools/azure_keys.py <app-name> [--new-link]
+"""Give the hosted game its keys and print its address. Run it yourself: it sends your keys to your Azure app.
+usage: python3 tools/azure_keys.py <app-name> [--guest-link]
 
 Reads ANTHROPIC_API_KEY and DEEPGRAM_API_KEY from this project's local env files and stores them as settings on the
-app, where only the server can read them. The first run also makes a sign-in secret and an invite code.
---new-link replaces the invite code, so the old link stops letting new people in. Keys are never printed."""
+app, where only the server can read them. The first run also makes a sign-in secret.
+--guest-link also makes a new private link that lets people play with just a name, no Google account. Making another
+one stops the old link. Keys are never printed."""
 import json, os, secrets, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
@@ -20,8 +21,8 @@ app, group = args[0], os.environ.get("AZ_GROUP", "errand-road-rg")
 now = {s["name"]: s["value"] for s in json.loads(az("webapp", "config", "appsettings", "list", "-g", group, "-n", app, "-o", "json"))}
 new = {"ANTHROPIC_API_KEY": key("ANTHROPIC_API_KEY"), "DEEPGRAM_API_KEY": key("DEEPGRAM_API_KEY")}
 if not now.get("SESSION_SECRET"): new["SESSION_SECRET"] = secrets.token_urlsafe(48)
-code = now.get("INVITE_CODE")
-if not code or "--new-link" in sys.argv: code = new["INVITE_CODE"] = secrets.token_urlsafe(9)
+code = None
+if "--guest-link" in sys.argv: code = new["INVITE_CODE"] = secrets.token_urlsafe(9)
 # Pass values in a private temporary file, so they don't show up in the process list.
 fd, tmp = tempfile.mkstemp(suffix=".json")
 try:
@@ -30,4 +31,5 @@ try:
 finally:
     os.unlink(tmp)
 print("Set: " + ", ".join(new))
-print(f"\nShare this link:\nhttps://{app}.azurewebsites.net/join#{code}")
+print(f"\nShare this address: https://{app}.azurewebsites.net")
+if code: print(f"Guest link: https://{app}.azurewebsites.net/join#{code}")

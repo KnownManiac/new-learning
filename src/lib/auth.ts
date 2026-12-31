@@ -16,7 +16,8 @@ const googleJWKS = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2
 
 export function allowed(email: string) {
   const list = (process.env.ALLOWED_EMAILS ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
-  // An empty list lets anyone in on a local copy, but on a server it lets nobody in: share the invite link instead.
+  if (process.env.OPEN_SIGNUP === "1") return true; // anyone with a Google account; the spending limits still apply
+  // An empty list lets anyone in on a local copy, but nobody in on a server.
   if (!list.length) return process.env.NODE_ENV !== "production";
   return list.includes(email.toLowerCase());
 }

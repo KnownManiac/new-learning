@@ -9,7 +9,7 @@ There are two worlds:
 
 ## Play in the browser
 
-Someone who hosts the game will send you an invite link. Open it, type a name and press **Play**. Turn your sound on. There's nothing to install.
+Open the game's address, sign in with Google and turn your sound on. There's nothing to install.
 
 ## Download and play on your computer
 
@@ -80,17 +80,19 @@ The game runs as one small server on Azure App Service. Your keys stay on that s
 tools/azure_deploy.sh my-errand-road ~/errand-road-build-1
 ```
 
-**2. Add your keys and get the share link:**
+**2. Let Google sign-in work there.** In [Google Cloud credentials](https://console.cloud.google.com/apis/credentials), open the OAuth client whose ID is in `NEXT_PUBLIC_GOOGLE_CLIENT_ID`. Under **Authorized JavaScript origins**, add `https://my-errand-road.azurewebsites.net` and save. Google can take a few minutes to apply it.
+
+**3. Add your keys:**
 
 ```bash
 python3 tools/azure_keys.py my-errand-road
 ```
 
-It prints a link such as `https://my-errand-road.azurewebsites.net/join#code`. Anyone with it can play as a guest.
+Now anyone can open `https://my-errand-road.azurewebsites.net` and sign in with Google.
+
+**To let people play without a Google account,** run step 3 with `--guest-link`. It prints a private link where they only type a name.
 
 **To update the site,** repeat step 1 with the same name and another new folder. Players keep their progress.
-
-**To stop the old link working for new people,** run step 2 again with `--new-link`.
 
 **To take it all down,** delete the resource group `errand-road-rg` in the Azure portal. That deletes everyone's progress too.
 
@@ -116,7 +118,7 @@ The site stops live answers when it reaches a limit. Lessons and tap cards keep 
 
 These are the game's own estimates from published prices, so also set a spending limit in your Anthropic and Deepgram accounts.
 
-**Good to know:** guests' progress is tied to the browser they joined from. The site must stay on one server, because progress is a file on its disk.
+**Good to know:** people who sign in with Google keep their progress on any device. Guests keep it only in the browser they joined from. The site must stay on one server, because progress is a file on its disk.
 
 ## Build on it
 
