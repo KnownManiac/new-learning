@@ -56,5 +56,6 @@ if "--guest-link" in sys.argv: code = new["INVITE_CODE"] = secrets.token_urlsafe
 print("3/3 Adding your keys…", flush=True)
 call("PUT", "/config/appsettings", {"properties": {**now, **new}})  # keeps the settings already there; the site restarts by itself
 print("Set: " + ", ".join(new))
+print("The site is restarting to pick them up. Give it 2 to 3 minutes before anyone signs in.")
 print(f"\nShare this address: https://{app}.azurewebsites.net")
 if code: print(f"Guest link: https://{app}.azurewebsites.net/join#{code}")
