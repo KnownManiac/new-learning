@@ -22,7 +22,11 @@ az webapp update -g "$RG" -n "$APP" --https-only true -o none
 # One server only: progress is a file on its disk (/home survives restarts and new versions).
 az webapp config appsettings set -g "$RG" -n "$APP" -o none --settings SCM_DO_BUILD_DURING_DEPLOYMENT=false DATA_DIR=/home/data OPEN_SIGNUP=1 \
   LIMIT_PLAYER_DAILY_USD="${LIMIT_PLAYER_DAILY_USD:-0.50}" LIMIT_DAILY_USD="${LIMIT_DAILY_USD:-5}" LIMIT_MONTHLY_USD="${LIMIT_MONTHLY_USD:-50}" LIMIT_NEW_PLAYERS_DAILY="${LIMIT_NEW_PLAYERS_DAILY:-50}"
-az webapp deploy -g "$RG" -n "$APP" --src-path "$OUT/server.zip" --type zip --timeout 1200000 -o none
+az webapp deploy -g "$RG" -n "$APP" --src-path "$OUT/server.zip" --type zip --timeout 1200000 --track-status false -o none
+# A brand-new site restarts a few times while it is still empty, so wait for the game itself to answer.
+for _ in $(seq 1 60); do
+  [ "$(curl -s -m 20 -o /dev/null -w '%{http_code}' "https://$APP.azurewebsites.net/signin")" = 200 ] && break; sleep 10
+done
 echo "Deployed https://$APP.azurewebsites.net"
 echo "Next: 1) add https://$APP.azurewebsites.net to the Google client's Authorized JavaScript origins"
 echo "      2) python3 tools/azure_keys.py $APP"
