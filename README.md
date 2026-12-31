@@ -13,7 +13,7 @@ Someone who hosts the game will send you an invite link. Open it, type a name an
 
 ## Download and play on your computer
 
-You need access to this GitHub repo and about 1 GB of free space.
+You need access to this GitHub repo and about 1.5 GB of free space.
 
 **1. Install [Node.js](https://nodejs.org) 22 or newer**, then turn on pnpm:
 

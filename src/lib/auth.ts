@@ -10,7 +10,7 @@ const key = () => {
   const s = process.env.SESSION_SECRET;
   // Anyone could forge a sign-in with the development secret, so a real server refuses to run on it.
   if (process.env.NODE_ENV === "production" && (!s || s.length < 32)) throw new Error("SESSION_SECRET must be set to at least 32 characters");
-  return new TextEncoder().encode(s ?? "dev-only-secret-change-me-please-32b");
+  return new TextEncoder().encode(s || "dev-only-secret-change-me-please-32b");
 };
 const googleJWKS = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2/v3/certs"));
 
