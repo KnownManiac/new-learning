@@ -124,7 +124,20 @@ These are the game's own estimates from published prices, so also set a spending
 
 ## Build on it
 
-- [Game creator mode](.claude/skills/game-creator/SKILL.md): how everything fits, adding places and lessons, art, voices, story, collaborating.
-- [Lesson videos](.claude/skills/lesson-video/SKILL.md): set up the video engine and render lessons.
+**Start with [SETUP.md](SETUP.md).** It gets your computer ready, step by step.
 
-Both are Claude Code skills, so Claude uses them automatically when you ask a question in this repo.
+You can write lessons, render them and try them on your own computer. Open the repo in [Claude Code](https://claude.com/claude-code) and ask for what you want, such as "make lesson 3.1" or "open the next place". It reads these guides by itself:
+
+- [Lesson videos](.claude/skills/lesson-video/SKILL.md): set up the video engine and make a lesson.
+- [Expand the game](.claude/skills/new-world/SKILL.md): add lessons, open places, or make a new world.
+- [Game creator mode](.claude/skills/game-creator/SKILL.md): how everything fits together.
+
+| To do this | You need |
+|---|---|
+| Write lessons, questions and code | Claude Code. A Claude Pro or Max subscription works; no Anthropic API key. |
+| Make voices and render videos | `DEEPGRAM_API_KEY` |
+| Paint characters, gates and maps | `OPENAI_API_KEY` |
+| Test judged answers and the tutor | `ANTHROPIC_API_KEY` |
+| Update the live site | Access to the Azure site |
+
+Work on a branch and open a pull request. Merging to `main` doesn't update the live site; the owner deploys it.

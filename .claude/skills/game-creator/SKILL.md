@@ -5,7 +5,7 @@ description: Game creator mode for this repo, the AI-learning quest game. Start 
 
 # Game creator mode
 
-This is the main reference for working on the game. Answer from here first, and read code only for what it doesn't cover. Making the videos themselves is covered by the `lesson-video` skill (`.claude/skills/lesson-video/SKILL.md`).
+This is the main reference for working on the game. Answer from here first, and read code only for what it doesn't cover. Making videos is covered by the `lesson-video` skill. Adding lessons, places or worlds to the Agent AI side is covered by the `new-world` skill.
 
 ## What the game is
 
@@ -38,14 +38,7 @@ The Agent AI course is a separate world at `/agents`, with its own map, story, p
 | `src/lib/client/roadVoice.ts` | Plays recorded lines, drives mouths from loudness, synthesizes creature and gate sounds |
 | `lessons/_src/a1_1.py` to `a2_5.py` | The lessons. They share `agentkit.py` (icons, bubbles, the `Road` base class). |
 
-**Open a new place on the road:**
-
-1. In `world.ts`, set `built: true`, add a `keeper` and its `lessons`. Lesson ids look like `ag-3-1`, with module `a3_1`.
-2. Add the keeper's lines to `voices.ts` with a Deepgram voice nobody else uses, then run `python3 tools/voices.py`. It records only new or changed lines.
-3. Add the keeper's id to the `keeper` enum in `src/app/api/tts/route.ts`, to `Who` and `CHIRP` in `roadVoice.ts`, and to `KEEPER` and `PLACE` in `agentkit.py`.
-4. Add a creature sheet and a `gate-<place>` scene to `art/gen_agents.sh`, run it, then run `art/cut_agents.py`. Measure the doors and add them to `DOOR` in `GateScene.tsx`. Save a 3:2 crop of the open gate as `lessons/_src/art/<place>.png`.
-5. Write the lessons, check drafts with `sheetn.py`, then `tools/render_road.sh a3_1 a3_2` renders and publishes them.
-6. Add 4 cards per lesson to `cards.ts`.
+**To add a lesson, open a place or make a new world,** use the `new-world` skill.
 
 **Test without playing through:** `POST /api/dev/road?gates=N&ready=1` puts the local test user in front of gate N+1. It resets that user's Errand Road progress.
 
