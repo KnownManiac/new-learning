@@ -20,5 +20,7 @@ rsync -a --exclude '/src' --exclude '/*.log' --exclude '/pnpm-*.yaml' --exclude 
 rsync -a .next/static/ "$OUT/server/.next/static/"
 rsync -a public/ "$OUT/server/public/"
 git -C "$SRC" rev-parse --short HEAD > "$OUT/server/public/version.txt"   # so anyone can see which version is live
+# The server lists its public files when it starts, so only a copy running this version can answer for this one.
+cp "$OUT/server/public/version.txt" "$OUT/server/public/live-$(cat "$OUT/server/public/version.txt").txt"
 (cd "$OUT/server" && zip -qr ../server.zip .)
 du -sh "$OUT/server" "$OUT/server.zip"

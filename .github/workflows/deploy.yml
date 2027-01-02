@@ -61,8 +61,8 @@ jobs:
         run: |
           want="$(cat "$RUNNER_TEMP/live/server/public/version.txt")"
           for _ in $(seq 1 60); do
-            got="$(curl -s -m 20 "https://$APP.azurewebsites.net/version.txt" || true)"
+            got="$(curl -s -m 20 "https://$APP.azurewebsites.net/live-$want.txt" || true)"
             if [ "$got" = "$want" ] && [ "$(curl -s -m 20 -o /dev/null -w '%{http_code}' "https://$APP.azurewebsites.net/signin")" = 200 ]; then echo "Live: $got"; exit 0; fi
             sleep 10
           done
-          echo "The site didn't answer with the new version ($want) within 10 minutes. It says: $got"; exit 1
+          echo "The site didn't answer with the new version ($want) within 10 minutes. "; exit 1
