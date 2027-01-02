@@ -1,0 +1,68 @@
+# Checks every pull request. When something lands on main, builds the game and puts it on the live site.
+# It signs in to Azure as a limited identity that only works from this repo's main branch, so there is no
+# Azure password or key here. It never touches the site's settings (keys, limits) or /home/data (players' progress).
+name: Check and deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "design/**", "art/**", ".claude/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APP: errand-road
+  GROUP: errand-road-rg
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec next typegen
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm lint
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    # One deploy at a time. A newer merge waits for the one that's running.
+    concurrency: { group: live-site, cancel-in-progress: false }
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - name: Build the server
+        run: tools/build_server.sh "$RUNNER_TEMP/live"
+        env:
+          HOSTED_GOOGLE_CLIENT_ID: ${{ vars.HOSTED_GOOGLE_CLIENT_ID }}
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Send it to the live site
+        run: az webapp deploy -g "$GROUP" -n "$APP" --src-path "$RUNNER_TEMP/live/server.zip" --type zip --timeout 1200000 --track-status false -o none
+      - name: Wait for the new version to answer
+        run: |
+          want="$(cat "$RUNNER_TEMP/live/server/public/version.txt")"
+          for _ in $(seq 1 60); do
+            got="$(curl -s -m 20 "https://$APP.azurewebsites.net/version.txt" || true)"
+            if [ "$got" = "$want" ] && [ "$(curl -s -m 20 -o /dev/null -w '%{http_code}' "https://$APP.azurewebsites.net/signin")" = 200 ]; then echo "Live: $got"; exit 0; fi
+            sleep 10
+          done
+          echo "The site didn't answer with the new version ($want) within 10 minutes. It says: $got"; exit 1
