@@ -82,14 +82,14 @@ function Encounter() {
       if (stage !== "fight") return;
       if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); reveal(); }
       if (["1", "2", "3", "4"].includes(e.key)) void rate(Number(e.key));
-      if (e.code === "Escape") router.push("/");
+      if (e.code === "Escape") router.push("/ml");
     };
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
   }, [stage, reveal, rate, router]);
 
   if (!queue) return <main className="grid min-h-dvh place-items-center bg-[#070D1A]"><p className="hand animate-pulse text-xl text-[var(--muted)]">Something stirs in the fog…</p></main>;
   const col = c ? REGION_COLOR[c.regionId] ?? "#6FD3E8" : "#6FD3E8";
-  const leave = next ?? "/";
+  const leave = next ?? "/ml";
 
   return (
     <main className="relative min-h-dvh overflow-hidden bg-[#070D1A]">
@@ -194,7 +194,7 @@ function Intro({ cards, onGo, onSkip }: { cards: Card[]; onGo: () => void; onSki
 function End({ tally, faced, remaining, nextDue, allEasy, mode, next, region, empty }: { tally: { xp: number; held: number; again: number }; faced: number; remaining: number; nextDue: string | null; allEasy: boolean; mode: string; next: string | null; region: string | null; empty: boolean }) {
   const clear = remaining === 0;
   const when = nextDue ? (() => { const h = Math.round((Date.parse(nextDue) - Date.now()) / 36e5); return h <= 1 ? "within the hour" : h < 24 ? `in about ${h} hours` : `in about ${Math.round(h / 24)} days`; })() : null;
-  const cta = next ? { href: next, label: next.startsWith("/boss") ? "Face the guardian" : "Continue the journey" } : { href: "/", label: "Back to the map" };
+  const cta = next ? { href: next, label: next.startsWith("/boss") ? "Face the guardian" : "Continue the journey" } : { href: "/ml", label: "Back to the map" };
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="relative z-10 mx-auto flex min-h-[80dvh] max-w-[460px] flex-col items-center justify-center px-6 text-center">
       <motion.div initial={{ scale: 0.8 }} animate={{ scale: [0.8, 1.08, 1] }} transition={{ duration: 0.8 }} className="grid h-24 w-24 place-items-center rounded-full border-2 border-[var(--amber)] bg-[radial-gradient(circle,#F2B95A44,transparent_70%)] text-5xl" style={{ boxShadow: "0 0 50px #F2B95A55" }}>🔥</motion.div>

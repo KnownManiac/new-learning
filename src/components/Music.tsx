@@ -11,6 +11,7 @@ function moodFor(p: string): Mood {
   if (p.startsWith("/night")) return "quiz";
   if (p.startsWith("/quiz") || p.startsWith("/placement")) return "quiz";
   if (p.startsWith("/review") || p.startsWith("/encounter")) return "encounter";
+  if (p === "/") return "gates";
   return "home";
 }
 

@@ -196,7 +196,7 @@ function Player() {
       <div className="min-w-0 md:flex-1 md:overflow-y-auto md:px-6 md:pb-8 md:pt-5">
         {/* top bar */}
         <div className="flex h-12 items-center gap-2 px-2 pt-[var(--safe-t)] md:mb-3 md:h-auto md:px-0 md:pt-0">
-          <Link href={data.world === "agents" ? "/agents" : "/"} className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/5" aria-label="Back to the map">
+          <Link href={data.world === "agents" ? "/agents" : "/ml"} className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/5" aria-label="Back to the map">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 5l-7 7 7 7" /></svg>
           </Link>
           <div className="min-w-0">

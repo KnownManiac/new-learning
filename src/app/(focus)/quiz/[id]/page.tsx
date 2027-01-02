@@ -21,7 +21,7 @@ function QuizPage() {
     const perfect = res.score === res.total;
     return <Results r={res} title={perfect ? "Flawless." : res.score >= res.total / 2 ? "Nicely done." : "A good start."}
       line={perfect ? "Not a single slip. The checkpoint won't know what hit it." : "The cards you missed are in your deck now. Revise them, then face the checkpoint."}
-      primary={{ href: `/boss/${d.region.id}`, label: "Face the checkpoint" }} secondary={{ href: "/", label: "Back to the map" }} />;
+      primary={{ href: `/boss/${d.region.id}`, label: "Face the checkpoint" }} secondary={{ href: "/ml", label: "Back to the map" }} />;
   }
   return (
     <QuizRunner kind="quiz" scope={id} questions={d.lesson.quiz} onDone={(r) => { setRes(r); celebrate(r.rewards); }}

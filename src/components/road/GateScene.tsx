@@ -26,10 +26,10 @@ export function GateScene({ place, tint, misses, open, slam, children }: { place
   return (
     <motion.div animate={shake} className="relative mx-auto aspect-[3/4] w-full" style={{ maxWidth: "calc((100dvh - var(--panel, 250px)) * 0.75)" }}>
       <div className="absolute inset-0 overflow-hidden" style={{ maskImage: "linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(180deg, transparent, #000 7%, #000 90%, transparent)", maskComposite: "intersect", WebkitMaskComposite: "source-in" }}>
-        <img src={`${src}-${open ? "open" : "closed"}.webp`} alt="" className="absolute inset-0 h-full w-full" />
+        <img src={`${src}-${open === 1 ? "open" : "closed"}.webp`} alt="" className="absolute inset-0 h-full w-full" />
         <link rel="preload" as="image" href={`${src}-open.webp`} />
         {/* the doors */}
-        <div className="absolute" style={{ left: `${l}%`, top: `${t}%`, width: `${w}%`, height: `${h}%`, perspective: 900, borderRadius: arch ? "50% 50% 0 0 / 38% 38% 0 0" : 0, overflow: "hidden", visibility: open ? "visible" : "hidden" }}>{leaf("L")}{leaf("R")}</div>
+        <div className="absolute" style={{ left: `${l}%`, top: `${t}%`, width: `${w}%`, height: `${h}%`, perspective: 900, borderRadius: arch ? "50% 50% 0 0 / 38% 38% 0 0" : 0, overflow: "hidden", visibility: open ? "visible" : "hidden", background: open === 1 ? undefined : `radial-gradient(ellipse at 50% 60%, #FFF1C9, ${tint} 40%, #1A0D18 100%)` }}>{leaf("L")}{leaf("R")}</div>
         {/* bolts: one more for every miss */}
         <div className="absolute overflow-hidden" style={{ left: `${l - 7}%`, top: `${t}%`, width: `${w + 14}%`, height: `${h}%` }}>
           {[0, 1].map((i) => (

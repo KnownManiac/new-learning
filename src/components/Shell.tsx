@@ -1,4 +1,6 @@
 "use client";
+import { useEffect, useState } from "react";
+import { WORLDS } from "../../content/worlds";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -76,11 +78,22 @@ export function Hud() {
   );
 }
 
+/** The map of the world you're in, or were in last. */
+function useMapHref() {
+  const p = usePathname(); const [href, setHref] = useState("/ml");
+  useEffect(() => {
+    const here = WORLDS.find((w) => w.href && p.startsWith(w.href)); if (here) localStorage.setItem("last_world", here.id);
+    setHref((here ?? WORLDS.find((w) => w.id === localStorage.getItem("last_world")))?.href ?? "/ml");
+  }, [p]);
+  return href;
+}
+
 export function TopNav({ music = false }: { music?: boolean }) {
+  const map = useMapHref();
   return (
     <nav className="glass fixed right-6 top-5 z-30 hidden h-10 items-center gap-1 !rounded-full px-1.5 md:flex" aria-label="Main">
-      <TopLink href="/" label="Map" />
-      <TopLink href="/agents" label="Agent AI" />
+      <TopLink href="/" label="Worlds" />
+      <TopLink href={map} label="Map" />
       <TopLink href="/journal" label="Journal" />
       <TopLink href="/you" label="You" />
       {music && <MusicToggle />}
@@ -97,10 +110,10 @@ function TopLink({ href, label }: { href: string; label: string }) {
 }
 
 export function TabBar() {
-  const p = usePathname(); const { me } = useApp();
+  const p = usePathname(); const { me } = useApp(); const map = useMapHref();
   const tabs = [
-    { href: "/", label: "Map", d: "M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14", badge: me?.due },
-    { href: "/agents", label: "Agent AI", d: "M9 21l1.2-12h3.6L15 21z M8 21h8 M9.5 9V5.5h5V9 M9 5.5L12 3l3 2.5 M3 7l3 .8 M21 7l-3 .8" },
+    { href: "/", label: "Worlds", d: "M4 21V11a8 8 0 0 1 16 0v10 M8 21V11.5a4 4 0 0 1 8 0V21 M12 7.5V21 M2 21h20" },
+    { href: map, label: "Map", d: "M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14", badge: map === "/ml" ? me?.due : undefined },
     { href: "/journal", label: "Journal", d: "M6 3h11a1 1 0 0 1 1 1v16l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z M9 8h6 M9 12h4" },
     { href: "/you", label: "You", d: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c1-4 4-6 8-6s7 2 8 6" },
   ];

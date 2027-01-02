@@ -16,7 +16,7 @@ export default function Placement() {
   if (!qs) return null;
   if (res) return <Results r={res} title={res.track === "fast" ? "You've walked this road before." : "We start at the beginning."}
     line={res.track === "fast" ? "You know your way around. I've lit the regions you already understand, so jump in wherever you like. The checkpoints still stand, mind." : "Good. Fresh eyes see the most. We'll begin on the Vector Plains."}
-    primary={{ href: "/", label: "To the map" }} />;
+    primary={{ href: "/ml", label: "To the map" }} />;
   if (go) return <QuizRunner kind="placement" scope="placement" questions={qs} revise={false} onDone={(r) => { setRes(r); celebrate(r.rewards); }} header={<p className="eyebrow mt-4">Finding your path</p>} />;
   return (
     <main className="mx-auto flex min-h-dvh max-w-[720px] flex-col items-center justify-center gap-6 px-6 md:flex-row">
@@ -26,7 +26,7 @@ export default function Placement() {
         <p className="hand mt-1 text-[20px] leading-snug">“Let's see what you already know. Seven questions, no penalties. Get them right and I'll let you skip ahead.”</p>
         <div className="mt-5 flex flex-col gap-2">
           <button onClick={() => { setGo(true); sfx("open"); }} className="btn-cta h-12">Test me</button>
-          <Link href="/" className="btn-ghost h-12">Start from the beginning</Link>
+          <Link href="/ml" className="btn-ghost h-12">Start from the beginning</Link>
         </div>
       </div>
     </main>

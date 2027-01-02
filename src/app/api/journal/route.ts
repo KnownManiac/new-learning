@@ -55,7 +55,7 @@ Previous journal summary: ${u.journal.at(-1)?.report.summary ?? "none (first ent
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
     output_config: { effort: "medium", format: betaZodOutputFormat(Report) },
-    system: `You are Old Quill, the guide in a fantasy-quest course on how AI works, writing an entry in the learner's Traveller's Journal: a short, honest, encouraging growth report. Base every claim on the data given; when there is little data, say so and keep it short. Name concepts in plain words. "shaky" lists at most 3 concepts with a concrete action each (rewatch a chapter, review cards, ask about X). nextSteps has 2 to 4 items; href may be "/learn/<lessonId>", "/review", "/map" or "/boss/<regionId>". quillNote is two warm, slightly sassy sentences in Quill's voice. No markdown.`,
+    system: `You are Old Quill, the guide in a fantasy-quest course on how AI works, writing an entry in the learner's Traveller's Journal: a short, honest, encouraging growth report. Base every claim on the data given; when there is little data, say so and keep it short. Name concepts in plain words. "shaky" lists at most 3 concepts with a concrete action each (rewatch a chapter, review cards, ask about X). nextSteps has 2 to 4 items; href may be "/learn/<lessonId>", "/review", "/ml" or "/boss/<regionId>". quillNote is two warm, slightly sassy sentences in Quill's voice. No markdown.`,
     messages: [{ role: "user", content: data }],
   });
   charge(u.id, "journal", claudeUsd(res.usage));

@@ -120,7 +120,14 @@ The simplest shape: a list of worlds, each with an id, a lesson prefix, its cont
 2. **Lesson prefix.** Two letters and a dash, such as `da-` for a data world. It must be unique.
 3. **Map.** Paint it at 2048 x 3072 with `python3 tools/img.py <file> "<prompt>" 2048x3072 high`, and keep the prompt in a file under `art/`. `art/agents-map-prompt.txt` is the example. Save a 1600 x 2400 webp for the app, then set each place's `pos` from where things really landed in the painting.
 4. **Theme.** Add a block like `.road` in `src/app/globals.css` with the new colours.
-5. **Ways in.** Add the world to both menus in `src/components/Shell.tsx` and give it music in `src/components/Music.tsx`.
+5. **Its gate at the entrance.** The Crossing (`/`) shows every world as a gate you walk through.
+   1. In `content/worlds.ts`, add the world above the sealed gate: name, one line, colour, address, and the notes its doors play.
+   2. In `art/gen_worlds.sh`, copy a gate line and describe the new gate: closed on the left, open on the right, with a glimpse of the world beyond. Run `art/gen_worlds.sh <id>`, then `~/.local/pipx/venvs/manim/bin/python art/cut_worlds.py`.
+   3. Measure the two doors in `public/art/worlds/<id>-closed.webp`, as percentages from the left and top, and set `door`.
+   4. In `src/lib/worlds.ts`, say what the gate shows about a player's progress.
+   5. Add a line called `focus-<id>` to `quill` in `content/agents/voices.ts`, and run `python3 tools/voices.py`.
+
+   The entrance fits six gates. The Map button in the menu follows the world you're in by itself. Give the world music in `src/components/Music.tsx`.
 6. **First place.** Build one place completely with Part B: art, voices, one lesson, its gate and its cards. Play it and show it to someone before making more.
 7. **The rest.** Then the other places. Show places you haven't built as locked, with `built: false`.
 
@@ -155,10 +162,8 @@ Rough figures from building the Errand Road, for one place with three lessons:
 
 ## Getting it onto the live site
 
-Merging to `main` doesn't change the live site. Someone with access to the Azure site has to deploy it:
+Merging to `main` updates the live site by itself. GitHub checks the code, builds the game and sends it to Azure, which takes about 5 to 15 minutes. Watch it under **Actions** on GitHub. Players keep their progress, and the site keeps its keys.
 
-```bash
-tools/azure_deploy.sh errand-road <a new empty folder>
-```
+To see which version is live, open `https://errand-road.azurewebsites.net/version.txt`. It shows the start of the commit's id.
 
-Players keep their progress. If you don't have Azure access, ask the project owner to run it after your pull request is merged.
+Changes to guides, `design/` or `art/` alone don't trigger a deploy. If a deploy fails, the old version usually stays up. Open the failed run to see why, fix it and merge again.

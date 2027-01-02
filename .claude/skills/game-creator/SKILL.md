@@ -77,7 +77,8 @@ pnpm dev                        # http://localhost:3000, then "Local test sign-i
 | `lessons/_src/` | The video engine and one Python file per lesson (see the `lesson-video` skill) |
 | `public/art/` | Art the app shows: `map.webp`, `bosses/`, `cast/`, `creatures/` (webp, 640px) |
 | `art/` | Full-size source PNGs and the scripts that generated them (`gen_bosses.sh`, `gen_creatures.sh`, `gen_wb_cast.py`, `cast.json`) |
-| `src/app/(main)` | Tab pages: map (`page.tsx`), journal, you |
+| `src/app/(worlds)/page.tsx` | The Crossing, the entrance at `/` where you choose a world. Worlds are listed in `content/worlds.ts`. |
+| `src/app/(main)` | Pages with the menu: the first world's map (`ml/page.tsx`, at `/ml`), journal, you |
 | `src/app/(focus)` | Full-screen flows: `learn/[id]` (video and tutor), `quiz/[id]`, `boss/[id]`, `encounter` (fog creatures), `placement` |
 | `src/app/api/*` | Server routes: progress, quiz, review (creatures), tutor, tts, stt, journal, auth |
 | `src/lib/course.ts` | Merges `content/course.ts` with the lesson manifests |
@@ -107,7 +108,7 @@ A region is one place on the map with one lesson, a quiz, about 4 flashcards and
    - a `deepDive`
 
    Add any new concept ids to `CONCEPTS`.
-3. **Map position.** Add `id: [x%, y%]` to `POS` and a one-line blurb to `BLURB`, both in `src/app/(main)/page.tsx`. Add the id to `ORDER` in `src/components/MapLayer.tsx`. Positions are percentages of `public/art/map.webp`; find them by opening the map and reading coordinates, or with `tools/shoot.mjs`. If the current painting has no room, a new map needs painting (see Art).
+3. **Map position.** Add `id: [x%, y%]` to `POS` and a one-line blurb to `BLURB`, both in `src/app/(main)/ml/page.tsx`. Add the id to `ORDER` in `src/components/MapLayer.tsx`. Positions are percentages of `public/art/map.webp`; find them by opening the map and reading coordinates, or with `tools/shoot.mjs`. If the current painting has no room, a new map needs painting (see Art).
 4. **Colour.** Add the region's tint to `REGION_COLOR` in `src/components/Creature.tsx`. It tints the fog creatures from this region.
 5. **Guardian art.** Add a line to `art/gen_bosses.sh` in the same style, generate it, then convert it to `public/art/bosses/<id>.webp` (see Art).
 6. **Lesson vignette.** Add `lessons/_src/art/<id>.png`, a 3:2 painting of the place used on the lesson's title card.

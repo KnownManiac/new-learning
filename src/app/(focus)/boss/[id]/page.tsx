@@ -36,7 +36,7 @@ function BossPage() {
   return (
     <main className="relative grid min-h-dvh place-items-center overflow-hidden bg-[#070D1A] px-6 py-10">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,#2A1C3A_0,transparent_60%)]" />
-      <Link href="/" aria-label="Back to the map" className="absolute left-3 top-[calc(8px+var(--safe-t))] grid h-11 w-11 place-items-center rounded-full hover:bg-white/5"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 5l-7 7 7 7" /></svg></Link>
+      <Link href="/ml" aria-label="Back to the map" className="absolute left-3 top-[calc(8px+var(--safe-t))] grid h-11 w-11 place-items-center rounded-full hover:bg-white/5"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 5l-7 7 7 7" /></svg></Link>
       <div className="relative w-full max-w-[460px] text-center">
         {stage === "intro" && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
@@ -47,7 +47,7 @@ function BossPage() {
             <p className="hand mt-4 text-[19px] leading-snug text-[#E8DFC9]">“{reg.boss.taunt}”</p>
             <div className="mt-5 flex justify-center gap-2" aria-label="Three questions">{[0, 1, 2].map((k) => <span key={k} className="h-3 w-3 rounded-full bg-[var(--cur)] shadow-[0_0_10px_var(--cur)]" />)}</div>
             {status === "open" || status === "locked" ? (
-              <><p className="mt-6 text-[14px] text-[var(--muted)]">Finish the lesson first. Old Quill won't let you face this one unprepared.</p><Link href="/" className="btn-ghost mt-3 w-full">Back to the map</Link></>
+              <><p className="mt-6 text-[14px] text-[var(--muted)]">Finish the lesson first. Old Quill won't let you face this one unprepared.</p><Link href="/ml" className="btn-ghost mt-3 w-full">Back to the map</Link></>
             ) : (
               <>
                 <button onClick={() => { setStage("fight"); sfx("boss"); }} className="btn-cta mt-7 h-12 w-full">{status === "cleared" ? "Face it again" : "Face the guardian"}</button>
@@ -67,7 +67,7 @@ function BossPage() {
                 <p className="eyebrow">Now open</p>
                 <p className="mt-1 font-[family-name:var(--font-display)] text-[20px] font-semibold">{res.unlocked.name}</p>
                 <p className="hand mt-1 text-[16px] leading-snug text-[#D9D2C2]">“{res.unlocked.intro}”</p>
-                <Link href="/" className="btn-cta mt-4 w-full">Onward</Link>
+                <Link href="/ml" className="btn-cta mt-4 w-full">Onward</Link>
               </div>
             ) : <Link href="/journal" className="btn-cta mt-6 w-full">Read your journal</Link>}
           </motion.div>

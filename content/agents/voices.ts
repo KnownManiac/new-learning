@@ -400,5 +400,26 @@ export const VOICES: Record<string, VoiceSrc> = {
         "Not a record, but a good run."
       ]
     }
+  },
+  "quill": {
+    "name": "Old Quill",
+    "voice": "aura-2-draco-en",
+    "lines": {
+      "cross-first": [
+        "Welcome to the Crossing. Every gate is a road. Pick one, and I'll walk with you."
+      ],
+      "cross-back": [
+        "Back again. Your gate is still warm. Go straight through."
+      ],
+      "focus-ml": [
+        "This road goes inside the machine. At the end sits the Black Box."
+      ],
+      "focus-agents": [
+        "Down here is the coast. You raise a helper and send it to the lighthouse."
+      ],
+      "sealed": [
+        "Not that one. The masons are still at it. I'll tell you when it opens."
+      ]
+    }
   }
 };

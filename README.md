@@ -59,7 +59,7 @@ Leave the rest empty. Never share this file or add it to git.
 pnpm dev
 ```
 
-Open <http://localhost:3000>, press **Local test sign-in**, then open **Agent AI**.
+Open <http://localhost:3000>, press **Local test sign-in**, then choose a world.
 
 ### If something goes wrong
 
@@ -94,7 +94,7 @@ Now anyone can open `https://my-errand-road.azurewebsites.net` and sign in with 
 
 **To let people play without a Google account,** run step 3 with `--guest-link`. It prints a private link where they only type a name.
 
-**To update the site,** repeat step 1 with the same name and another new folder. Players keep their progress.
+**To update the site,** repeat step 1 with the same name and another new folder. Players keep their progress. Our own site updates by itself when something is merged to `main` (`.github/workflows/deploy.yml`).
 
 **To take it all down,** delete the resource group `errand-road-rg` in the Azure portal. That deletes everyone's progress too.
 
@@ -138,6 +138,6 @@ You can write lessons, render them and try them on your own computer. Open the r
 | Make voices and render videos | `DEEPGRAM_API_KEY` |
 | Paint characters, gates and maps | `OPENAI_API_KEY` |
 | Test judged answers and the tutor | `ANTHROPIC_API_KEY` |
-| Update the live site | Access to the Azure site |
+| Update the live site | Nothing extra. Merging to `main` does it. |
 
-Work on a branch and open a pull request. Merging to `main` doesn't update the live site; the owner deploys it.
+Work on a branch and open a pull request. When it's merged to `main`, GitHub updates the live site in about 5 to 15 minutes.

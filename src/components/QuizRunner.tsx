@@ -49,7 +49,7 @@ export function QuizRunner({ kind, scope, questions, header, onDone, revise = tr
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-[640px] flex-col px-4 pb-[calc(16px+var(--safe-b))] pt-[calc(8px+var(--safe-t))]">
       <div className="flex items-center gap-2">
-        <Link href="/" aria-label="Leave" className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/5"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 6l12 12M18 6L6 18" /></svg></Link>
+        <Link href="/ml" aria-label="Leave" className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/5"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 6l12 12M18 6L6 18" /></svg></Link>
         <div className="flex flex-1 gap-1.5">
           {questions.map((x, k) => <span key={x.id} className="h-1.5 flex-1 rounded-full transition-colors" style={{ background: k < i || (k === i && check) ? "var(--amber)" : "var(--track)" }} />)}
         </div>

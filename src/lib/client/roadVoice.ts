@@ -5,7 +5,7 @@
 import { VOICES } from "../../../content/agents/voices";
 import { duckMusic } from "./music";
 
-export type Who = "nib" | "bellows" | "haggle" | "tally" | "plink" | "maren" | "flick" | "mumble" | "jape" | "trickle";
+export type Who = "nib" | "bellows" | "haggle" | "tally" | "plink" | "maren" | "flick" | "mumble" | "jape" | "trickle" | "quill";
 let ctx: AudioContext | null = null;
 let voicesOn = true, soundsOn = true;
 export function setRoadAudio(o: { voices: boolean; sfx: boolean }) { voicesOn = o.voices; soundsOn = o.sfx; }
@@ -89,7 +89,7 @@ function noise(at: number, dur: number, type: BiquadFilterType, freq: number, ga
 }
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 export type Feel = "calm" | "bad" | "good" | "sad";
-const CHIRP: Record<Exclude<Who, "maren">, (m: Feel) => void> = {
+const CHIRP: Record<Exclude<Who, "maren" | "quill">, (m: Feel) => void> = {
   nib: (m) => { const n = m === "good" ? 11 : m === "bad" ? 8 : 6; for (let i = 0; i < n; i++) { const t = i * rnd(0.03, 0.06); tone(rnd(1800, 3200), t, 0.09, "triangle", 0.028); noise(t, 0.03, "highpass", 5000, 0.014); } if (m !== "bad") { const [a, b] = m === "sad" ? [800, 520] : [700, 900]; tone(a, n * 0.05, 0.09, "sine", 0.04); tone(b, n * 0.05 + 0.1, 0.12, "sine", 0.04); } else for (let i = 0; i < 4; i++) noise(0.4 + i * 0.09, 0.07, "bandpass", 1400, 0.09); },
   bellows: (m) => { noise(0, m === "bad" ? 0.9 : 0.28, "bandpass", 3200, m === "bad" ? 0.13 : 0.06, true); for (let i = 0; i < (m === "bad" ? 12 : 4); i++) tone(220, 0.25 + i * 0.05, 0.025, "square", 0.035); if (m === "good") tone(900, 0.45, 0.35, "sine", 0.05, 1500); if (m === "sad") tone(700, 0.3, 0.6, "sine", 0.035, 320); },
   haggle: (m) => { const base = m === "bad" ? 74 : m === "sad" ? 84 : 110; for (let i = 0; i < (m === "bad" ? 3 : 2); i++) for (let k = 0; k < 4; k++) tone(base + k * 4, i * 0.26 + k * 0.045, 0.06, "sawtooth", m === "bad" ? 0.085 : 0.055); if (m !== "bad") { tone(2400, 0.56, 0.09, "sine", 0.035); tone(3100, 0.63, 0.12, "sine", 0.035); } },
@@ -101,7 +101,7 @@ const CHIRP: Record<Exclude<Who, "maren">, (m: Feel) => void> = {
   trickle: () => { tone(1000, 0, 0.03, "triangle", 0.06); noise(0.02, 0.3, "lowpass", 900, 0.03); },
 };
 export function chirp(who: Who, m: Feel = "calm") {
-  if (!soundsOn) return; try { if (who === "maren") { tone(880, 0, 0.6, "sine", 0.04); tone(1320, 0.03, 0.6, "sine", 0.025); noise(0, 0.15, "bandpass", 6000, 0.018, true); } else CHIRP[who](m); } catch {}
+  if (!soundsOn) return; try { if (who === "maren" || who === "quill") { tone(880, 0, 0.6, "sine", 0.04); tone(1320, 0.03, 0.6, "sine", 0.025); noise(0, 0.15, "bandpass", 6000, 0.018, true); } else CHIRP[who](m); } catch {}
 }
 export const fx = {
   thud: () => { if (!soundsOn) return; try { tone(90, 0, 0.35, "sine", 0.35, 38); noise(0, 0.12, "lowpass", 420, 0.3); for (let i = 0; i < 5; i++) tone(rnd(700, 1500), 0.1 + i * 0.06, 0.05, "square", 0.012); } catch {} },
@@ -114,5 +114,10 @@ export const fx = {
   puff: () => { if (!soundsOn) return; try { noise(0, 0.3, "lowpass", 700, 0.14); tone(180, 0, 0.25, "triangle", 0.07, 90); } catch {} },
   tick: (n: number) => { if (!soundsOn) return; try { tone(1000 * Math.pow(2, n / 12), 0, 0.07, "triangle", 0.07); } catch {} },
   pulse: () => { if (!soundsOn) return; try { tone(220, 0, 0.05, "triangle", 0.045); } catch {} },
+  chain: () => { if (!soundsOn) return; try { for (let i = 0; i < 9; i++) tone(rnd(900, 2100), i * 0.035, 0.06, "square", 0.018); noise(0, 0.3, "bandpass", 2400, 0.07); tone(85, 0, 0.3, "sine", 0.2, 50); } catch {} },
+  charge: () => { if (!soundsOn) return; try { tone(55, 0, 0.5, "sawtooth", 0.09, 110); tone(110, 0, 0.5, "sawtooth", 0.05, 221); noise(0, 0.46, "lowpass", 900, 0.16, true); } catch {} },
+  strike: () => { if (!soundsOn) return; try { tone(80, 0, 0.5, "sine", 0.5, 36); tone(160, 0, 0.22, "triangle", 0.16, 60); noise(0, 0.07, "bandpass", 1800, 0.35); noise(0, 0.4, "lowpass", 260, 0.3); } catch {} },
+  rush: (n: readonly [number, number]) => { if (!soundsOn) return; try { noise(0, 1.3, "lowpass", 420, 0.3, true); for (const f of n) { tone(f, 0.1, 1.9, "sine", 0.09); tone(f * 2, 0.35, 1.6, "triangle", 0.03); } } catch {} },
+  worldBell: (n: readonly [number, number]) => { if (!soundsOn) return; try { tone(n[0], 0, 1, "sine", 0.1); tone(n[1], 0.02, 1, "sine", 0.06); } catch {} },
   bell: () => { if (!soundsOn) return; try { tone(660, 0, 1.2, "sine", 0.09); tone(990, 0, 1.2, "sine", 0.06); } catch {} },
 };

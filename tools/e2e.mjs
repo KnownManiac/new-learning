@@ -39,7 +39,7 @@ async function run(kind, scope, path, wrongAt = -1) {
 }
 await run("quiz", "vector-plains", "/quiz/vector-plains", 1);
 await run("boss", "vector", "/boss/vector");
-await page.goto(base + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(1500); await shot("map-after");
+await page.goto(base + "/ml", { waitUntil: "networkidle" }); await page.waitForTimeout(1500); await shot("map-after");
 await page.goto(base + "/review", { waitUntil: "networkidle" }); await page.waitForTimeout(800);
 const due = await page.locator("text=Tap to reveal").count();
 if (due) { await page.click("text=Tap to reveal"); await shot("review-flip"); }

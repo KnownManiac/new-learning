@@ -22,7 +22,7 @@ export default function SignIn() {
         client_id: clientId,
         callback: async (resp: { credential: string }) => {
           const r = await fetch("/api/auth/google", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ credential: resp.credential }) });
-          if (r.ok) location.href = "/agents";
+          if (r.ok) location.href = "/";
           else setErr(((await r.json().catch(() => ({}))) as { error?: string }).error ?? "Sign-in failed.");
         },
       });

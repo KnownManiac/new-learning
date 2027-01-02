@@ -101,7 +101,7 @@ Claude reads the project's guides by itself:
 2. Play what you changed, on a wide window and a phone-sized one, with the sound on.
 3. Open a pull request with screenshots.
 
-After it's merged to `main`, the owner updates the live site.
+When it's merged to `main`, the live site updates by itself in about 5 to 15 minutes. You can watch it under **Actions** on GitHub. Merge only what you've played and checked, because everyone playing gets it.
 
 ## Stuck?
 
